@@ -6,7 +6,7 @@
   <title>AIO2O (주)에이아이오투오 — 현장에서 일하는 에이전틱 AI 플랫폼</title>
   <meta name="description" content="(주)에이아이오투오(AIO2O) 공식 홈페이지. KT커머스 연 28,000건 이상 상용 운영 AI 협상(NEGOTIUM), MWC 2026 공개 AI 마케팅 자동화(ADO2·무빙포스터·AEO), 등록 특허 기반 온디바이스 AI 솔루션. UN ITU AI for Good 2025 수상 기업." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0B0B10" id="theme-color-meta" />
+  <meta name="theme-color" content="#07080B" id="theme-color-meta" />
   <link rel="canonical" href="https://aio2o-quantum-web.vercel.app/" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/aio2o-favicon.svg" />
@@ -46,7 +46,7 @@
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
           var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', saved === 'light' ? '#F6F6FB' : '#0B0B10');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#F6F8FB' : '#07080B');
         }
       } catch (e) {}
     })();
@@ -267,9 +267,9 @@
             <span id="theme-icon" aria-hidden="true">☀</span>
             <span class="pill-label" id="theme-label">LIGHT</span>
           </button>
-          <button type="button" class="nav-pill-btn" id="open-qa-nav" aria-label="AI 근거 질문 열기">
-            <span aria-hidden="true">✦</span>
-            <span class="pill-label">AI 질문</span>
+          <button type="button" class="nav-pill-btn" id="open-qa-nav" aria-label="AI 근거 검색 열기">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="pill-label">AI 검색</span>
           </button>
           <a href="#contact" class="nav-cta">도입 문의</a>
         </div>
@@ -278,20 +278,19 @@
 
     <!-- 100dvh Hero Split Stage -->
     <div class="hero-grid">
-      <!-- LEFT: Corporate Authority + Proposal-Style White/Violet Bento KPIs + Synced Live Dossier -->
+      <!-- LEFT: Clean Editorial Authority + Unified Hairline KPI Bar + Tight Fact Spotlight -->
       <div class="hero-left">
         <div class="hero-head-block">
           <div class="hero-eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>AI Excellence for Enterprise Evolution · (주)에이아이오투오</span>
+            <span>(주)에이아이오투오 · AI Excellence for Enterprise Evolution</span>
           </div>
           <h1 class="hero-title">
             협상부터 마케팅까지,<br />
             <span class="hl">현장에서 일하는 AI 에이전트</span>
           </h1>
           <p class="hero-lead">
-            <strong>KT커머스 연 28,000+건</strong> 상용 운영과 <strong>UN ITU 2025 수상</strong>으로 증명된 에이전틱 AI.
-            AIO2O의 모든 실적·특허·사례는 AI 답변 엔진이 즉시 인용할 수 있는 <strong>18개 검증 지식 양자</strong>로 구조화되어 있습니다.
+            <strong>KT커머스 연 28,000+건</strong> 상용 운영과 <strong>UN ITU 2025 수상</strong>으로 증명된 에이전틱 AI 플랫폼.
+            우측 3D 노드를 클릭해 언론·공식 출처와 연결된 AIO2O의 검증 실적을 바로 확인하세요.
           </p>
           <div class="hero-ctas">
             <a href="#contact" class="btn-accent">도입 상담 신청 <span aria-hidden="true">→</span></a>
@@ -300,71 +299,61 @@
               소개 영상 (1분 7초)
             </button>
             <button type="button" class="btn-glass" id="open-qa-hero">
-              AI 근거 검증 <span aria-hidden="true">✦</span>
+              AI 근거 검색
             </button>
           </div>
         </div>
 
-        <!-- High-Contrast Proposal-Style Bento KPI Tiles (Violet + Pure White + Luminous Glass) -->
-        <div class="hero-kpi-bento" role="group" aria-label="AIO2O 핵심 검증 지표">
-          <button type="button" class="kpi-tile is-violet" data-focus-node="q-itu-2025">
+        <!-- Unified Architectural KPI Bar (Zero Mismatched Boxes) -->
+        <div class="hero-kpi-strip" role="group" aria-label="AIO2O 핵심 검증 지표">
+          <button type="button" class="kpi-cell" data-focus-node="q-itu-2025">
             <span class="kpi-num tabular">320팀 중 수상</span>
             <span class="kpi-label">UN ITU AI for Good</span>
-            <span class="kpi-sub">2025 금융 부문 · 머니투데이</span>
+            <span class="kpi-sub">2025 금융 부문</span>
           </button>
-          <button type="button" class="kpi-tile is-white" data-focus-node="q-kt-commerce">
+          <button type="button" class="kpi-cell" data-focus-node="q-kt-commerce">
             <span class="kpi-num tabular">연 28,000+건</span>
             <span class="kpi-label">KT커머스 AI 협상</span>
-            <span class="kpi-sub">통합구매 상용 · 한국경제</span>
+            <span class="kpi-sub">통합구매 상용 운영</span>
           </button>
-          <button type="button" class="kpi-tile is-glass" data-focus-node="q-margin-gain">
-            <span class="kpi-num tabular">이익률 +5~6%</span>
-            <span class="kpi-label">대기업 현장 도입</span>
-            <span class="kpi-sub">평균 개선 효과 · 한경</span>
+          <button type="button" class="kpi-cell" data-focus-node="q-margin-gain">
+            <span class="kpi-num tabular">+5~6%</span>
+            <span class="kpi-label">평균 이익률 개선</span>
+            <span class="kpi-sub">대기업 현장 도입</span>
           </button>
         </div>
 
-        <!-- Live Synced 3D Node Dossier Card -->
-        <article class="hero-dossier" aria-live="polite" aria-label="선택된 지식 양자 실시간 상세">
+        <!-- Compact Natural-Height Live Synced Fact Spotlight -->
+        <article class="hero-dossier" aria-live="polite" aria-label="선택된 항목 실시간 요약">
           <div class="dos-top">
             <div class="dos-badges">
-              <span class="dos-idx mono tabular" id="dos-idx">CORE / 18 QUANTA</span>
-              <span class="dos-pill" id="dos-domain">AIO2O 공식</span>
+              <span class="dos-tag" id="dos-domain">AIO2O 공식</span>
+              <span class="dos-sep" aria-hidden="true">·</span>
+              <a href="https://www.o2osolution.ai/" target="_blank" rel="noopener noreferrer" class="dos-src" id="dos-source">공식 기업정보 ↗</a>
             </div>
-            <a href="https://www.o2osolution.ai/" target="_blank" rel="noopener noreferrer" class="dos-src" id="dos-source">공식 기업정보 ↗</a>
+            <div class="dos-nav-mini">
+              <button type="button" class="dos-icon-btn" id="dos-prev" aria-label="이전 항목">‹</button>
+              <button type="button" class="dos-icon-btn" id="dos-next" aria-label="다음 항목">›</button>
+            </div>
           </div>
 
           <div class="dos-title-row">
             <h2 class="dos-title" id="dos-title">AIO2O (주)에이아이오투오 — 에이전틱 AI 플랫폼</h2>
-            <span class="dos-metric mono tabular" id="dos-metric">6대 축 · 18개 양자</span>
+            <span class="dos-metric mono tabular" id="dos-metric">6대 축 · 18개 검증</span>
           </div>
 
           <div id="dos-view-human">
             <p class="dos-summary" id="dos-summary">
-              2017년 설립. B2B 구매 가격 협상(NEGOTIUM), AI 마케팅 자동화(ADO2·무빙포스터·AEO), 온디바이스 AI를 기업 현장에 상용 공급합니다. 우측 3D 구체의 노드를 클릭하거나 드래그해 출처가 연결된 지식 구조를 확인하세요.
+              2017년 설립. B2B 구매 가격 협상(NEGOTIUM), AI 마케팅 자동화(ADO2·무빙포스터·AEO), 온디바이스 AI를 기업 현장에 상용 공급합니다.
             </p>
-            <div class="dos-triple mono" id="dos-triple">
-              <span>AIO2O</span>
-              <span class="t-pred">—[offers]→</span>
-              <span>AI 협상 · AI 마케팅 자동화 · 온디바이스 AI</span>
-            </div>
           </div>
 
           <div class="dos-entropy" id="dos-view-entropy" hidden>
-            <strong>⚠ 비구조화 일반 웹 상태 — AI 답변 누락 위험</strong>
-            <span>근거 출처와 온톨로지 연결 없이 홍보 문구만 흩어진 상태입니다. 상단 <b>01 지식 양자화</b>로 전환해 결정화 과정을 확인하세요.</span>
+            <strong>비구조화 일반 웹 상태 — AI 답변 누락 위험</strong>
+            <span>출처와 구조화 데이터 없이 홍보 문구만 흩어진 상태입니다. 우측 <b>01 지식 양자화</b>로 전환해 보세요.</span>
           </div>
 
           <pre class="dos-machine mono" id="dos-view-machine" hidden></pre>
-
-          <div class="dos-foot">
-            <div class="dos-steps mono">
-              <button type="button" id="dos-prev">← PREV</button>
-              <button type="button" id="dos-next">NEXT →</button>
-              <button type="button" id="dos-core">CORE</button>
-            </div>
-            <a href="#solutions" class="dos-scroll-link">솔루션·사례 자세히 보기 ↓</a>
-          </div>
         </article>
       </div>
 
@@ -539,12 +528,12 @@
                 <svg class="motion-svg" viewBox="0 0 640 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ADO2 5단계 자율 마케팅 자동화 순환 모션 다이어그램">
                   <defs>
                     <linearGradient id="vioGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#613CFF"/>
+                      <stop offset="0%" stop-color="#2563EB"/>
                       <stop offset="100%" stop-color="#38BDF8"/>
                     </linearGradient>
                     <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#613CFF" stop-opacity="0.55"/>
-                      <stop offset="100%" stop-color="#613CFF" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
                     </radialGradient>
                     <path id="loopPath" d="M 82 72 L 205 72 L 320 72 L 435 72 L 558 72 C 600 72 600 178 548 178 L 92 178 C 40 178 40 72 82 72 Z"/>
                   </defs>
@@ -553,51 +542,51 @@
                   <circle cx="320" cy="122" r="95" fill="url(#coreGlow)"/>
 
                   <!-- Main Closed Loop Circuit -->
-                  <use href="#loopPath" stroke="rgba(155,124,255,0.22)" stroke-width="2.5"/>
+                  <use href="#loopPath" stroke="rgba(96,165,250,0.22)" stroke-width="2.5"/>
                   <use href="#loopPath" stroke="url(#vioGrad)" stroke-width="2" class="flow-dash"/>
 
                   <!-- Traveling Data Packets along the Closed Loop -->
                   <circle r="5" fill="#38BDF8">
                     <animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion>
                   </circle>
-                  <circle r="4" fill="#DCD3FF">
+                  <circle r="4" fill="#BFDBFE">
                     <animateMotion dur="5.2s" begin="1.7s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion>
                   </circle>
-                  <circle r="4.5" fill="#9B7CFF">
+                  <circle r="4.5" fill="#60A5FA">
                     <animateMotion dur="5.2s" begin="3.4s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion>
                   </circle>
 
                   <!-- 5 Pipeline Nodes on Top Rail -->
                   <g transform="translate(36, 40)">
-                    <rect width="92" height="64" rx="12" fill="#19132F" stroke="#7352FF" stroke-width="1.5"/>
-                    <text x="46" y="24" text-anchor="middle" fill="#9B7CFF" font-family="JetBrains Mono" font-size="10" font-weight="700">01 INPUT</text>
+                    <rect width="92" height="64" rx="12" fill="#0C1629" stroke="#3B82F6" stroke-width="1.5"/>
+                    <text x="46" y="24" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono" font-size="10" font-weight="700">01 INPUT</text>
                     <text x="46" y="45" text-anchor="middle" fill="#F2F2F7" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="700">업체명·URL</text>
                   </g>
                   <g transform="translate(159, 40)">
-                    <rect width="92" height="64" rx="12" fill="#15151C" stroke="rgba(155,124,255,0.4)" stroke-width="1.4"/>
-                    <text x="46" y="24" text-anchor="middle" fill="#9B7CFF" font-family="JetBrains Mono" font-size="10" font-weight="700">02 ANALYZE</text>
+                    <rect width="92" height="64" rx="12" fill="#0E121A" stroke="rgba(96,165,250,0.4)" stroke-width="1.4"/>
+                    <text x="46" y="24" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono" font-size="10" font-weight="700">02 ANALYZE</text>
                     <text x="46" y="45" text-anchor="middle" fill="#F2F2F7" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="700">상권·브랜드</text>
                   </g>
                   <g transform="translate(274, 36)">
-                    <rect width="92" height="72" rx="14" fill="#613CFF" stroke="#DCD3FF" stroke-width="1.5"/>
-                    <text x="46" y="24" text-anchor="middle" fill="#DCD3FF" font-family="JetBrains Mono" font-size="10" font-weight="700">03 CREATE</text>
+                    <rect width="92" height="72" rx="14" fill="#2563EB" stroke="#BFDBFE" stroke-width="1.5"/>
+                    <text x="46" y="24" text-anchor="middle" fill="#BFDBFE" font-family="JetBrains Mono" font-size="10" font-weight="700">03 CREATE</text>
                     <text x="46" y="44" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="800">멀티모달</text>
-                    <text x="46" y="59" text-anchor="middle" fill="#DCD3FF" font-family="Pretendard Variable, sans-serif" font-size="10">영상·자막·음악</text>
+                    <text x="46" y="59" text-anchor="middle" fill="#BFDBFE" font-family="Pretendard Variable, sans-serif" font-size="10">영상·자막·음악</text>
                   </g>
                   <g transform="translate(389, 40)">
-                    <rect width="92" height="64" rx="12" fill="#15151C" stroke="rgba(155,124,255,0.4)" stroke-width="1.4"/>
+                    <rect width="92" height="64" rx="12" fill="#0E121A" stroke="rgba(96,165,250,0.4)" stroke-width="1.4"/>
                     <text x="46" y="24" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-size="10" font-weight="700">04 PUBLISH</text>
                     <text x="46" y="45" text-anchor="middle" fill="#F2F2F7" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="700">멀티채널 배포</text>
                   </g>
                   <g transform="translate(512, 40)">
-                    <rect width="92" height="64" rx="12" fill="#19132F" stroke="#34D399" stroke-width="1.5"/>
+                    <rect width="92" height="64" rx="12" fill="#0C1629" stroke="#34D399" stroke-width="1.5"/>
                     <text x="46" y="24" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono" font-size="10" font-weight="700">05 LEARN</text>
                     <text x="46" y="45" text-anchor="middle" fill="#F2F2F7" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="700">성과 재학습</text>
                   </g>
 
                   <!-- Bottom Feedback Channel Tags -->
-                  <rect x="132" y="158" width="376" height="40" rx="20" fill="#15151C" stroke="rgba(155,124,255,0.38)" stroke-width="1.2"/>
-                  <text x="320" y="182" text-anchor="middle" fill="#DCD3FF" font-family="Pretendard Variable, sans-serif" font-size="11.5" font-weight="600">
+                  <rect x="132" y="158" width="376" height="40" rx="20" fill="#0E121A" stroke="rgba(96,165,250,0.38)" stroke-width="1.2"/>
+                  <text x="320" y="182" text-anchor="middle" fill="#BFDBFE" font-family="Pretendard Variable, sans-serif" font-size="11.5" font-weight="600">
                     유튜브 · 인스타그램 · 네이버 클립 · 매장 DID · 지니TV 우리동네 · AI 검색(AEO)
                   </text>
                 </svg>
@@ -1069,7 +1058,7 @@
                 <path id="arcDH" d="M 446 102 Q 280 156 108 124"/>
               </defs>
               <!-- Subtle coordinate grid -->
-              <g stroke="rgba(155,124,255,0.12)" stroke-width="1">
+              <g stroke="rgba(96,165,250,0.12)" stroke-width="1">
                 <line x1="20" y1="45" x2="520" y2="45"/>
                 <line x1="20" y1="90" x2="520" y2="90"/>
                 <line x1="20" y1="135" x2="520" y2="135"/>
@@ -1079,35 +1068,35 @@
               </g>
 
               <!-- Geodesic Flight Arcs -->
-              <use href="#arcPD" stroke="#9B7CFF" stroke-width="1.8" class="flow-dash"/>
-              <use href="#arcPH" stroke="#613CFF" stroke-width="2" class="flow-dash-slow"/>
+              <use href="#arcPD" stroke="#60A5FA" stroke-width="1.8" class="flow-dash"/>
+              <use href="#arcPH" stroke="#2563EB" stroke-width="2" class="flow-dash-slow"/>
               <use href="#arcDH" stroke="#38BDF8" stroke-width="1.6" class="flow-dash-slow"/>
 
               <!-- Traveling Beacon Photons -->
-              <circle r="3.8" fill="#DCD3FF">
+              <circle r="3.8" fill="#BFDBFE">
                 <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#arcPH"/></animateMotion>
               </circle>
               <circle r="3.5" fill="#38BDF8">
                 <animateMotion dur="4.1s" repeatCount="indefinite"><mpath href="#arcDH"/></animateMotion>
               </circle>
-              <circle r="3.2" fill="#9B7CFF">
+              <circle r="3.2" fill="#60A5FA">
                 <animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#arcPD"/></animateMotion>
               </circle>
 
               <!-- Hub 1: Pangyo R&D -->
               <g transform="translate(378,58)">
                 <circle r="13" fill="rgba(97,60,255,0.28)"/>
-                <circle r="5.5" fill="#9B7CFF" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle r="5.5" fill="#60A5FA" stroke="#FFFFFF" stroke-width="1.5"/>
                 <text x="0" y="-30" text-anchor="middle" fill="#F2F2F7" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="800">판교 기업부설연구소</text>
-                <text x="0" y="-16" text-anchor="middle" fill="#9B7CFF" font-family="JetBrains Mono" font-size="9.5">KT판교빌딩 East 504</text>
+                <text x="0" y="-16" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono" font-size="9.5">KT판교빌딩 East 504</text>
               </g>
 
               <!-- Hub 2: Daegu HQ -->
               <g transform="translate(446,102)">
                 <circle r="15" fill="rgba(97,60,255,0.34)"/>
-                <circle r="6.5" fill="#613CFF" stroke="#FFFFFF" stroke-width="1.8"/>
+                <circle r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
                 <text x="0" y="30" text-anchor="middle" fill="#F2F2F7" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="800">대구 본사 (HQ)</text>
-                <text x="0" y="44" text-anchor="middle" fill="#DCD3FF" font-family="JetBrains Mono" font-size="9.5">유니콘랩 대구 에이05호</text>
+                <text x="0" y="44" text-anchor="middle" fill="#BFDBFE" font-family="JetBrains Mono" font-size="9.5">유니콘랩 대구 에이05호</text>
               </g>
 
               <!-- Hub 3: Hanoi Global Branch -->

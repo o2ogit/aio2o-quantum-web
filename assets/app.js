@@ -268,8 +268,8 @@
       if (state.mode === 'entropy') {
         return {
           ink: [20, 20, 29],
-          violet: [97, 60, 255],
-          lavender: [130, 96, 255],
+          violet: [37, 99, 235],
+          lavender: [59, 130, 246],
           cyan: [2, 132, 199],
           signal: [229, 72, 77],
           muted: [108, 112, 132],
@@ -282,71 +282,71 @@
       if (state.mode === 'machine') {
         return {
           ink: [20, 20, 29],
-          violet: [97, 60, 255],
-          lavender: [108, 71, 255],
+          violet: [37, 99, 235],
+          lavender: [37, 99, 235],
           cyan: [2, 132, 199],
           signal: [2, 132, 199],
           muted: [92, 96, 118],
           pillBg: 'rgba(255, 255, 255, 0.95)',
           pillBorder: 'rgba(2, 132, 199, 0.35)',
-          coreBg: '#f3efff',
+          coreBg: '#eff6ff',
           coreGlow: [2, 132, 199]
         };
       }
       return {
         ink: [20, 20, 29],
-        violet: [97, 60, 255],
-        lavender: [125, 92, 255],
+        violet: [37, 99, 235],
+        lavender: [59, 130, 246],
         cyan: [2, 132, 199],
-        signal: [97, 60, 255],
+        signal: [37, 99, 235],
         muted: [108, 112, 132],
         pillBg: 'rgba(255, 255, 255, 0.95)',
-        pillBorder: 'rgba(97, 60, 255, 0.28)',
+        pillBorder: 'rgba(37, 99, 235, 0.28)',
         coreBg: '#ffffff',
-        coreGlow: [97, 60, 255]
+        coreGlow: [37, 99, 235]
       };
     }
 
-    // Dark Mode — Luminous Indigo-Violet (#0B0B10 + #613CFF + #9B7CFF + #38BDF8)
+    // Dark Mode — Luminous Indigo-Violet (#07080B + #2563EB + #60A5FA + #38BDF8)
     if (state.mode === 'entropy') {
       return {
         ink: [242, 242, 247],
-        violet: [155, 124, 255],
-        lavender: [220, 211, 255],
+        violet: [96, 165, 250],
+        lavender: [191, 219, 254],
         cyan: [255, 92, 108],
         signal: [255, 92, 108],
         muted: [152, 158, 176],
-        pillBg: 'rgba(21, 21, 28, 0.92)',
+        pillBg: 'rgba(14, 18, 26, 0.92)',
         pillBorder: 'rgba(255, 92, 108, 0.36)',
-        coreBg: '#16111b',
+        coreBg: '#140f16',
         coreGlow: [255, 92, 108]
       };
     }
     if (state.mode === 'machine') {
       return {
         ink: [242, 242, 247],
-        violet: [97, 60, 255],
-        lavender: [155, 124, 255],
+        violet: [37, 99, 235],
+        lavender: [96, 165, 250],
         cyan: [56, 189, 248],
         signal: [56, 189, 248],
         muted: [152, 158, 176],
         pillBg: 'rgba(17, 17, 28, 0.94)',
         pillBorder: 'rgba(56, 189, 248, 0.42)',
-        coreBg: '#131324',
+        coreBg: '#0b1324',
         coreGlow: [56, 189, 248]
       };
     }
     return {
       ink: [242, 242, 247],
-      violet: [97, 60, 255],
-      lavender: [155, 124, 255],
+      violet: [37, 99, 235],
+      lavender: [96, 165, 250],
       cyan: [56, 189, 248],
-      signal: [155, 124, 255],
+      signal: [96, 165, 250],
       muted: [156, 162, 182],
-      pillBg: 'rgba(25, 19, 47, 0.92)',
-      pillBorder: 'rgba(155, 124, 255, 0.40)',
-      coreBg: '#19132f',
-      coreGlow: [97, 60, 255]
+      pillBg: 'rgba(12, 22, 41, 0.92)',
+      pillBorder: 'rgba(96, 165, 250, 0.40)',
+      coreBg: '#0c1629',
+      coreGlow: [37, 99, 235]
     };
   }
 
@@ -597,10 +597,10 @@
     const coreGrad = ctx.createRadialGradient(cx, cy - 8, 4, cx, cy, coreR);
     if (state.theme === 'light') {
       coreGrad.addColorStop(0, '#ffffff');
-      coreGrad.addColorStop(1, '#eee9ff');
+      coreGrad.addColorStop(1, '#e0ecff');
     } else {
-      coreGrad.addColorStop(0, '#2a1e5c');
-      coreGrad.addColorStop(1, '#120e24');
+      coreGrad.addColorStop(0, '#102347');
+      coreGrad.addColorStop(1, '#080e1c');
     }
     ctx.fillStyle = coreGrad;
     ctx.beginPath();
@@ -864,7 +864,7 @@
     const toY = (v) => padT + ((maxV - v) / (maxV - minV)) * gh;
 
     // Grid lines
-    c.strokeStyle = 'rgba(155, 124, 255, 0.14)';
+    c.strokeStyle = 'rgba(96, 165, 250, 0.14)';
     c.lineWidth = 1;
     [100, 97, 94.2, 91].forEach((val) => {
       const y = toY(val);
@@ -924,7 +924,7 @@
     for (let i = aiLine.length - 1; i >= 0; i--) c.lineTo(aiLine[i].x, aiLine[i].y);
     c.closePath();
     const gapGrad = c.createLinearGradient(padL, 0, w - padR, 0);
-    gapGrad.addColorStop(0, 'rgba(97, 60, 255, 0.22)');
+    gapGrad.addColorStop(0, 'rgba(37, 99, 235, 0.22)');
     gapGrad.addColorStop(1, 'rgba(52, 211, 153, 0.25)');
     c.fillStyle = gapGrad;
     c.fill();
@@ -938,7 +938,7 @@
 
     // Draw AIO2O Agent Strategy Line (Electric Violet -> Cyan)
     const aiGrad = c.createLinearGradient(padL, 0, w - padR, 0);
-    aiGrad.addColorStop(0, '#613CFF');
+    aiGrad.addColorStop(0, '#2563EB');
     aiGrad.addColorStop(1, '#38BDF8');
     c.beginPath();
     aiLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
@@ -968,7 +968,7 @@
         const bx = Math.min(w - padR - tw, Math.max(padL, node.p.x - tw / 2));
         const by = idx === 0 ? node.p.y - 24 : node.p.y + 10;
         drawRoundedRect(c, bx, by, tw, 18, 5);
-        c.fillStyle = 'rgba(21, 21, 28, 0.92)';
+        c.fillStyle = 'rgba(14, 18, 26, 0.92)';
         c.fill();
         c.strokeStyle = node.col;
         c.lineWidth = 1;
@@ -993,7 +993,7 @@
       const bx = gx - badgeW - 14;
       const by = gy - 26;
       drawRoundedRect(c, bx, by, badgeW, 32, 8);
-      c.fillStyle = '#19132F';
+      c.fillStyle = '#0C1629';
       c.fill();
       c.strokeStyle = '#34D399';
       c.lineWidth = 1.5;
@@ -1010,7 +1010,7 @@
     c.textAlign = 'left';
     c.fillStyle = '#FF5C6C';
     c.fillText('● 공급사 제시가', padL + 6, 14);
-    c.fillStyle = '#9B7CFF';
+    c.fillStyle = '#60A5FA';
     c.fillText('● AIO2O AI 목표가 전략', padL + 106, 14);
 
     if (dom.negoReadout) {
@@ -1038,7 +1038,7 @@
     const t = state.time * 3.2;
 
     // Subtle horizontal centerline
-    c.strokeStyle = 'rgba(155, 124, 255, 0.16)';
+    c.strokeStyle = 'rgba(96, 165, 250, 0.16)';
     c.lineWidth = 1;
     c.beginPath();
     c.moveTo(12, midY);
@@ -1085,7 +1085,7 @@
       else c.lineTo(x, y);
     }
     const cleanGrad = c.createLinearGradient(midX + 42, 0, w - 14, 0);
-    cleanGrad.addColorStop(0, '#9B7CFF');
+    cleanGrad.addColorStop(0, '#60A5FA');
     cleanGrad.addColorStop(0.5, '#38BDF8');
     cleanGrad.addColorStop(1, '#34D399');
     c.strokeStyle = cleanGrad;
@@ -1099,15 +1099,15 @@
     const chipY = midY - chipH / 2;
 
     const glow = c.createRadialGradient(midX, midY, 8, midX, midY, 76);
-    glow.addColorStop(0, 'rgba(97, 60, 255, 0.48)');
-    glow.addColorStop(1, 'rgba(97, 60, 255, 0)');
+    glow.addColorStop(0, 'rgba(37, 99, 235, 0.48)');
+    glow.addColorStop(1, 'rgba(37, 99, 235, 0)');
     c.fillStyle = glow;
     c.beginPath();
     c.arc(midX, midY, 76, 0, Math.PI * 2);
     c.fill();
 
     // Chip pins
-    c.strokeStyle = '#9B7CFF';
+    c.strokeStyle = '#60A5FA';
     c.lineWidth = 1.6;
     for (let i = 0; i < 5; i++) {
       const py = chipY + 16 + i * 18;
@@ -1118,9 +1118,9 @@
     }
 
     drawRoundedRect(c, chipX, chipY, chipW, chipH, 12);
-    c.fillStyle = '#19132F';
+    c.fillStyle = '#0C1629';
     c.fill();
-    c.strokeStyle = '#9B7CFF';
+    c.strokeStyle = '#60A5FA';
     c.lineWidth = 1.8;
     c.stroke();
 
@@ -1133,7 +1133,7 @@
     c.lineTo(chipX + chipW - 8, scanY);
     c.stroke();
 
-    c.fillStyle = '#DCD3FF';
+    c.fillStyle = '#BFDBFE';
     c.font = '700 10px "JetBrains Mono", monospace';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
@@ -1227,9 +1227,11 @@
       ? 'AIO2O 공식'
       : (state.data.domains.find((d) => d.id === item.domain)?.label || item.domain);
 
-    dom.dosIdx.textContent = isCore
-      ? `CORE / ${state.data.quanta.length} QUANTA`
-      : `QUANTUM ${String(state.selectedIdx + 1).padStart(2, '0')} / ${state.data.quanta.length}`;
+    if (dom.dosIdx) {
+      dom.dosIdx.textContent = isCore
+        ? `CORE / ${state.data.quanta.length}`
+        : `${String(state.selectedIdx + 1).padStart(2, '0')} / ${state.data.quanta.length}`;
+    }
     dom.dosDomain.textContent = domainLabel;
     dom.dosSource.textContent = `${item.source.name} (${item.source.date}) ↗`;
     dom.dosSource.href = item.source.url;
@@ -1237,15 +1239,17 @@
     dom.dosMetric.textContent = item.metric;
     dom.dosSummary.textContent = item.summary;
 
-    dom.dosTriple.innerHTML = '';
-    const s1 = document.createElement('span');
-    s1.textContent = item.triple.subject;
-    const s2 = document.createElement('span');
-    s2.className = 't-pred';
-    s2.textContent = `—[${item.triple.predicate}]→`;
-    const s3 = document.createElement('span');
-    s3.textContent = item.triple.object;
-    dom.dosTriple.append(s1, s2, s3);
+    if (dom.dosTriple) {
+      dom.dosTriple.innerHTML = '';
+      const s1 = document.createElement('span');
+      s1.textContent = item.triple.subject;
+      const s2 = document.createElement('span');
+      s2.className = 't-pred';
+      s2.textContent = `—[${item.triple.predicate}]→`;
+      const s3 = document.createElement('span');
+      s3.textContent = item.triple.object;
+      dom.dosTriple.append(s1, s2, s3);
+    }
 
     const snippet = isCore
       ? item.jsonldSnippet
@@ -1291,7 +1295,7 @@
     document.documentElement.setAttribute('data-theme', state.theme);
     try { localStorage.setItem('aio2o_theme', state.theme); } catch (e) {}
     const meta = document.getElementById('theme-color-meta');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#F6F6FB' : '#0B0B10');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#F6F8FB' : '#07080B');
     if (dom.themeIcon) dom.themeIcon.textContent = state.theme === 'light' ? '☾' : '☀';
     if (dom.themeLabel) dom.themeLabel.textContent = state.theme === 'light' ? 'DARK' : 'LIGHT';
   }
