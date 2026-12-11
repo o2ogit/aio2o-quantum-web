@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-11",
+  "policy": "1차 공개 언론 보도 및 공식 기관·기업 문서만 수록하며, 모든 정량 수치는 기준일과 원문 출처 URL에 직접 바인딩합니다.",
+  "sources": [
+    {
+      "id": "src-hankyung-20250902",
+      "outlet": "한국경제",
+      "date": "2025-09-02",
+      "title": "KT커머스 통합구매 AI 가격 협상 연간 2만8천 건 이상 자동화",
+      "url": "https://www.hankyung.com/article/2025090266741",
+      "quanta": ["q-kt-commerce", "q-kt-group"]
+    },
+    {
+      "id": "src-hankyung-20260205",
+      "outlet": "한경",
+      "date": "2026-02-05",
+      "title": "AIO2O 설립(2017.08.16) 및 AI 협상 평균 약 5~6% 이익률 개선 성과",
+      "url": "https://plus.hankyung.com/apps/newsinside.view?aid=202602057465d&category=&sns=y",
+      "quanta": ["q-margin-gain", "q-founded"]
+    },
+    {
+      "id": "src-mt-20250714",
+      "outlet": "머니투데이",
+      "date": "2025-07-14",
+      "title": "UN 산하 ITU AI for Good 2025 전 세계 320개 팀 중 금융 부문 수상",
+      "url": "https://www.mt.co.kr/industry/2025/07/14/2025071414234563113",
+      "quanta": ["q-itu-2025"]
+    },
+    {
+      "id": "src-mt-20260305",
+      "outlet": "머니투데이",
+      "date": "2026-03-05",
+      "title": "KT 공동 개발 AI 마케팅 자동화 ADO2 MWC 2026 상생협력관 글로벌 공개",
+      "url": "https://www.mt.co.kr/industry/2026/03/05/2026030513562291977",
+      "quanta": ["q-ado2-mwc", "q-kt-group"]
+    },
+    {
+      "id": "src-newswire-20251111",
+      "outlet": "뉴스와이어",
+      "date": "2025-11-11",
+      "title": "제1회 대한민국 인공지능 혁신대상 수상",
+      "url": "https://www.newswire.co.kr/newsRead.php?no=1022718",
+      "quanta": ["q-ai-innovation"]
+    },
+    {
+      "id": "src-newswire-20250703",
+      "outlet": "뉴스와이어",
+      "date": "2025-07-03",
+      "title": "마르시스 베트남 콘텐츠 자동 생성 플랫폼 개발 계약 및 추천 솔루션 MOU",
+      "url": "https://www.o2osolution.ai/cases/marusys/",
+      "quanta": ["q-marusys"]
+    },
+    {
+      "id": "src-newswire-20260512",
+      "outlet": "뉴스와이어",
+      "date": "2026-05-12",
+      "title": "포디움앤컴퍼니 강남미인 글로벌 AI 마케팅·협상 플랫폼 사업확산 MOU",
+      "url": "https://www.o2osolution.ai/cases/podium/",
+      "quanta": ["q-podium"]
+    },
+    {
+      "id": "src-newswire-20260715",
+      "outlet": "뉴스와이어",
+      "date": "2026-07-15",
+      "title": "서울 성동구 금남시장 ADO2 전통시장 홍보 자동화 상생 협약",
+      "url": "https://www.o2osolution.ai/cases/geumnam-market/",
+      "quanta": ["q-geumnam"]
+    },
+    {
+      "id": "src-web4ai-people",
+      "outlet": "Web4AI 피플 아카이브",
+      "date": "2026-10-07",
+      "title": "피플(people.webforai.kr) 검증 인물 지식 허브 — 공개 출처 609곳 연결",
+      "url": "https://people.webforai.kr/",
+      "quanta": ["q-web4ai"]
+    },
+    {
+      "id": "src-aeo-note-20261001",
+      "outlet": "AIO2O 현장 노트",
+      "date": "2026-10-01",
+      "title": "AEO 적용 기록: AI 크롤러 15종 허용 및 25문항·7대 답변 엔진 비교 검증",
+      "url": "https://www.o2osolution.ai/notes/aeo-site-record/",
+      "quanta": ["q-aeo-governance"]
+    }
+  ]
+}
