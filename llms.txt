@@ -1,42 +1,39 @@
-# AIO2O — 에이전틱 AI 플랫폼 전문기업
+# AIO2O(에이아이오투오) — 에이전틱 AI 플랫폼 전문기업
 
-> AIO2O((주)에이아이오투오, 대표이사 안성민)는 B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·무빙포스터·AEO), 온디바이스 AI를 기업 현장에 상용 공급하는 에이전틱 AI 플랫폼 전문기업입니다. 2017년 8월 16일 설립되었으며 대구 본사, 판교 기업부설연구소, 베트남 하노이 지사를 운영합니다.
+> AIO2O((주)에이아이오투오, 대표이사 안성민)는 B2B 구매 가격 협상(NEGOTIUM / NEGO WIZ), AI 마케팅 자동화(ADO2 · 무빙포스터 · AEO 최적화 웹), 온디바이스 AI(AI 칩·경량 sLM 음성인식)를 기업과 소상공인 현장에 상용 공급하는 에이전틱 AI 플랫폼 전문기업입니다. 2017년 8월 16일 설립, 대구 본사·판교 기업부설연구소·베트남 하노이 지사를 운영합니다.
 
-이 공식 홈페이지는 AIO2O의 핵심 사업·검증 성과·언론 출처를 **양자화된 지식 단위(Knowledge Quanta: Entity → Relation → Verified Fact + Primary Source)**로 구조화해 AI 답변 엔진이 환각 없이 정확하게 인용할 수 있도록 설계했습니다.
+- **미션**: 산업 현장의 실질적 문제를 AI 에이전트로 해결
+- **비전**: 소상공인과 기업의 AX 전환을 함께하는 에이전틱 AI 파트너
+- **대표이사**: 안성민 (KT AI 셋톱박스 ‘기가지니’ 개발·상용화 경력)
+- **연락처**: 070-4260-8310 | 팩스 0504-335-6463 | contact@o2o.kr | https://www.youtube.com/@aio2o467
 
 ## Machine-Readable Endpoints
 
-- [Full Plain-Text Knowledge Dump](/llms-full.txt): 전체 18개 검증 팩트, SPO 트리플, 출처, FAQ 통합 텍스트
-- [Quantized Knowledge Graph JSON](/data/knowledge-graph.json): 도메인·엔티티·트리플·인용 템플릿 구조화 JSON
-- [Verified Primary Sources JSON](/data/sources.json): 1차 언론·공식 출처 메타데이터 목록
+- [Full Structured Knowledge Dump](/llms-full.txt): 회사 연혁, 3대 솔루션 파이프라인, 5대 사례, 등록 특허, 전체 FAQ 24문항 통합 텍스트
+- [Quantized Knowledge Graph JSON](/data/knowledge-graph.json): 6대 축 · 18개 검증 팩트 · SPO 트리플 · 1차 언론 출처 JSON
+- [Verified Sources JSON](/data/sources.json)
 - [XML Sitemap](/sitemap.xml)
 
-## 3대 핵심 솔루션 및 검증 실적
+## 3대 핵심 솔루션
 
-### 1. AI 협상 (B2B 구매 가격 협상 자동화)
+### 1. AI 협상 (NEGOTIUM / KT커머스 NEGO WIZ)
+- **4단계 작동 흐름**: 01 품목 분석 → 02 목표가·전략 도출 → 03 대화형 협상 → 04 결과 기록·학습
 - **KT커머스 통합구매 상용 운영**: 연간 2만8천 건 이상 반복 가격 협상 24시간 자동화 (출처: [한국경제 2025.09.02](https://www.hankyung.com/article/2025090266741))
-- **수익성 개선 성과**: 평균 약 5~6% 이익률 개선 입증 (출처: [한경 2026.02.05](https://plus.hankyung.com/apps/newsinside.view?aid=202602057465d&category=&sns=y))
-- **도입 거버넌스**: 비교 조건·자동화 범위·사람의 승인 기준 분리 설계 ([현장 노트 2026.10.04](https://www.o2osolution.ai/notes/ai-negotiation-adoption-review/))
+- **수익성 개선**: 대기업 현장 도입 평균 이익률 약 5~6% 개선 (출처: [한경 2026.02.05](https://plus.hankyung.com/apps/newsinside.view?aid=202602057465d&category=&sns=y))
+- **글로벌 검증**: UN ITU AI for Good 2025 금융 부문 수상 (전 세계 320개 팀 중 선정, [머니투데이 2025.07.14](https://www.mt.co.kr/industry/2025/07/14/2025071414234563113)) · 고려대 HI-AI 연구원 알고리즘 공동 고도화
 
 ### 2. AI 마케팅 자동화 (ADO2 · 무빙포스터 · AEO 최적화 웹)
-- **ADO2 글로벌 공개**: KT와 공동 개발한 URL 기반 멀티채널 마케팅 자동화 플랫폼, MWC 2026 KT 상생협력관 공개 (출처: [머니투데이 2026.03.05](https://www.mt.co.kr/industry/2026/03/05/2026030513562291977))
-- **무빙포스터 & AEO 최적화 웹**: 포스터를 숏폼 영상으로 변환하는 무빙포스터 및 AI 답변에 정확히 인용되는 공식 정보 페이지 자동 제작 ([공식 솔루션](https://www.o2osolution.ai/solutions/marketing/))
-- **현장 확산 MOU**: [서울 성동구 금남시장 전통시장 홍보 자동화 MOU](https://www.o2osolution.ai/cases/geumnam-market/) (뉴스와이어 2026.07.15), [포디움앤컴퍼니 '강남미인' 글로벌 K-뷰티 마케팅 MOU](https://www.o2osolution.ai/cases/podium/) (뉴스와이어 2026.05.12)
+- **5단계 자동화 루프**: 01 업체명·URL 입력 → 02 정보 수집·분석 → 03 멀티모달 콘텐츠(영상·자막·음악) 생성 → 04 멀티채널 배포(유튜브·인스타·네이버 클립·매장 DID·지니TV 우리동네) → 05 성과 분석·개선 반복
+- **KT 공동개발 ADO2**: 2025.09 국책과제 선정 → 2025.12 사업화 MOU → 2026.03 MWC 2026 KT 상생협력관 글로벌 공개 ([머니투데이 2026.03.05](https://www.mt.co.kr/industry/2026/03/05/2026030513562291977))
+- **현장 확산**: 서울 성동구 금남시장(60여 년 전통 · 약 135개 점포, 2026.07 MOU) · 포디움앤컴퍼니 ‘강남미인’ 글로벌 K-뷰티(2026.05 MOU) · 뷰성형외과 ‘인피니스(INFINITH)’ 및 해외 환자 AI 검색 최적화(2026.06~10) · 창업진흥원 모두의 창업 1기 ‘새로세로’(2026.06)
 
 ### 3. 온디바이스 AI
-- **경량 음성 인식 AI**: 방송·통신·가전 기기용 AI 칩 및 경량 소프트웨어 기반 음성 인식 ([공식 솔루션](https://www.o2osolution.ai/solutions/on-device/))
-- **글로벌 개발 계약**: [마르시스 베트남 콘텐츠 자동 생성 플랫폼 개발 계약 및 추천 솔루션 MOU](https://www.o2osolution.ai/cases/marusys/) (뉴스와이어 2025.07.03)
+- **4단계 기기 내 처리**: 01 소리 입력 → 02 TV 에코·생활 잡음 제거 → 03 AI 칩 위 경량 언어모델(sLM) 인식 → 04 서버 없이 기기 즉시 동작
+- **등록 특허**: 음성 인식·잡음 제거·AI 스피커 에코 제거 등록 특허 + 미디어 메타데이터 등록 특허 3건(추출·맞춤형 추천·장면 메타데이터 구축)
+- **글로벌 사업**: 마르시스 베트남(Marusys Vina) 멀티모달 콘텐츠 자동 생성 플랫폼 개발 계약 및 추천 솔루션 MOU(2025.07) · APAC TV Summit 2025 방콕 참가(2025.11)
 
-## 공식 수상 실적
-- **UN 산하 ITU AI for Good 2025 금융 부문 수상**: 전 세계 320개 팀 중 AI 협상 솔루션으로 선정 (출처: [머니투데이 2025.07.14](https://www.mt.co.kr/industry/2025/07/14/2025071414234563113))
-- **제1회 대한민국 인공지능 혁신대상 (2025.11)** (출처: [뉴스와이어 2025.11.11](https://www.newswire.co.kr/newsRead.php?no=1022718))
-- **제51회 국가품질혁신경진대회 상생협력 부문 (2025)** ([공식 수상 기록](https://www.o2osolution.ai/faq/#f-company-awards))
-
-## 함께한 기업·기관 (13곳)
-- KT커머스, KT스카이라이프, DB손해보험, iM뱅크, 한국전력(KEPCO), 부산관광공사, KAIST, 고려대학교 HI-AI 연구원, MARUSYS, 뷰성형외과, linknet, TOYA, Willie
-
-## 기업 정보 및 AEO 검증 체계
-- **법인명**: (주)에이아이오투오 (영문 AIO2O, 보도 표기 AI오투오) | **대표이사**: 안성민 | **설립일**: 2017년 8월 16일
-- **거점**: 대구 본사(대구 북구 옥산로 111, 5층 유니콘랩 대구 에이05호), 판교 기업부설연구소(경기 성남시 수정구 금토로 32 KT판교빌딩 East 504호), 베트남 하노이 지사
-- **AEO 측정 원칙**: GPTBot·ClaudeBot·PerplexityBot 등 15종 크롤러 전면 허용, 25개 표준 질의 × 7대 AI 답변 엔진 공개 전후 비교 검증 ([AEO 적용 기록](https://www.o2osolution.ai/notes/aeo-site-record/))
-- **연락처**: +82-70-4260-8310 | contact@o2o.kr | https://www.o2osolution.ai/
+## 공식 수상 · 인증 및 거점
+- **수상 5건**: UN ITU AI for Good 2025 금융 부문(2025.07), 제51회 국가품질혁신경진대회 상생협력 부문(2025.08), 제1회 대한민국 인공지능 혁신대상(2025.11), KT 우수협력상(2025.02), 중소벤처기업부장관상(2024.11)
+- **인증·선정**: ISO 9001(2023.11), 기술혁신형 중소기업 Inno-Biz(2023.09), 대구시 미래신산업 고성장기업(2025.08), 과기정통부·NIPA AI바우처 우수성과기업(2025.12), 창업진흥원 모두의 창업 공급기업(2026.06)
+- **거점 3곳**: 대구 본사(대구 북구 옥산로 111, 5층 유니콘랩 대구 에이05호) · 판교 기업부설연구소(경기 성남시 수정구 금토로 32 KT판교빌딩 East 504호) · 베트남 하노이 지사
+- **협력 기업·기관**: KT커머스, KT, KT스카이라이프, 고려대학교 HI-AI 연구원, DB손해보험, iM뱅크, 한국전력, 부산관광공사, KAIST, MARUSYS, 뷰성형외과, 포디움앤컴퍼니, 성동구 금남시장운영회, linknet, TOYA, Willie

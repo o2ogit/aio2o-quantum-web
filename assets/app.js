@@ -1,15 +1,16 @@
 /* ==========================================================================
-   AIO2O — 3D Knowledge Quantization Lattice Engine (60fps HiDPI Canvas)
-   - True 3D perspective projection, geodesic meridians & 380 physics particles
-   - Live physical state transitions: 00 Entropy <-> 01 Quantized <-> 02 Machine
-   - Smooth 3D drag/touch inertia, auto-focus vertex rotation & leader callouts
-   - Zero-Hallucination Grounded Q&A & Live Machine File Preview
+   AIO2O Official Corporate Homepage — Interactive AI Motion Suite
+   1. Luminous Violet 3D Knowledge Quantization Lattice (#quantum-canvas)
+   2. AI Negotiation Live Price-Convergence Simulator (#nego-canvas)
+   3. On-Device AI Acoustic Noise & TV-Echo Cancellation DSP (#acoustic-canvas)
+   4. Scroll Progress, Staggered Reveals, Cubic KPI Count-Up & Marquee Control
+   5. Dual Theme Toggle, 3-Solution Studio, 24-FAQ Filter, Modals & Inquiry Form
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // Official AIO2O Vector Wordmark Path2D Cache (436.13 x 71.71) for infinite-res canvas core
+  // Official AIO2O Vector Wordmark Path2D Cache (436.13 x 71.71)
   const AIO2O_LOGO_PATHS = [
     'M390.07,71.5c-30.68,0-46.06-11-46.06-35.67S359.39.26,390.07.26s46.06,10.93,46.06,35.57S420.74,71.5,390.07,71.5Zm0-61.85c-24.32,0-35,6.8-35,26.18s10.66,26.29,35,26.29,35-6.9,35-26.29S414.38,9.65,390.07,9.65Z',
     'M254.35,70.37V49.58c0-12.6,8.52-18.69,24.11-18.69h30c11,0,15.8-3.67,15.8-10.39,0-8.19-7.28-10.71-21.44-10.71H258.35L265.53.13h41.86c19.79,0,27.49,8.09,27.49,19.74s-7.39,19.42-25.44,19.42h-30c-9.43,0-14.36,3.05-14.36,10.19V60.82H335.9l-7.18,9.55Z',
@@ -29,75 +30,52 @@
     'NO_CITATION_FOUND'
   ];
 
-  // Deterministic pseudo-random generator for clean reproducible 3D topology
   function mulberry32(seed) {
     let a = seed >>> 0;
     return function () {
       a |= 0;
-      a = (a + 0x6D2B79F5) | 0;
+      a = (a + 0x6d2b79f5) | 0;
       let t = Math.imul(a ^ (a >>> 15), 1 | a);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
 
-  // Application State
-  const state = {
-    data: null,
-    theme: 'dark', // 'dark' (Obsidian default) | 'light' (Archival Paper)
-    mode: 'quantized', // 'entropy' | 'quantized' | 'machine'
-    activeAxis: 'all',
-    selectedIdx: -1, // -1 = Core AIO2O, 0..17 = quanta index
-    hoveredIdx: -1,
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
 
-    // 3D Camera & Physics
-    rotY: 0.42,
-    rotX: 0.22,
-    velY: 0.0024,
-    velX: 0,
-    targetRotY: null,
-    targetRotX: null,
-    dragging: false,
-    dragMoved: false,
-    lastPtrX: 0,
-    lastPtrY: 0,
-    mouseNdcX: 0,
-    mouseNdcY: 0,
+  function rgba(rgb, a) {
+    return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  }
 
-    // Quantization morph factor: 0 = chaos noise, 1 = crisp 3D geodesic lattice
-    // Starts at 0.12 on load so user immediately witnesses physical crystallization!
-    quantMorph: 0.12,
-    quantVel: 0,
-    quantTarget: 1.0,
+  function drawRoundedRect(c, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.lineTo(x + w - rr, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr);
+    c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    c.lineTo(x + rr, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rr);
+    c.lineTo(x, y + rr);
+    c.quadraticCurveTo(x, y, x + rr, y);
+    c.closePath();
+  }
 
-    // 3D Geometry Pools
-    particles: [],
-    vertices: [],
-    constellationEdges: [],
-    pulses: [],
-    projectedVertices: [],
+  function normalizeAngleDelta(target, current) {
+    let diff = (target - current) % (Math.PI * 2);
+    if (diff > Math.PI) diff -= Math.PI * 2;
+    if (diff < -Math.PI) diff += Math.PI * 2;
+    return diff;
+  }
 
-    // Canvas metrics
-    width: 600,
-    height: 500,
-    dpr: Math.min(window.devicePixelRatio || 1, 2),
-    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    time: 0
-  };
-
-  const dom = {};
-  let ctx = null;
-
-  // =========================================================================
-  // 3D MATH & PROJECTION
-  // =========================================================================
   function rotate3D(x, y, z, rx, ry) {
-    // Rotate around Y
     const cy = Math.cos(ry);
     const sy = Math.sin(ry);
     const x1 = x * cy - z * sy;
     const z1 = x * sy + z * cy;
-    // Rotate around X
     const cx = Math.cos(rx);
     const sx = Math.sin(rx);
     const y2 = y * cx - z1 * sx;
@@ -115,59 +93,95 @@
     };
   }
 
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
+  // Global Application State
+  const state = {
+    data: null,
+    theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+    mode: 'quantized', // 'entropy' | 'quantized' | 'machine'
+    activeAxis: 'all',
+    selectedIdx: -1,
+    hoveredIdx: -1,
+    activeSol: 'negotiation',
 
-  function normalizeAngleDelta(target, current) {
-    let diff = (target - current) % (Math.PI * 2);
-    if (diff > Math.PI) diff -= Math.PI * 2;
-    if (diff < -Math.PI) diff += Math.PI * 2;
-    return diff;
-  }
+    // 3D Camera & Physics
+    rotY: 0.42,
+    rotX: 0.22,
+    velY: 0.0026,
+    velX: 0,
+    targetRotY: null,
+    targetRotX: null,
+    dragging: false,
+    dragMoved: false,
+    lastPtrX: 0,
+    lastPtrY: 0,
+    mouseNdcX: 0,
+    mouseNdcY: 0,
+
+    // Quantization Morph (starts at 0.14 so user immediately sees live crystallization)
+    quantMorph: 0.14,
+    quantVel: 0,
+    quantTarget: 1.0,
+
+    particles: [],
+    vertices: [],
+    constellationEdges: [],
+    pulses: [],
+    projectedVertices: [],
+
+    width: 600,
+    height: 500,
+    dpr: Math.min(window.devicePixelRatio || 1, 2),
+    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    time: 0,
+
+    // Live Negotiation Simulator Progress
+    negoProgress: 0,
+    negoHoldTimer: 0
+  };
+
+  const dom = {};
+  let ctx = null;
+  let negoCtx = null;
+  let acousticCtx = null;
 
   // =========================================================================
-  // BUILD 3D QUANTIZATION GEOMETRY (18 Fibonacci Vertices + 360 Lattice Particles)
+  // 1. 3D KNOWLEDGE QUANTIZATION LATTICE (PROPOSAL LUMINOUS VIOLET PALETTE)
   // =========================================================================
   function build3DTopology() {
     const rand = mulberry32(20261211);
     const quanta = state.data.quanta;
     const n = quanta.length;
-
-    // 1. Place 18 Verified Fact Vertices cleanly on a Fibonacci Sphere
-    // Grouped gently by domain sector for coherent geodesic constellations
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
     state.vertices = quanta.map((q, i) => {
-      const y = 1 - (i / (n - 1)) * 1.56 - 0.22; // Keep clear of exact poles (-0.78..+0.78)
+      const y = 1 - (i / (n - 1)) * 1.54 - 0.23;
       const rAtY = Math.sqrt(Math.max(0.05, 1 - y * y));
       const theta = goldenAngle * i * 1.65;
       const lx = Math.cos(theta) * rAtY;
       const lz = Math.sin(theta) * rAtY;
 
-      // Scattered entropy coordinates (wild diffuse cloud)
       const cRad = 0.55 + rand() * 1.15;
       const cPhi = Math.acos(2 * rand() - 1);
       const cTheta = rand() * Math.PI * 2;
-      const cx = cRad * Math.sin(cPhi) * Math.cos(cTheta);
-      const cy = cRad * Math.sin(cPhi) * Math.sin(cTheta);
-      const cz = cRad * Math.cos(cPhi);
 
       return {
         idx: i,
         q,
         domainObj: state.data.domains.find((d) => d.id === q.domain),
         lattice: { x: lx, y, z: lz },
-        chaos: { x: cx, y: cy, z: cz },
+        chaos: {
+          x: cRad * Math.sin(cPhi) * Math.cos(cTheta),
+          y: cRad * Math.sin(cPhi) * Math.sin(cTheta),
+          z: cRad * Math.cos(cPhi)
+        },
         driftPhase: rand() * Math.PI * 2,
         driftSpeed: 0.4 + rand() * 0.7
       };
     });
 
-    // 2. Build Geodesic Constellation Edges (connect same-domain vertices + nearest neighbors)
     state.constellationEdges = [];
     for (let i = 0; i < state.vertices.length; i++) {
       const a = state.vertices[i];
-      // Connect to same-domain peers
       for (let j = i + 1; j < state.vertices.length; j++) {
         const b = state.vertices[j];
         const dist = Math.hypot(
@@ -175,28 +189,23 @@
           a.lattice.y - b.lattice.y,
           a.lattice.z - b.lattice.z
         );
-        if (a.q.domain === b.q.domain || dist < 0.76) {
+        if (a.q.domain === b.q.domain || dist < 0.78) {
           state.constellationEdges.push({
             a: i,
             b: j,
-            sameDomain: a.q.domain === b.q.domain,
-            domain: a.q.domain
+            sameDomain: a.q.domain === b.q.domain
           });
         }
       }
     }
 
-    // 3. Build 360 Precision Micro-Quanta Particles
-    // 240 snap onto geodesic sphere lattice; 120 snap onto 3 orthogonal astrolabe calibration rings
     state.particles = [];
-    const totalP = 360;
-    for (let i = 0; i < totalP; i++) {
+    for (let i = 0; i < 360; i++) {
       let lx, ly, lz, ringType = 0;
       if (i < 240) {
-        const k = i;
-        const py = 1 - (k / 239) * 2;
+        const py = 1 - (i / 239) * 2;
         const rr = Math.sqrt(Math.max(0, 1 - py * py));
-        const th = goldenAngle * k;
+        const th = goldenAngle * i;
         const shellR = i % 5 === 0 ? 0.62 : 1.0;
         lx = Math.cos(th) * rr * shellR;
         ly = py * shellR;
@@ -204,29 +213,16 @@
       } else {
         const k = i - 240;
         const ang = (k / 40) * Math.PI * 2;
-        const rRing = 1.14;
+        const rRing = 1.15;
         if (k < 40) {
-          // Equatorial ring
-          lx = Math.cos(ang) * rRing;
-          ly = 0;
-          lz = Math.sin(ang) * rRing;
-          ringType = 1;
+          lx = Math.cos(ang) * rRing; ly = 0; lz = Math.sin(ang) * rRing; ringType = 1;
         } else if (k < 80) {
-          // Tilted meridian ring A
-          lx = Math.cos(ang) * rRing;
-          ly = Math.sin(ang) * rRing * 0.86;
-          lz = Math.sin(ang) * rRing * 0.50;
-          ringType = 2;
+          lx = Math.cos(ang) * rRing; ly = Math.sin(ang) * rRing * 0.86; lz = Math.sin(ang) * rRing * 0.5; ringType = 2;
         } else {
-          // Tilted meridian ring B
-          lx = Math.cos(ang) * rRing * 0.50;
-          ly = Math.sin(ang) * rRing * 0.86;
-          lz = Math.cos(ang) * rRing * 0.86;
-          ringType = 3;
+          lx = Math.cos(ang) * rRing * 0.5; ly = Math.sin(ang) * rRing * 0.86; lz = Math.cos(ang) * rRing * 0.86; ringType = 3;
         }
       }
 
-      // Entropy chaos positions
       const cr = 0.35 + rand() * 1.45;
       const cPhi = Math.acos(2 * rand() - 1);
       const cTh = rand() * Math.PI * 2;
@@ -238,22 +234,21 @@
         ringType,
         phase: rand() * Math.PI * 2,
         speed: 0.35 + rand() * 0.85,
-        size: ringType > 0 ? 1.15 : (rand() > 0.72 ? 1.65 : 1.05)
+        size: ringType > 0 ? 1.4 : (rand() > 0.72 ? 1.9 : 1.15)
       });
     }
 
-    // 4. Signal Pulses (Citation Photons firing from verified vertices into AIO2O core)
     state.pulses = [];
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 18; i++) {
       state.pulses.push({
         vertexIdx: i % state.vertices.length,
         t: rand(),
-        speed: 0.0045 + rand() * 0.004
+        speed: 0.0048 + rand() * 0.0042,
+        isCyan: i % 3 === 0
       });
     }
   }
 
-  // Rotate camera smoothly so chosen vertex faces front-center
   function focusVertex3D(idx) {
     if (idx < 0 || !state.vertices[idx]) {
       state.targetRotY = null;
@@ -261,7 +256,6 @@
       return;
     }
     const v = state.vertices[idx].lattice;
-    // Target rotY so rotated z is maximized (+front) and x ~ 0
     const desiredRotY = Math.atan2(v.x, v.z);
     const xzDist = Math.hypot(v.x, v.z);
     const desiredRotX = Math.max(-0.75, Math.min(0.75, Math.atan2(v.y, xzDist) * 0.75));
@@ -269,10 +263,95 @@
     state.targetRotX = desiredRotX;
   }
 
-  // =========================================================================
-  // CANVAS RENDERING (Museum-Grade Architectural Optics)
-  // =========================================================================
-  function resizeCanvas() {
+  function getPalette() {
+    if (state.theme === 'light') {
+      if (state.mode === 'entropy') {
+        return {
+          ink: [20, 20, 29],
+          violet: [97, 60, 255],
+          lavender: [130, 96, 255],
+          cyan: [2, 132, 199],
+          signal: [229, 72, 77],
+          muted: [108, 112, 132],
+          pillBg: 'rgba(255, 255, 255, 0.94)',
+          pillBorder: 'rgba(229, 72, 77, 0.32)',
+          coreBg: '#ffffff',
+          coreGlow: [229, 72, 77]
+        };
+      }
+      if (state.mode === 'machine') {
+        return {
+          ink: [20, 20, 29],
+          violet: [97, 60, 255],
+          lavender: [108, 71, 255],
+          cyan: [2, 132, 199],
+          signal: [2, 132, 199],
+          muted: [92, 96, 118],
+          pillBg: 'rgba(255, 255, 255, 0.95)',
+          pillBorder: 'rgba(2, 132, 199, 0.35)',
+          coreBg: '#f3efff',
+          coreGlow: [2, 132, 199]
+        };
+      }
+      return {
+        ink: [20, 20, 29],
+        violet: [97, 60, 255],
+        lavender: [125, 92, 255],
+        cyan: [2, 132, 199],
+        signal: [97, 60, 255],
+        muted: [108, 112, 132],
+        pillBg: 'rgba(255, 255, 255, 0.95)',
+        pillBorder: 'rgba(97, 60, 255, 0.28)',
+        coreBg: '#ffffff',
+        coreGlow: [97, 60, 255]
+      };
+    }
+
+    // Dark Mode — Luminous Indigo-Violet (#0B0B10 + #613CFF + #9B7CFF + #38BDF8)
+    if (state.mode === 'entropy') {
+      return {
+        ink: [242, 242, 247],
+        violet: [155, 124, 255],
+        lavender: [220, 211, 255],
+        cyan: [255, 92, 108],
+        signal: [255, 92, 108],
+        muted: [152, 158, 176],
+        pillBg: 'rgba(21, 21, 28, 0.92)',
+        pillBorder: 'rgba(255, 92, 108, 0.36)',
+        coreBg: '#16111b',
+        coreGlow: [255, 92, 108]
+      };
+    }
+    if (state.mode === 'machine') {
+      return {
+        ink: [242, 242, 247],
+        violet: [97, 60, 255],
+        lavender: [155, 124, 255],
+        cyan: [56, 189, 248],
+        signal: [56, 189, 248],
+        muted: [152, 158, 176],
+        pillBg: 'rgba(17, 17, 28, 0.94)',
+        pillBorder: 'rgba(56, 189, 248, 0.42)',
+        coreBg: '#131324',
+        coreGlow: [56, 189, 248]
+      };
+    }
+    return {
+      ink: [242, 242, 247],
+      violet: [97, 60, 255],
+      lavender: [155, 124, 255],
+      cyan: [56, 189, 248],
+      signal: [155, 124, 255],
+      muted: [156, 162, 182],
+      pillBg: 'rgba(25, 19, 47, 0.92)',
+      pillBorder: 'rgba(155, 124, 255, 0.40)',
+      coreBg: '#19132f',
+      coreGlow: [97, 60, 255]
+    };
+  }
+
+  function resizeHeroCanvas() {
+    if (!dom.heroVisual || !dom.canvas) return;
     const rect = dom.heroVisual.getBoundingClientRect();
     state.width = Math.max(260, Math.floor(rect.width));
     state.height = Math.max(220, Math.floor(rect.height));
@@ -285,74 +364,7 @@
     ctx = dom.canvas.getContext('2d');
   }
 
-  function getPalette() {
-    if (state.theme === 'light') {
-      if (state.mode === 'machine') {
-        return {
-          ink: [10, 10, 10],
-          muted: [110, 109, 103],
-          signal: [10, 10, 10],
-          pillBg: 'rgba(244, 243, 238, 0.95)',
-          pillBorder: 'rgba(10, 10, 10, 0.28)',
-          coreBg: '#eeede7'
-        };
-      }
-      if (state.mode === 'entropy') {
-        return {
-          ink: [13, 13, 12],
-          muted: [138, 136, 128],
-          signal: [185, 28, 28],
-          pillBg: 'rgba(246, 245, 240, 0.94)',
-          pillBorder: 'rgba(13, 13, 12, 0.16)',
-          coreBg: '#f2f1ec'
-        };
-      }
-      return {
-        ink: [13, 13, 12],
-        muted: [122, 120, 113],
-        signal: [26, 68, 255],
-        pillBg: 'rgba(246, 245, 240, 0.95)',
-        pillBorder: 'rgba(13, 13, 12, 0.18)',
-        coreBg: '#f6f5f0'
-      };
-    }
-
-    // Obsidian Dark Theme (Default)
-    if (state.mode === 'machine') {
-      return {
-        ink: [255, 255, 255],
-        muted: [132, 131, 125],
-        signal: [244, 243, 238],
-        pillBg: 'rgba(8, 8, 11, 0.94)',
-        pillBorder: 'rgba(255, 255, 255, 0.28)',
-        coreBg: '#050507'
-      };
-    }
-    if (state.mode === 'entropy') {
-      return {
-        ink: [244, 243, 238],
-        muted: [122, 120, 114],
-        signal: [224, 82, 82],
-        pillBg: 'rgba(13, 12, 14, 0.92)',
-        pillBorder: 'rgba(244, 243, 238, 0.16)',
-        coreBg: '#090809'
-      };
-    }
-    return {
-      ink: [244, 243, 238],
-      muted: [134, 133, 126],
-      signal: [216, 168, 94],
-      pillBg: 'rgba(13, 13, 17, 0.94)',
-      pillBorder: 'rgba(244, 243, 238, 0.20)',
-      coreBg: '#08080a'
-    };
-  }
-
-  function rgba(rgb, a) {
-    return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`;
-  }
-
-  function drawFrame() {
+  function drawHero3D() {
     if (!ctx || !state.data) return;
     const w = state.width;
     const h = state.height;
@@ -363,8 +375,7 @@
     ctx.clearRect(0, 0, w, h);
 
     const cx = w * 0.5;
-    // Slight vertical offset on desktop to sit centered between top HUD and bottom axis bar
-    const cy = isMobile ? h * 0.52 : h * 0.485;
+    const cy = isMobile ? h * 0.52 : h * 0.49;
     const radius = isMobile
       ? Math.min(w * 0.34, h * 0.36)
       : Math.min(w * 0.30, h * 0.355);
@@ -373,37 +384,46 @@
     const rx = state.rotX + (state.dragging ? 0 : state.mouseNdcY * 0.12);
     const ry = state.rotY + (state.dragging ? 0 : state.mouseNdcX * 0.16);
 
-    // 1. ARCHITECTURAL CALIBRATION COMPASS BACKDROP (Fades in with quantization)
+    // 0. LUMINOUS RADIAL BLOOM & PULSE WAVE BEHIND SPHERE
+    const bloomR = radius * 1.45;
+    const bloom = ctx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, bloomR);
+    bloom.addColorStop(0, rgba(pal.coreGlow, state.theme === 'light' ? 0.16 : 0.32));
+    bloom.addColorStop(0.48, rgba(pal.lavender, state.theme === 'light' ? 0.07 : 0.12));
+    bloom.addColorStop(1, rgba(pal.coreGlow, 0));
+    ctx.fillStyle = bloom;
+    ctx.beginPath();
+    ctx.arc(cx, cy, bloomR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Expanding Signal Pulse Ring from Center Core
+    if (qm > 0.35 && !state.reducedMotion) {
+      const waveT = (state.time * 0.36) % 1;
+      const waveR = lerp(radius * 0.22, radius * 1.28, waveT);
+      const waveAlpha = (1 - waveT) * (1 - waveT) * 0.34 * qm;
+      ctx.strokeStyle = rgba(pal.lavender, waveAlpha);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, waveR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 1. CALIBRATION ORBITAL BEZEL
     if (qm > 0.08) {
       const outerR = radius * 1.24;
       ctx.save();
-      ctx.strokeStyle = rgba(pal.ink, 0.085 * qm);
+      ctx.strokeStyle = rgba(pal.lavender, 0.22 * qm);
       ctx.lineWidth = 1;
-
-      // Outer precision ring
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Equatorial hairline crosshairs extending softly beyond sphere
-      ctx.beginPath();
-      ctx.moveTo(cx - outerR - 18, cy);
-      ctx.lineTo(cx - radius * 0.28, cy);
-      ctx.moveTo(cx + radius * 0.28, cy);
-      ctx.lineTo(cx + outerR + 18, cy);
-      ctx.moveTo(cx, cy - outerR - 14);
-      ctx.lineTo(cx, cy - radius * 0.28);
-      ctx.moveTo(cx, cy + radius * 0.28);
-      ctx.lineTo(cx, cy + outerR + 14);
-      ctx.stroke();
-
-      // Fine degree calibration ticks around outer bezel
+      // Fine degree ticks
       for (let i = 0; i < 72; i++) {
         const a = (i / 72) * Math.PI * 2 + state.rotY * 0.15;
         const major = i % 9 === 0;
         const r1 = outerR - (major ? 6 : 3);
-        const r2 = outerR + (major ? 2 : 0);
-        ctx.strokeStyle = rgba(pal.ink, (major ? 0.28 : 0.10) * qm);
+        const r2 = outerR + (major ? 2.5 : 0);
+        ctx.strokeStyle = rgba(major ? pal.signal : pal.lavender, (major ? 0.58 : 0.18) * qm);
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
         ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
@@ -412,28 +432,26 @@
       ctx.restore();
     }
 
-    // 2. 3D GEODESIC MERIDIAN & LATITUDE ARCS (Clean scientific globe skeleton)
+    // 2. 3D GEODESIC MERIDIANS & LATITUDE RINGS
     if (qm > 0.15) {
       ctx.save();
-      ctx.lineWidth = 0.75;
-      // 6 Great-Circle Meridians
+      ctx.lineWidth = 0.8;
       for (let m = 0; m < 6; m++) {
         const phi = (m / 6) * Math.PI;
         ctx.beginPath();
         for (let s = 0; s <= 48; s++) {
           const t = (s / 48) * Math.PI * 2;
-          const x = Math.sin(t) * Math.cos(phi);
-          const y = Math.cos(t);
-          const z = Math.sin(t) * Math.sin(phi);
-          const pr = project(rotate3D(x, y, z, rx, ry), cx, cy, radius);
+          const pr = project(
+            rotate3D(Math.sin(t) * Math.cos(phi), Math.cos(t), Math.sin(t) * Math.sin(phi), rx, ry),
+            cx, cy, radius
+          );
           if (s === 0) ctx.moveTo(pr.sx, pr.sy);
           else ctx.lineTo(pr.sx, pr.sy);
         }
-        ctx.strokeStyle = rgba(pal.ink, 0.065 * qm);
+        ctx.strokeStyle = rgba(pal.lavender, 0.14 * qm);
         ctx.stroke();
       }
-      // 3 Latitude Parallels (-35deg, 0deg, +35deg)
-      [-0.56, 0, 0.56].forEach((latY) => {
+      [-0.54, 0, 0.54].forEach((latY) => {
         const rLat = Math.sqrt(1 - latY * latY);
         ctx.beginPath();
         for (let s = 0; s <= 48; s++) {
@@ -442,13 +460,13 @@
           if (s === 0) ctx.moveTo(pr.sx, pr.sy);
           else ctx.lineTo(pr.sx, pr.sy);
         }
-        ctx.strokeStyle = rgba(pal.ink, (latY === 0 ? 0.13 : 0.06) * qm);
+        ctx.strokeStyle = rgba(latY === 0 ? pal.signal : pal.lavender, (latY === 0 ? 0.28 : 0.12) * qm);
         ctx.stroke();
       });
       ctx.restore();
     }
 
-    // 3. PROJECT ALL 18 VERIFIED VERTICES
+    // 3. PROJECT 18 VERIFIED VERTICES
     state.projectedVertices = state.vertices.map((v) => {
       const drift = (1 - qm) * 0.18;
       const dx = Math.sin(state.time * v.driftSpeed + v.driftPhase) * drift;
@@ -459,39 +477,41 @@
       const wy = lerp(v.chaos.y + dy, v.lattice.y, qm);
       const wz = lerp(v.chaos.z + dz, v.lattice.z, qm);
 
-      const rot = rotate3D(wx, wy, wz, rx, ry);
-      const pr = project(rot, cx, cy, radius);
+      const pr = project(rotate3D(wx, wy, wz, rx, ry), cx, cy, radius);
       const axisMatch = state.activeAxis === 'all' || v.q.domain === state.activeAxis;
-      const isSelected = state.selectedIdx === v.idx;
-      const isHovered = state.hoveredIdx === v.idx;
-      return { ...v, ...pr, axisMatch, isSelected, isHovered };
+      return {
+        ...v,
+        ...pr,
+        axisMatch,
+        isSelected: state.selectedIdx === v.idx,
+        isHovered: state.hoveredIdx === v.idx
+      };
     });
 
-    // 4. DRAW 360 MICRO-QUANTA PARTICLES (Morphing between chaos noise and 3D lattice)
+    // 4. 360 LUMINOUS MICRO-QUANTA PARTICLES
     for (const p of state.particles) {
       const noiseAmp = (1 - qm) * 0.22;
-      const nx = Math.sin(state.time * p.speed + p.phase) * noiseAmp;
-      const ny = Math.cos(state.time * p.speed * 0.9 + p.phase) * noiseAmp;
-      const nz = Math.sin(state.time * 0.5 + p.phase) * noiseAmp;
-
-      const x = lerp(p.cx + nx, p.lx, qm);
-      const y = lerp(p.cy + ny, p.ly, qm);
-      const z = lerp(p.cz + nz, p.lz, qm);
+      const x = lerp(p.cx + Math.sin(state.time * p.speed + p.phase) * noiseAmp, p.lx, qm);
+      const y = lerp(p.cy + Math.cos(state.time * p.speed * 0.9 + p.phase) * noiseAmp, p.ly, qm);
+      const z = lerp(p.cz + Math.sin(state.time * 0.5 + p.phase) * noiseAmp, p.lz, qm);
 
       const pr = project(rotate3D(x, y, z, rx, ry), cx, cy, radius);
-      const depthAlpha = Math.max(0.08, Math.min(0.62, (pr.z + 1.35) / 2.2));
-      const dotR = p.size * pr.scale * (0.75 + qm * 0.25);
+      const depthAlpha = Math.max(0.10, Math.min(0.82, (pr.z + 1.35) / 2.15));
+      const dotR = p.size * pr.scale * (0.78 + qm * 0.26);
 
-      ctx.fillStyle = p.ringType > 0 && state.mode !== 'entropy'
-        ? rgba(pal.signal, depthAlpha * 0.55 * qm)
-        : rgba(pal.ink, depthAlpha * (0.35 + (1 - qm) * 0.35));
+      let col = pal.ink;
+      if (state.mode === 'entropy') col = p.ringType > 0 ? pal.signal : pal.muted;
+      else if (p.ringType === 1) col = pal.cyan;
+      else if (p.ringType > 1) col = pal.lavender;
+      else col = pal.lavender;
 
-      // Sharp square micro-dots (architectural precision vs blurry glow circles!)
-      const sz = Math.max(1.1, dotR);
-      ctx.fillRect(pr.sx - sz * 0.5, pr.sy - sz * 0.5, sz, sz);
+      ctx.fillStyle = rgba(col, depthAlpha * (p.ringType > 0 ? 0.72 : 0.45));
+      ctx.beginPath();
+      ctx.arc(pr.sx, pr.sy, Math.max(0.9, dotR * 0.75), 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // 5. DRAW CONSTELLATION & CORE ONTOLOGY EDGES
+    // 5. CONSTELLATION & CORE ONTOLOGY RAYS
     if (qm > 0.12) {
       ctx.save();
       for (const edge of state.constellationEdges) {
@@ -499,50 +519,44 @@
         const pb = state.projectedVertices[edge.b];
         const active = (pa.axisMatch && pb.axisMatch) &&
           (state.selectedIdx === -1 || pa.isSelected || pb.isSelected);
-        const avgZ = (pa.z + pb.z) * 0.5;
-        const zAlpha = Math.max(0.05, (avgZ + 1.2) / 2.1);
+        const zAlpha = Math.max(0.08, ((pa.z + pb.z) * 0.5 + 1.2) / 2.1);
 
         ctx.beginPath();
         ctx.moveTo(pa.sx, pa.sy);
         ctx.lineTo(pb.sx, pb.sy);
-        ctx.lineWidth = active && (pa.isSelected || pb.isSelected) ? 1.25 : 0.75;
+        ctx.lineWidth = (pa.isSelected || pb.isSelected) ? 1.5 : 0.85;
         ctx.strokeStyle = (pa.isSelected || pb.isSelected)
-          ? rgba(pal.signal, 0.72 * qm)
-          : rgba(pal.ink, (active ? (edge.sameDomain ? 0.22 : 0.10) : 0.03) * zAlpha * qm);
+          ? rgba(pal.signal, 0.85 * qm)
+          : rgba(pal.lavender, (active ? (edge.sameDomain ? 0.34 : 0.15) : 0.04) * zAlpha * qm);
         ctx.stroke();
       }
 
-      // Radial Vectors from Active/Selected Vertices to Core AIO2O
       for (const pv of state.projectedVertices) {
         if (!pv.axisMatch) continue;
-        const showCoreRay = pv.isSelected || pv.isHovered || (state.mode === 'machine' && pv.z > 0.15);
-        if (!showCoreRay) continue;
+        if (!(pv.isSelected || pv.isHovered || (state.mode === 'machine' && pv.z > 0.12))) continue;
 
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(pv.sx, pv.sy);
-        ctx.lineWidth = pv.isSelected ? 1.4 : 0.8;
-        ctx.setLineDash(state.mode === 'machine' ? [3, 4] : []);
-        ctx.strokeStyle = pv.isSelected
-          ? rgba(pal.signal, 0.88 * qm)
-          : rgba(pal.ink, 0.24 * qm);
+        ctx.lineWidth = pv.isSelected ? 1.7 : 0.9;
+        ctx.setLineDash(state.mode === 'machine' ? [4, 4] : []);
+        ctx.strokeStyle = pv.isSelected ? rgba(pal.cyan, 0.92 * qm) : rgba(pal.lavender, 0.38 * qm);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // In Machine Mode (02), print exact RDF Predicate along the active ray (avoid crowding on mobile!)
-        const showPredicate = state.mode === 'machine' && (pv.isSelected || (!isMobile && pv.z > 0.58));
-        if (showPredicate) {
+        if (state.mode === 'machine' && (pv.isSelected || (!isMobile && pv.z > 0.56))) {
           const mx = (cx + pv.sx) * 0.54;
           const my = (cy + pv.sy) * 0.54;
           const pred = pv.q.predicate.replace('schema:', '');
-          ctx.font = '500 9px "JetBrains Mono", monospace';
-          const tw = ctx.measureText(pred).width + 8;
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          const tw = ctx.measureText(pred).width + 10;
+          drawRoundedRect(ctx, mx - tw / 2, my - 8, tw, 16, 4);
           ctx.fillStyle = pal.coreBg;
-          ctx.fillRect(mx - tw / 2, my - 7, tw, 14);
-          ctx.strokeStyle = rgba(pal.ink, pv.isSelected ? 0.72 : 0.25);
-          ctx.lineWidth = 0.75;
-          ctx.strokeRect(mx - tw / 2, my - 7, tw, 14);
-          ctx.fillStyle = rgba(pal.ink, pv.isSelected ? 0.96 : 0.72);
+          ctx.fill();
+          ctx.strokeStyle = rgba(pal.cyan, pv.isSelected ? 0.9 : 0.45);
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+          ctx.fillStyle = rgba(pal.ink, 0.95);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(pred, mx, my);
@@ -551,8 +565,8 @@
       ctx.restore();
     }
 
-    // 6. TRAVELING CITATION PULSES (Verified Fact -> AIO2O Core)
-    if (qm > 0.45) {
+    // 6. TRAVELING ELECTRIC VIOLET & CYAN CITATION PHOTONS
+    if (qm > 0.42) {
       for (const pulse of state.pulses) {
         const pv = state.projectedVertices[pulse.vertexIdx];
         if (!pv || !pv.axisMatch) continue;
@@ -562,116 +576,125 @@
         const px = lerp(pv.sx, cx, pulse.t);
         const py = lerp(pv.sy, cy, pulse.t);
         const fade = Math.sin(pulse.t * Math.PI);
-        ctx.fillStyle = rgba(pal.signal, 0.85 * fade * qm);
-        ctx.fillRect(px - 2, py - 2, 4, 4);
+        const pCol = pulse.isCyan ? pal.cyan : pal.lavender;
+
+        // Luminous halo + crisp photon core
+        ctx.fillStyle = rgba(pCol, 0.28 * fade * qm);
+        ctx.beginPath();
+        ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = rgba(pCol, 0.96 * fade * qm);
+        ctx.beginPath();
+        ctx.arc(px, py, 2.4, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    // 7. CENTER ARCHITECTURAL NUCLEUS (Hollow Precision Crosshair Instrument)
+    // 7. LUMINOUS CENTER NUCLEUS WITH OFFICIAL VECTOR AIO2O WORDMARK
     ctx.save();
-    const coreR = isMobile ? 28 : 34;
-    ctx.fillStyle = pal.coreBg;
+    const coreR = isMobile ? 30 : 38;
+    const coreGrad = ctx.createRadialGradient(cx, cy - 8, 4, cx, cy, coreR);
+    if (state.theme === 'light') {
+      coreGrad.addColorStop(0, '#ffffff');
+      coreGrad.addColorStop(1, '#eee9ff');
+    } else {
+      coreGrad.addColorStop(0, '#2a1e5c');
+      coreGrad.addColorStop(1, '#120e24');
+    }
+    ctx.fillStyle = coreGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = rgba(pal.ink, state.mode === 'entropy' ? 0.22 : 0.78);
-    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = rgba(pal.signal, state.mode === 'entropy' ? 0.45 : 0.88);
+    ctx.lineWidth = 1.6;
     ctx.setLineDash(state.mode === 'entropy' ? [3, 4] : []);
     ctx.beginPath();
     ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Rotating outer precision arc around nucleus
+    // Rotating Dual Electric Arcs around Nucleus
     if (qm > 0.2) {
-      const arcStart = state.time * 0.35;
-      ctx.strokeStyle = rgba(pal.signal, 0.85 * qm);
-      ctx.lineWidth = 1.6;
+      const arcStart = state.time * 0.48;
+      ctx.strokeStyle = rgba(pal.cyan, 0.88 * qm);
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(cx, cy, coreR + 6, arcStart, arcStart + Math.PI * 0.42);
+      ctx.arc(cx, cy, coreR + 6, arcStart, arcStart + Math.PI * 0.46);
       ctx.stroke();
+      ctx.strokeStyle = rgba(pal.violet, 0.92 * qm);
       ctx.beginPath();
-      ctx.arc(cx, cy, coreR + 6, arcStart + Math.PI, arcStart + Math.PI * 1.42);
+      ctx.arc(cx, cy, coreR + 6, arcStart + Math.PI, arcStart + Math.PI * 1.46);
       ctx.stroke();
     }
 
-    // Render Official Infinite-Res Vector AIO2O Wordmark inside the 3D Core Nucleus
+    // Official Infinite-Resolution AIO2O Wordmark
     ctx.save();
-    const logoTargetW = isMobile ? 42 : 52;
+    const logoTargetW = isMobile ? 44 : 56;
     const logoScale = logoTargetW / 436.13;
     const logoTargetH = 71.71 * logoScale;
-    ctx.translate(cx - logoTargetW / 2, cy - logoTargetH / 2 - 4.5);
+    ctx.translate(cx - logoTargetW / 2, cy - logoTargetH / 2 - 5);
     ctx.scale(logoScale, logoScale);
-    ctx.fillStyle = rgba(pal.ink, 0.96);
-    for (const p2d of AIO2O_LOGO_PATHS) {
-      ctx.fill(p2d);
-    }
+    ctx.fillStyle = rgba(pal.ink, 0.98);
+    for (const p2d of AIO2O_LOGO_PATHS) ctx.fill(p2d);
     ctx.restore();
 
-    ctx.fillStyle = rgba(pal.muted, 0.9);
-    ctx.font = `500 ${isMobile ? 7.2 : 7.8}px "JetBrains Mono", monospace`;
+    ctx.fillStyle = rgba(pal.lavender, 0.95);
+    ctx.font = `600 ${isMobile ? 7.2 : 8.2}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(state.mode === 'entropy' ? 'UNSTRUCTURED' : (state.mode === 'machine' ? '@GRAPH' : '18 QUANTA'), cx, cy + 10);
+    ctx.fillText(
+      state.mode === 'entropy' ? 'UNSTRUCTURED' : (state.mode === 'machine' ? '@GRAPH' : '18 QUANTA'),
+      cx,
+      cy + 11.5
+    );
     ctx.restore();
 
-    // 8. DRAW 18 VERIFIED VERTEX MARKERS (Z-sorted back to front)
+    // 8. 18 VERIFIED VERTEX MARKERS (Z-sorted)
     const sorted = [...state.projectedVertices].sort((a, b) => a.z - b.z);
     for (const pv of sorted) {
-      const zNorm = Math.max(0.16, Math.min(1, (pv.z + 1.15) / 2.0));
-      const dimmed = !pv.axisMatch || (state.selectedIdx !== -1 && !pv.isSelected && pv.q.domain !== state.vertices[state.selectedIdx].q.domain);
-      const alpha = dimmed ? zNorm * 0.22 : zNorm;
-      const r = (pv.isSelected ? 5.2 : (pv.isHovered ? 4.4 : 3.2)) * pv.scale;
+      const zNorm = Math.max(0.22, Math.min(1, (pv.z + 1.15) / 2.0));
+      const dimmed = !pv.axisMatch ||
+        (state.selectedIdx !== -1 && !pv.isSelected && pv.q.domain !== state.vertices[state.selectedIdx].q.domain);
+      const alpha = dimmed ? zNorm * 0.24 : zNorm;
+      const r = (pv.isSelected ? 5.6 : (pv.isHovered ? 4.8 : 3.5)) * pv.scale;
 
       ctx.save();
-      if (pv.isSelected) {
-        // Sharp Palantir/Leica target reticle corners [ + ] around selected vertex
-        const b = r + 7;
-        const len = 4.5;
-        ctx.strokeStyle = rgba(pal.signal, 0.95);
-        ctx.lineWidth = 1.3;
+      if (pv.isSelected || pv.isHovered) {
+        ctx.fillStyle = rgba(pv.isSelected ? pal.cyan : pal.violet, 0.28);
         ctx.beginPath();
-        // Top-left
-        ctx.moveTo(pv.sx - b, pv.sy - b + len); ctx.lineTo(pv.sx - b, pv.sy - b); ctx.lineTo(pv.sx - b + len, pv.sy - b);
-        // Top-right
-        ctx.moveTo(pv.sx + b - len, pv.sy - b); ctx.lineTo(pv.sx + b, pv.sy - b); ctx.lineTo(pv.sx + b, pv.sy - b + len);
-        // Bottom-right
-        ctx.moveTo(pv.sx + b, pv.sy + b - len); ctx.lineTo(pv.sx + b, pv.sy + b); ctx.lineTo(pv.sx + b - len, pv.sy + b);
-        // Bottom-left
-        ctx.moveTo(pv.sx - b + len, pv.sy + b); ctx.lineTo(pv.sx - b, pv.sy + b); ctx.lineTo(pv.sx - b, pv.sy + b - len);
-        ctx.stroke();
+        ctx.arc(pv.sx, pv.sy, r * 2.4, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      // Crisp Geometric Diamond/Square Vertex (No cartoonish glossy balls!)
-      ctx.translate(pv.sx, pv.sy);
-      ctx.rotate(Math.PI / 4);
+      ctx.beginPath();
+      ctx.arc(pv.sx, pv.sy, r, 0, Math.PI * 2);
       ctx.fillStyle = pv.isSelected
-        ? rgba(pal.signal, 1)
-        : (pv.isHovered ? rgba(pal.ink, 1) : pal.coreBg);
+        ? rgba(pal.cyan, 1)
+        : (pv.isHovered ? rgba(pal.violet, 1) : pal.coreBg);
       ctx.strokeStyle = pv.isSelected
-        ? rgba(pal.signal, 1)
-        : rgba(pal.ink, Math.min(1, alpha * 0.95));
-      ctx.lineWidth = pv.isSelected ? 1.6 : 1.25;
-      ctx.fillRect(-r, -r, r * 2, r * 2);
-      ctx.strokeRect(-r, -r, r * 2, r * 2);
+        ? '#ffffff'
+        : rgba(pal.lavender, Math.min(1, alpha * 0.98));
+      ctx.lineWidth = pv.isSelected ? 2 : 1.5;
+      ctx.fill();
+      ctx.stroke();
       ctx.restore();
     }
 
-    // 9. SWISS TECHNICAL LEADER-LINE CALLOUTS (Zero overlap, front-hemisphere only!)
+    // 9. ZERO-OVERLAP GLASS CALLOUT PLATES
     if (state.mode === 'entropy' && qm < 0.35) {
-      // Drifting unstructured marketing clichés showing why AI fails to cite normal sites
       ctx.save();
-      ctx.font = `400 ${isMobile ? 10 : 11}px "Pretendard Variable", sans-serif`;
+      ctx.font = `500 ${isMobile ? 10 : 11.5}px "Pretendard Variable", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ENTROPY_FRAGMENTS.forEach((txt, i) => {
-        const pv = state.projectedVertices[i * 2 % state.projectedVertices.length];
+        const pv = state.projectedVertices[(i * 2) % state.projectedVertices.length];
         if (!pv) return;
-        const a = Math.max(0.18, Math.min(0.68, (pv.z + 1.1) / 2.2)) * (1 - qm * 2.2);
-        const fx = Math.max(82, Math.min(w - 82, pv.sx));
-        const fy = Math.max(40, Math.min(h - 52, pv.sy - 12));
-        ctx.fillStyle = i >= 6 ? rgba(pal.signal, a * 0.85) : rgba(pal.muted, a);
+        const a = Math.max(0.22, Math.min(0.80, (pv.z + 1.1) / 2.2)) * (1 - qm * 2.2);
+        const fx = Math.max(84, Math.min(w - 84, pv.sx));
+        const fy = Math.max(46, Math.min(h - 54, pv.sy - 12));
+        ctx.fillStyle = i >= 6 ? rgba(pal.signal, a) : rgba(pal.muted, a);
         ctx.fillText(txt, fx, fy);
       });
       ctx.restore();
@@ -681,7 +704,6 @@
   }
 
   function drawLeaderCallouts(cx, cy, radius, w, h, isMobile, pal, qm) {
-    // Select cleanest front-facing vertices (always include selected & hovered)
     const maxCallouts = isMobile ? 3 : 6;
     const candidates = state.projectedVertices
       .filter((pv) => pv.axisMatch && (pv.isSelected || pv.isHovered || pv.z > 0.12))
@@ -699,9 +721,9 @@
       else rightSide.push(c);
     }
 
-    const minY = isMobile ? 34 : 46;
-    const maxY = isMobile ? h - 22 : h - 54;
-    const rowGap = isMobile ? 36 : 44;
+    const minY = isMobile ? 42 : 54;
+    const maxY = isMobile ? h - 24 : h - 58;
+    const rowGap = isMobile ? 38 : 46;
 
     function layoutSide(list, side) {
       list.sort((a, b) => a.sy - b.sy);
@@ -709,14 +731,11 @@
       for (const pv of list) {
         let ly = Math.max(minY, Math.min(maxY, pv.sy));
         for (const prev of placed) {
-          if (Math.abs(ly - prev.ly) < rowGap) {
-            ly = prev.ly + rowGap;
-          }
+          if (Math.abs(ly - prev.ly) < rowGap) ly = prev.ly + rowGap;
         }
         ly = Math.min(maxY, ly);
         placed.push({ pv, ly, side });
       }
-      // Second reverse pass if bottom clamped
       for (let i = placed.length - 2; i >= 0; i--) {
         if (placed[i + 1].ly - placed[i].ly < rowGap) {
           placed[i].ly = Math.max(minY, placed[i + 1].ly - rowGap);
@@ -725,10 +744,7 @@
       return placed;
     }
 
-    const allPlaced = [
-      ...layoutSide(leftSide, 'left'),
-      ...layoutSide(rightSide, 'right')
-    ];
+    const allPlaced = [...layoutSide(leftSide, 'left'), ...layoutSide(rightSide, 'right')];
 
     ctx.save();
     for (const item of allPlaced) {
@@ -736,8 +752,8 @@
       const isFocus = pv.isSelected || pv.isHovered;
       const shortSchema = pv.q.schemaType
         .replace('SoftwareApplication', 'Software')
-        .replace('WebApplication', 'WebApp')
         .replace('QuantitativeValue', 'Metric');
+
       const labelMain = state.mode === 'machine'
         ? `#${pv.q.id.replace('q-', '')}`
         : pv.q.shortLabel;
@@ -745,343 +761,871 @@
         ? `${isMobile ? shortSchema : pv.q.schemaType} · ${pv.q.source.date}`
         : `${pv.q.source.name} ${pv.q.source.date}`;
 
-      ctx.font = isFocus
-        ? `600 ${isMobile ? 10.5 : 11.5}px ${state.mode === 'machine' ? '"JetBrains Mono", monospace' : '"Pretendard Variable", sans-serif'}`
-        : `500 ${isMobile ? 10 : 11}px ${state.mode === 'machine' ? '"JetBrains Mono", monospace' : '"Pretendard Variable", sans-serif'}`;
+      const mainFont = `${isFocus ? 700 : 600} ${isMobile ? 10.5 : 11.5}px ${state.mode === 'machine' ? '"JetBrains Mono", monospace' : '"Pretendard Variable", sans-serif'}`;
+      ctx.font = mainFont;
       const mainW = ctx.measureText(labelMain).width;
 
-      ctx.font = `400 ${isMobile ? 8.5 : 9}px "JetBrains Mono", monospace`;
+      ctx.font = `500 ${isMobile ? 8.5 : 9.2}px "JetBrains Mono", monospace`;
       const subW = ctx.measureText(labelSub).width;
-      const boxW = Math.max(mainW, subW) + 14;
-      const boxH = isMobile ? 28 : 31;
+      const boxW = Math.max(mainW, subW) + 18;
+      const boxH = isMobile ? 30 : 34;
 
-      const margin = isMobile ? 12 : 24;
+      const margin = isMobile ? 10 : 18;
       const anchorX = side === 'right'
-        ? Math.min(w - boxW - margin, Math.max(cx + radius * (isMobile ? 0.76 : 0.90), pv.sx + 26))
-        : Math.max(boxW + margin, Math.min(cx - radius * (isMobile ? 0.76 : 0.90), pv.sx - 26));
-
+        ? Math.min(w - boxW - margin, Math.max(cx + radius * (isMobile ? 0.74 : 0.88), pv.sx + 24))
+        : Math.max(boxW + margin, Math.min(cx - radius * (isMobile ? 0.74 : 0.88), pv.sx - 24));
       const elbowX = side === 'right' ? anchorX - 12 : anchorX + 12;
 
-      // Crisp 2-Segment Technical Leader Line
       ctx.beginPath();
       ctx.moveTo(pv.sx, pv.sy);
       ctx.lineTo(elbowX, ly);
       ctx.lineTo(anchorX, ly);
-      ctx.lineWidth = isFocus ? 1.15 : 0.75;
-      ctx.strokeStyle = isFocus
-        ? rgba(pal.signal, 0.92 * qm)
-        : rgba(pal.ink, 0.28 * qm);
+      ctx.lineWidth = isFocus ? 1.4 : 0.85;
+      ctx.strokeStyle = isFocus ? rgba(pal.cyan, 0.92 * qm) : rgba(pal.lavender, 0.42 * qm);
       ctx.stroke();
 
-      // Architectural Label Plate (Sharp 0px corners, 1px hairline border)
       const rectX = side === 'right' ? anchorX : anchorX - boxW;
       const rectY = ly - boxH / 2;
 
+      drawRoundedRect(ctx, rectX, rectY, boxW, boxH, 8);
       ctx.fillStyle = pal.pillBg;
-      ctx.fillRect(rectX, rectY, boxW, boxH);
-      ctx.strokeStyle = isFocus ? rgba(pal.signal, 0.92) : pal.pillBorder;
-      ctx.lineWidth = isFocus ? 1.2 : 0.8;
-      ctx.strokeRect(rectX, rectY, boxW, boxH);
+      ctx.fill();
+      ctx.strokeStyle = isFocus ? rgba(pal.cyan, 0.95) : pal.pillBorder;
+      ctx.lineWidth = isFocus ? 1.4 : 1;
+      ctx.stroke();
 
-      // Left signal bar on focused callout
-      if (isFocus) {
-        ctx.fillStyle = rgba(pal.signal, 1);
-        ctx.fillRect(rectX, rectY, 2.5, boxH);
-      }
-
-      // Main Label Text
-      ctx.fillStyle = rgba(pal.ink, isFocus ? 1 : 0.86);
-      ctx.font = isFocus
-        ? `600 ${isMobile ? 10.5 : 11.5}px ${state.mode === 'machine' ? '"JetBrains Mono", monospace' : '"Pretendard Variable", sans-serif'}`
-        : `500 ${isMobile ? 10 : 11}px ${state.mode === 'machine' ? '"JetBrains Mono", monospace' : '"Pretendard Variable", sans-serif'}`;
+      ctx.fillStyle = rgba(pal.ink, isFocus ? 1 : 0.92);
+      ctx.font = mainFont;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText(labelMain, rectX + 7, rectY + 4);
+      ctx.fillText(labelMain, rectX + 9, rectY + 4.5);
 
-      // Subline Source/Schema Text
-      ctx.fillStyle = isFocus ? rgba(pal.signal, 0.92) : rgba(pal.muted, 0.9);
-      ctx.font = `400 ${isMobile ? 8.5 : 9}px "JetBrains Mono", monospace`;
-      ctx.fillText(labelSub, rectX + 7, rectY + (isMobile ? 16 : 18));
+      ctx.fillStyle = isFocus ? rgba(pal.cyan, 0.95) : rgba(pal.lavender, 0.88);
+      ctx.font = `500 ${isMobile ? 8.5 : 9.2}px "JetBrains Mono", monospace`;
+      ctx.fillText(labelSub, rectX + 9, rectY + (isMobile ? 17.5 : 19.5));
     }
     ctx.restore();
   }
 
   // =========================================================================
-  // ANIMATION LOOP (60fps Physics + Crystallization Morph)
+  // 2. LIVE MOTION ENGINE: AI NEGOTIATION PRICE-CONVERGENCE SIMULATOR
+  // =========================================================================
+  function resizeSubCanvas(canvas) {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return null;
+    const dpr = state.dpr;
+    const w = Math.floor(rect.width);
+    const h = Math.floor(rect.height);
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    return { w, h, ctx: canvas.getContext('2d') };
+  }
+
+  function drawNegotiationSim() {
+    if (state.activeSol !== 'negotiation' || !dom.negoCanvas) return;
+    const info = resizeSubCanvas(dom.negoCanvas);
+    if (!info) return;
+    const { w, h, ctx: c } = info;
+    c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    // Advance simulation smoothly
+    if (!state.reducedMotion) {
+      if (state.negoProgress < 1) {
+        state.negoProgress = Math.min(1, state.negoProgress + 0.0042);
+      } else {
+        state.negoHoldTimer += 1;
+        if (state.negoHoldTimer > 190) {
+          state.negoProgress = 0;
+          state.negoHoldTimer = 0;
+        }
+      }
+    } else {
+      state.negoProgress = 1;
+    }
+
+    const padL = 48;
+    const padR = 26;
+    const padT = 30;
+    const padB = 34;
+    const gw = w - padL - padR;
+    const gh = h - padT - padB;
+
+    // 4 Negotiation Rounds Data (Index: Supplier Ask vs AI Counter -> Converge 94.2 = +5.8% margin gain)
+    const supplierPts = [100.0, 98.2, 95.9, 94.2];
+    const aiPts = [90.4, 92.3, 93.5, 94.2];
+    const minV = 89.0;
+    const maxV = 101.5;
+
+    const toX = (i) => padL + (i / 3) * gw;
+    const toY = (v) => padT + ((maxV - v) / (maxV - minV)) * gh;
+
+    // Grid lines
+    c.strokeStyle = 'rgba(155, 124, 255, 0.14)';
+    c.lineWidth = 1;
+    [100, 97, 94.2, 91].forEach((val) => {
+      const y = toY(val);
+      c.beginPath();
+      c.moveTo(padL, y);
+      c.lineTo(w - padR, y);
+      c.stroke();
+
+      c.fillStyle = val === 94.2 ? '#34D399' : '#989EB0';
+      c.font = '600 9.5px "JetBrains Mono", monospace';
+      c.textAlign = 'right';
+      c.textBaseline = 'middle';
+      c.fillText(`${val.toFixed(1)}`, padL - 8, y);
+    });
+
+    // Target optimal band highlight
+    const bandY1 = toY(94.8);
+    const bandY2 = toY(93.6);
+    c.fillStyle = 'rgba(52, 211, 153, 0.12)';
+    c.fillRect(padL, bandY1, gw, bandY2 - bandY1);
+
+    // X-axis round labels
+    ['R1 견적수신', 'R2 전략역제안', 'R3 조건최적화', 'R4 합의완료'].forEach((lbl, i) => {
+      c.fillStyle = '#989EB0';
+      c.font = '600 10px "Pretendard Variable", sans-serif';
+      c.textAlign = 'center';
+      c.fillText(lbl, toX(i), h - 14);
+    });
+
+    // Interpolate current point along 3 segments
+    const segFloat = state.negoProgress * 3;
+    const segIdx = Math.min(2, Math.floor(segFloat));
+    const segT = segFloat - segIdx;
+
+    function getPartialPolyline(pts) {
+      const out = [{ x: toX(0), y: toY(pts[0]), v: pts[0] }];
+      for (let i = 0; i <= segIdx; i++) {
+        if (i < segIdx) {
+          out.push({ x: toX(i + 1), y: toY(pts[i + 1]), v: pts[i + 1] });
+        } else {
+          const x = lerp(toX(i), toX(i + 1), segT);
+          const v = lerp(pts[i], pts[i + 1], segT);
+          out.push({ x, y: toY(v), v });
+        }
+      }
+      return out;
+    }
+
+    const supLine = getPartialPolyline(supplierPts);
+    const aiLine = getPartialPolyline(aiPts);
+    const supHead = supLine[supLine.length - 1];
+    const aiHead = aiLine[aiLine.length - 1];
+
+    // Shaded Negotiation Gap Area between curves
+    c.beginPath();
+    supLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
+    for (let i = aiLine.length - 1; i >= 0; i--) c.lineTo(aiLine[i].x, aiLine[i].y);
+    c.closePath();
+    const gapGrad = c.createLinearGradient(padL, 0, w - padR, 0);
+    gapGrad.addColorStop(0, 'rgba(97, 60, 255, 0.22)');
+    gapGrad.addColorStop(1, 'rgba(52, 211, 153, 0.25)');
+    c.fillStyle = gapGrad;
+    c.fill();
+
+    // Draw Supplier Ask Line (Coral)
+    c.beginPath();
+    supLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
+    c.strokeStyle = '#FF5C6C';
+    c.lineWidth = 2.4;
+    c.stroke();
+
+    // Draw AIO2O Agent Strategy Line (Electric Violet -> Cyan)
+    const aiGrad = c.createLinearGradient(padL, 0, w - padR, 0);
+    aiGrad.addColorStop(0, '#613CFF');
+    aiGrad.addColorStop(1, '#38BDF8');
+    c.beginPath();
+    aiLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
+    c.strokeStyle = aiGrad;
+    c.lineWidth = 2.8;
+    c.stroke();
+
+    // Active Pulsing Heads
+    [
+      { p: supHead, col: '#FF5C6C', lbl: `공급사 ${supHead.v.toFixed(1)}` },
+      { p: aiHead, col: '#38BDF8', lbl: `AI 에이전트 ${aiHead.v.toFixed(1)}` }
+    ].forEach((node, idx) => {
+      c.fillStyle = idx === 0 ? 'rgba(255,92,108,0.28)' : 'rgba(56,189,248,0.32)';
+      c.beginPath();
+      c.arc(node.p.x, node.p.y, 8 + Math.sin(state.time * 5) * 2, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = node.col;
+      c.beginPath();
+      c.arc(node.p.x, node.p.y, 4, 0, Math.PI * 2);
+      c.fill();
+
+      // Tag badge
+      if (state.negoProgress < 0.94) {
+        c.font = '700 10px "Pretendard Variable", sans-serif';
+        const tw = c.measureText(node.lbl).width + 12;
+        const bx = Math.min(w - padR - tw, Math.max(padL, node.p.x - tw / 2));
+        const by = idx === 0 ? node.p.y - 24 : node.p.y + 10;
+        drawRoundedRect(c, bx, by, tw, 18, 5);
+        c.fillStyle = 'rgba(21, 21, 28, 0.92)';
+        c.fill();
+        c.strokeStyle = node.col;
+        c.lineWidth = 1;
+        c.stroke();
+        c.fillStyle = '#F2F2F7';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(node.lbl, bx + tw / 2, by + 9.5);
+      }
+    });
+
+    // Converged Deal Locked Badge
+    if (state.negoProgress >= 0.94) {
+      const gx = toX(3);
+      const gy = toY(94.2);
+      c.fillStyle = 'rgba(52, 211, 153, 0.32)';
+      c.beginPath();
+      c.arc(gx, gy, 15 + Math.sin(state.time * 6) * 3, 0, Math.PI * 2);
+      c.fill();
+
+      const badgeW = 148;
+      const bx = gx - badgeW - 14;
+      const by = gy - 26;
+      drawRoundedRect(c, bx, by, badgeW, 32, 8);
+      c.fillStyle = '#19132F';
+      c.fill();
+      c.strokeStyle = '#34D399';
+      c.lineWidth = 1.5;
+      c.stroke();
+      c.fillStyle = '#34D399';
+      c.font = '700 11px "JetBrains Mono", monospace';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('DEAL LOCKED · +5.8%', bx + badgeW / 2, by + 16.5);
+    }
+
+    // Legend Top-Left
+    c.font = '600 10.5px "Pretendard Variable", sans-serif';
+    c.textAlign = 'left';
+    c.fillStyle = '#FF5C6C';
+    c.fillText('● 공급사 제시가', padL + 6, 14);
+    c.fillStyle = '#9B7CFF';
+    c.fillText('● AIO2O AI 목표가 전략', padL + 106, 14);
+
+    if (dom.negoReadout) {
+      const round = Math.min(4, Math.floor(state.negoProgress * 3.99) + 1);
+      const gain = (100 - supHead.v).toFixed(1);
+      dom.negoReadout.textContent = state.negoProgress >= 0.94
+        ? `● ROUND 04 LOCKED · SAVED +5.8%`
+        : `● ROUND 0${round} LIVE · SAVING +${gain}%`;
+    }
+  }
+
+  // =========================================================================
+  // 3. LIVE MOTION ENGINE: ON-DEVICE AI ACOUSTIC NOISE & TV-ECHO DSP WAVEFORM
+  // =========================================================================
+  function drawAcousticDSP() {
+    if (state.activeSol !== 'ondevice' || !dom.acousticCanvas) return;
+    const info = resizeSubCanvas(dom.acousticCanvas);
+    if (!info) return;
+    const { w, h, ctx: c } = info;
+    c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    const midX = w * 0.5;
+    const midY = h * 0.52;
+    const t = state.time * 3.2;
+
+    // Subtle horizontal centerline
+    c.strokeStyle = 'rgba(155, 124, 255, 0.16)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(12, midY);
+    c.lineTo(w - 12, midY);
+    c.stroke();
+
+    // Left Zone: Noisy Ambient + TV Echo Wave (Coral / Amber)
+    c.beginPath();
+    for (let x = 14; x < midX - 42; x += 2) {
+      const norm = (x - 14) / (midX - 56);
+      const env = Math.sin(norm * Math.PI);
+      const noise =
+        Math.sin(x * 0.14 - t * 1.9) * 28 +
+        Math.sin(x * 0.37 + t * 3.1) * 16 +
+        Math.cos(x * 0.61 - t * 2.4) * 11;
+      const y = midY + noise * (0.42 + env * 0.58);
+      if (x === 14) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.strokeStyle = '#FF5C6C';
+    c.lineWidth = 2;
+    c.stroke();
+
+    // Secondary TV Echo Ghost Wave (Left)
+    c.beginPath();
+    for (let x = 14; x < midX - 42; x += 3) {
+      const echo = Math.sin(x * 0.21 - t * 1.4 + 1.2) * 20 + Math.cos(x * 0.45 - t * 2.1) * 9;
+      const y = midY + echo * 0.72;
+      if (x === 14) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.strokeStyle = 'rgba(255, 176, 32, 0.55)';
+    c.lineWidth = 1.4;
+    c.stroke();
+
+    // Right Zone: Crystal-Clear Purified Voice Command Wave (Electric Cyan + Emerald)
+    c.beginPath();
+    for (let x = midX + 42; x < w - 14; x += 2) {
+      const norm = (x - (midX + 42)) / (w - midX - 56);
+      const env = Math.sin(norm * Math.PI);
+      const pure = Math.sin(x * 0.065 - t * 1.6) * 34 * (0.35 + env * 0.65);
+      const y = midY + pure;
+      if (x === midX + 42) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    const cleanGrad = c.createLinearGradient(midX + 42, 0, w - 14, 0);
+    cleanGrad.addColorStop(0, '#9B7CFF');
+    cleanGrad.addColorStop(0.5, '#38BDF8');
+    cleanGrad.addColorStop(1, '#34D399');
+    c.strokeStyle = cleanGrad;
+    c.lineWidth = 2.8;
+    c.stroke();
+
+    // Center Glowing AIO2O NPU sLM Chip Gate
+    const chipW = 84;
+    const chipH = 104;
+    const chipX = midX - chipW / 2;
+    const chipY = midY - chipH / 2;
+
+    const glow = c.createRadialGradient(midX, midY, 8, midX, midY, 76);
+    glow.addColorStop(0, 'rgba(97, 60, 255, 0.48)');
+    glow.addColorStop(1, 'rgba(97, 60, 255, 0)');
+    c.fillStyle = glow;
+    c.beginPath();
+    c.arc(midX, midY, 76, 0, Math.PI * 2);
+    c.fill();
+
+    // Chip pins
+    c.strokeStyle = '#9B7CFF';
+    c.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      const py = chipY + 16 + i * 18;
+      c.beginPath();
+      c.moveTo(chipX - 8, py); c.lineTo(chipX, py);
+      c.moveTo(chipX + chipW, py); c.lineTo(chipX + chipW + 8, py);
+      c.stroke();
+    }
+
+    drawRoundedRect(c, chipX, chipY, chipW, chipH, 12);
+    c.fillStyle = '#19132F';
+    c.fill();
+    c.strokeStyle = '#9B7CFF';
+    c.lineWidth = 1.8;
+    c.stroke();
+
+    // Scanning light bar inside chip
+    const scanY = chipY + 10 + ((Math.sin(state.time * 2.6) + 1) * 0.5) * (chipH - 20);
+    c.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(chipX + 8, scanY);
+    c.lineTo(chipX + chipW - 8, scanY);
+    c.stroke();
+
+    c.fillStyle = '#DCD3FF';
+    c.font = '700 10px "JetBrains Mono", monospace';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('AIO2O', midX, midY - 14);
+    c.fillStyle = '#FFFFFF';
+    c.font = '800 11.5px "JetBrains Mono", monospace';
+    c.fillText('NPU sLM', midX, midY + 4);
+    c.fillStyle = '#34D399';
+    c.font = '600 8.5px "JetBrains Mono", monospace';
+    c.fillText('ECHO OFF', midX, midY + 22);
+
+    // Top-left & Top-right zone headers
+    c.font = '700 10.5px "Pretendard Variable", sans-serif';
+    c.textAlign = 'left';
+    c.fillStyle = '#FF5C6C';
+    c.fillText('입력: 생활 잡음 + TV 에코', 16, 18);
+
+    c.textAlign = 'right';
+    c.fillStyle = '#34D399';
+    c.fillText('출력: 서버 없는 기기 내 순수 음성 인식', w - 16, 18);
+
+    // Bottom status pills
+    c.font = '600 9.5px "JetBrains Mono", monospace';
+    c.textAlign = 'left';
+    c.fillStyle = '#989EB0';
+    c.fillText('RAW MIC INPUT · SNR +4dB', 16, h - 14);
+    c.textAlign = 'right';
+    c.fillStyle = '#38BDF8';
+    c.fillText('LOCAL INFERENCE · 0 CLOUD CALLS', w - 16, h - 14);
+  }
+
+  // =========================================================================
+  // MAIN 60FPS ANIMATION LOOP
   // =========================================================================
   function tick() {
     state.time += 0.016;
 
-    // Spring-damper quantization morph (gives tactile physical snap!)
-    const stiffness = 0.085;
-    const damping = 0.76;
-    const force = (state.quantTarget - state.quantMorph) * stiffness;
-    state.quantVel = (state.quantVel + force) * damping;
+    // Spring-physics quantization morph
+    const force = (state.quantTarget - state.quantMorph) * 0.085;
+    state.quantVel = (state.quantVel + force) * 0.78;
     state.quantMorph += state.quantVel;
+    if (Math.abs(state.quantTarget - state.quantMorph) < 0.001 && Math.abs(state.quantVel) < 0.001) {
+      state.quantMorph = state.quantTarget;
+      state.quantVel = 0;
+    }
 
-    // Smooth camera orientation
+    // 3D Camera rotation
     if (!state.dragging) {
-      if (state.targetRotY !== null) {
-        const dy = normalizeAngleDelta(state.targetRotY, state.rotY);
-        const dx = state.targetRotX - state.rotX;
-        state.rotY += dy * 0.09;
-        state.rotX += dx * 0.09;
-        if (Math.abs(dy) < 0.004 && Math.abs(dx) < 0.004) {
+      if (state.targetRotY !== null && state.targetRotX !== null) {
+        const dY = normalizeAngleDelta(state.targetRotY, state.rotY);
+        const dX = state.targetRotX - state.rotX;
+        state.rotY += dY * 0.085;
+        state.rotX += dX * 0.085;
+        if (Math.abs(dY) < 0.004 && Math.abs(dX) < 0.004) {
           state.targetRotY = null;
           state.targetRotX = null;
+          state.velY = 0.0012;
         }
       } else if (!state.reducedMotion) {
-        const idleSpin = state.mode === 'entropy' ? 0.0014 : 0.0022;
-        state.velY += (idleSpin - state.velY) * 0.04;
-        state.velX *= 0.92;
         state.rotY += state.velY;
-        state.rotX = Math.max(-0.85, Math.min(0.85, state.rotX + state.velX));
+        state.rotX += state.velX;
+        state.velY = lerp(state.velY, state.mode === 'entropy' ? 0.0012 : 0.0024, 0.03);
+        state.velX *= 0.94;
+        state.rotX = lerp(state.rotX, 0.22, 0.01);
       }
     }
 
-    // Advance Citation Signal Pulses
+    // Advance citation photons
     if (!state.reducedMotion) {
-      for (const p of state.pulses) {
-        p.t += p.speed * (state.mode === 'machine' ? 1.45 : 1);
-        if (p.t >= 1) p.t = 0;
+      for (const pulse of state.pulses) {
+        pulse.t += pulse.speed;
+        if (pulse.t >= 1) pulse.t = 0;
       }
     }
 
-    drawFrame();
+    drawHero3D();
+    drawNegotiationSim();
+    drawAcousticDSP();
+
     requestAnimationFrame(tick);
   }
 
   // =========================================================================
-  // DOSSIER & UI STATE SYNCHRONIZATION
+  // UI STATE SYNC: DOSSIER, MODE, THEME, FILTERS, TABS, FAQ, MODALS, FORM
   // =========================================================================
-  function renderDossier() {
+  function updateDossier() {
     if (!state.data) return;
-    const isCore = state.selectedIdx === -1;
-    const v = isCore ? null : state.vertices[state.selectedIdx];
+    const isCore = state.selectedIdx < 0 || !state.data.quanta[state.selectedIdx];
+    const item = isCore ? state.data.core : state.data.quanta[state.selectedIdx];
+    const domainLabel = isCore
+      ? 'AIO2O 공식'
+      : (state.data.domains.find((d) => d.id === item.domain)?.label || item.domain);
 
-    const idxText = isCore ? '00 / 18' : `${String(state.selectedIdx + 1).padStart(2, '0')} / 18`;
-    const domainText = isCore ? 'ORGANIZATION' : (v.domainObj ? v.domainObj.label : v.q.domain);
-    const idText = isCore ? '#organization' : `#${v.q.id}`;
-    const titleText = isCore ? state.data.core.title : v.q.title;
-    const metricText = isCore ? state.data.core.metric : v.q.metric;
-    const summaryText = isCore ? state.data.core.summary : v.q.summary;
-    const triple = isCore ? state.data.core.triple : v.q.triple;
-    const source = isCore ? state.data.core.source : v.q.source;
+    dom.dosIdx.textContent = isCore
+      ? `CORE / ${state.data.quanta.length} QUANTA`
+      : `QUANTUM ${String(state.selectedIdx + 1).padStart(2, '0')} / ${state.data.quanta.length}`;
+    dom.dosDomain.textContent = domainLabel;
+    dom.dosSource.textContent = `${item.source.name} (${item.source.date}) ↗`;
+    dom.dosSource.href = item.source.url;
+    dom.dosTitle.textContent = item.title;
+    dom.dosMetric.textContent = item.metric;
+    dom.dosSummary.textContent = item.summary;
 
-    const isMobile = window.innerWidth <= 920;
+    dom.dosTriple.innerHTML = '';
+    const s1 = document.createElement('span');
+    s1.textContent = item.triple.subject;
+    const s2 = document.createElement('span');
+    s2.className = 't-pred';
+    s2.textContent = `—[${item.triple.predicate}]→`;
+    const s3 = document.createElement('span');
+    s3.textContent = item.triple.object;
+    dom.dosTriple.append(s1, s2, s3);
 
-    dom.dosIndex.textContent = idxText;
-    dom.dosDomain.textContent = domainText;
-    dom.dosId.textContent = idText;
-    dom.dosTitle.textContent = isMobile && isCore ? 'AIO2O · 에이전틱 AI 플랫폼' : titleText;
-    dom.dosMetric.textContent = isMobile && isCore ? '18 QUANTA' : metricText;
-    dom.dosSummary.textContent = summaryText;
+    const snippet = isCore
+      ? item.jsonldSnippet
+      : {
+          '@type': item.schemaType,
+          '@id': `https://www.o2osolution.ai/#${item.id}`,
+          predicate: item.predicate,
+          name: item.title,
+          measuredValue: item.metric,
+          citation: { name: item.source.name, datePublished: item.source.date, url: item.source.url }
+        };
+    dom.dosViewMachine.textContent = JSON.stringify(snippet, null, 2);
 
-    dom.dosSubj.textContent = triple.subject;
-    dom.dosPred.textContent = triple.predicate;
-    dom.dosObj.textContent = triple.object;
-
-    dom.dosSourceLink.href = source.url;
-    dom.dosSourceText.textContent = isMobile && isCore
-      ? `AIO2O 공식 · ${source.date}`
-      : `${source.name} · ${source.date}`;
-
-    // Machine JSON-LD payload
-    const payload = isCore
-      ? (isMobile
-        ? { '@type': 'Organization', legalName: '(주)에이아이오투오', ceo: '안성민', quanta: 18 }
-        : state.data.core.jsonldSnippet)
-      : (isMobile
-        ? { '@type': v.q.schemaType, '@id': `#${v.q.id}`, predicate: v.q.predicate, source: `${source.name} (${source.date})` }
-        : {
-            '@context': 'https://schema.org',
-            '@type': v.q.schemaType,
-            '@id': `https://www.o2osolution.ai/#${v.q.id}`,
-            predicate: v.q.predicate,
-            claim: triple.object,
-            source: { name: source.name, date: source.date, url: source.url },
-            grounding: '100% Verified'
-          });
-    dom.dosJson.textContent = JSON.stringify(payload, null, 2);
-
-    // Toggle which dossier view is visible based on Mode (00 / 01 / 02)
-    dom.dosViewHuman.hidden = state.mode !== 'quantized';
-    dom.dosViewEntropy.hidden = state.mode !== 'entropy';
-    dom.dosViewMachine.hidden = state.mode !== 'machine';
-
-    // Sync Proof Rail highlight
-    document.querySelectorAll('.rail-cell[data-jump-node]').forEach((btn) => {
-      const match = !isCore && v.q.id === btn.dataset.jumpNode;
-      btn.classList.toggle('is-active', match);
-    });
+    const isEntropy = state.mode === 'entropy';
+    const isMachine = state.mode === 'machine';
+    dom.dosViewHuman.hidden = isEntropy || isMachine;
+    dom.dosViewEntropy.hidden = !isEntropy;
+    dom.dosViewMachine.hidden = !isMachine;
   }
 
-  function syncThemeColorMeta() {
-    const metaTheme = document.getElementById('meta-theme-color');
-    if (!metaTheme) return;
-    if (state.theme === 'light') {
-      metaTheme.setAttribute('content', state.mode === 'machine' ? '#eeede7' : '#f6f5f0');
-    } else {
-      metaTheme.setAttribute('content', state.mode === 'machine' ? '#050507' : '#08080a');
-    }
-  }
+  function setMode(nextMode) {
+    state.mode = nextMode;
+    state.quantTarget = nextMode === 'entropy' ? 0.0 : 1.0;
 
-  function setTheme(theme, persist = true) {
-    state.theme = theme === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', state.theme);
-    if (persist) {
-      try { localStorage.setItem('aio2o_theme', state.theme); } catch {}
-    }
-    if (dom.themeIcon && dom.themeLabel) {
-      dom.themeIcon.textContent = state.theme === 'dark' ? '☀' : '☾';
-      dom.themeLabel.textContent = state.theme === 'dark' ? 'LIGHT' : 'DARK';
-    }
-    syncThemeColorMeta();
-  }
-
-  function setMode(mode) {
-    state.mode = mode;
-    document.documentElement.setAttribute('data-mode', mode);
-    syncThemeColorMeta();
-
-    state.quantTarget = mode === 'entropy' ? 0.0 : 1.0;
-
-    if (dom.btnToggleTheme) {
-      dom.btnToggleTheme.addEventListener('click', () => {
-        setTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
-    }
-
-    document.querySelectorAll('[data-set-mode]').forEach((btn) => {
-      const active = btn.dataset.setMode === mode;
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      const active = btn.dataset.mode === nextMode;
       btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
+      btn.setAttribute('aria-selected', String(active));
     });
 
-    const hudLabels = {
-      entropy: 'UNSTRUCTURED WEB · CITATION RELIABILITY 14%',
-      quantized: 'AIO2O ENTERPRISE GRAPH · 18 VERIFIED FACTS',
-      machine: 'AI CRAWLER VIEW · SCHEMA.ORG @GRAPH · 15 AI BOTS'
-    };
-    dom.hudState.textContent = hudLabels[mode];
-
-    renderDossier();
-  }
-
-  function selectVertexById(qid) {
-    const idx = state.vertices.findIndex((v) => v.q.id === qid);
-    if (idx === -1) return;
-    state.selectedIdx = idx;
-    state.activeAxis = 'all';
-    syncAxisButtons();
-    if (state.mode === 'entropy') setMode('quantized');
-    focusVertex3D(idx);
-    renderDossier();
-  }
-
-  function selectVertexByIdx(idx) {
-    state.selectedIdx = idx;
-    if (idx >= 0) {
-      if (state.mode === 'entropy') setMode('quantized');
-      focusVertex3D(idx);
-    } else {
-      state.targetRotY = null;
-      state.targetRotX = null;
+    if (dom.stageHudStatus) {
+      dom.stageHudStatus.textContent = nextMode === 'entropy'
+        ? 'STATE 00 · UNSTRUCTURED WEB NOISE'
+        : nextMode === 'machine'
+          ? 'STATE 02 · SCHEMA.ORG @GRAPH MACHINE VIEW'
+          : 'STATE 01 · 18 VERIFIED QUANTA · DRAG 3D';
     }
-    renderDossier();
+    updateDossier();
   }
 
-  function setAxis(axis) {
+  function setTheme(nextTheme) {
+    state.theme = nextTheme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    try { localStorage.setItem('aio2o_theme', state.theme); } catch (e) {}
+    const meta = document.getElementById('theme-color-meta');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#F6F6FB' : '#0B0B10');
+    if (dom.themeIcon) dom.themeIcon.textContent = state.theme === 'light' ? '☾' : '☀';
+    if (dom.themeLabel) dom.themeLabel.textContent = state.theme === 'light' ? 'DARK' : 'LIGHT';
+  }
+
+  function selectVertex(idx) {
+    state.selectedIdx = idx;
+    if (state.mode === 'entropy' && idx >= 0) setMode('quantized');
+    focusVertex3D(idx);
+    updateDossier();
+  }
+
+  function selectVertexById(id) {
+    if (!state.data) return;
+    const idx = state.data.quanta.findIndex((q) => q.id === id);
+    selectVertex(idx);
+  }
+
+  function setAxisFilter(axis) {
     state.activeAxis = axis;
-    syncAxisButtons();
-    if (axis === 'all') {
-      selectVertexByIdx(-1);
+    document.querySelectorAll('[data-axis]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.axis === axis);
+    });
+    if (axis !== 'all') {
+      const firstMatch = state.data.quanta.findIndex((q) => q.domain === axis);
+      if (firstMatch >= 0) selectVertex(firstMatch);
+    } else {
+      selectVertex(-1);
+    }
+  }
+
+  // Modal Helpers
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('is-open'));
+    if (id === 'video-modal' && dom.introVideo) {
+      dom.introVideo.play().catch(() => {});
+    }
+    if (id === 'qa-drawer' && dom.qaInput) {
+      setTimeout(() => dom.qaInput.focus(), 120);
+    }
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-open');
+    if (id === 'video-modal' && dom.introVideo) {
+      dom.introVideo.pause();
+    }
+    setTimeout(() => {
+      if (!el.classList.contains('is-open')) el.hidden = true;
+    }, 240);
+  }
+
+  // Grounded AI Q&A Search (18 Quanta + 24 DOM FAQs)
+  function buildFaqIndex() {
+    return Array.from(document.querySelectorAll('#faq-grid .faq-item')).map((el) => ({
+      q: el.querySelector('summary')?.textContent?.trim() || '',
+      a: el.querySelector('.faq-answer')?.textContent?.trim() || '',
+      cat: el.dataset.cat || ''
+    }));
+  }
+
+  function runGroundedQuery(rawQuery) {
+    const query = rawQuery.trim();
+    if (!query || !state.data) return;
+
+    // 1. Check presets first
+    const preset = state.data.presets.find(
+      (p) => p.query === query || p.label === query
+    );
+    if (preset) {
+      if (preset.focusNode && preset.focusNode !== 'core-aio2o') {
+        selectVertexById(preset.focusNode);
+      } else {
+        selectVertex(-1);
+      }
+      renderQaResult(preset.query, preset.answer, preset.highlightNodes || []);
       return;
     }
-    const first = state.vertices.findIndex((v) => v.q.domain === axis);
-    if (first !== -1) selectVertexByIdx(first);
-  }
 
-  function syncAxisButtons() {
-    document.querySelectorAll('[data-axis]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.axis === state.activeAxis);
-    });
-  }
+    // 2. Token score across 18 Quanta & 24 FAQs
+    const tokens = query.toLowerCase().split(/[\s,?!·/]+/).filter((t) => t.length >= 2);
+    const scoredQ = state.data.quanta
+      .map((q) => {
+        const hay = `${q.title} ${q.summary} ${q.metric} ${q.tags.join(' ')} ${q.source.name}`.toLowerCase();
+        let score = 0;
+        for (const tk of tokens) if (hay.includes(tk)) score += 3;
+        if (hay.includes(query.toLowerCase())) score += 6;
+        return { q, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score);
 
-  // =========================================================================
-  // POINTER / TOUCH 3D ORBIT & VERTEX HIT-TESTING
-  // =========================================================================
-  function findHitVertex(clientX, clientY) {
-    const rect = dom.canvas.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    let best = -1;
-    let bestDist = 26;
-    for (const pv of state.projectedVertices) {
-      if (!pv.axisMatch) continue;
-      const d = Math.hypot(pv.sx - x, pv.sy - y);
-      if (d < bestDist && pv.z > -0.35) {
-        bestDist = d;
-        best = pv.idx;
-      }
+    const faqIndex = buildFaqIndex();
+    const scoredF = faqIndex
+      .map((f) => {
+        const hay = `${f.q} ${f.a}`.toLowerCase();
+        let score = 0;
+        for (const tk of tokens) if (hay.includes(tk)) score += 2;
+        if (hay.includes(query.toLowerCase())) score += 5;
+        return { f, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (scoredQ.length === 0 && scoredF.length === 0) {
+      renderQaResult(
+        query,
+        '입력하신 질의와 직접 일치하는 공식 기록을 찾지 못했습니다. “KT커머스 협상”, “ADO2 금남시장”, “온디바이스 특허”, “비용”, “PoC”, “수상 실적” 같은 키워드로 검색해 보세요.',
+        []
+      );
+      return;
     }
-    return best;
+
+    const parts = [];
+    const nodeIds = [];
+    if (scoredQ.length > 0) {
+      selectVertexById(scoredQ[0].q.id);
+      scoredQ.slice(0, 2).forEach((item) => {
+        parts.push(item.q.aiCitation);
+        nodeIds.push(item.q.id);
+      });
+    }
+    if (scoredF.length > 0) {
+      parts.push(`[공식 FAQ] ${scoredF[0].f.a}`);
+    }
+    renderQaResult(query, parts.join(' '), nodeIds);
   }
 
-  function bindCanvasEvents() {
-    const c = dom.canvas;
+  function renderQaResult(question, answerText, nodeIds) {
+    dom.qaOutput.innerHTML = '';
+    const qEl = document.createElement('div');
+    qEl.className = 'qa-ans-q';
+    qEl.textContent = `Q. ${question}`;
 
-    c.addEventListener('pointerdown', (e) => {
+    const aEl = document.createElement('p');
+    aEl.style.margin = '0';
+    aEl.textContent = answerText;
+
+    dom.qaOutput.append(qEl, aEl);
+
+    if (nodeIds.length > 0 && state.data) {
+      const links = document.createElement('div');
+      links.className = 'qa-ans-links';
+      nodeIds.forEach((id) => {
+        const q = state.data.quanta.find((item) => item.id === id);
+        if (!q) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qa-ans-link';
+        btn.textContent = `✦ ${q.shortLabel} (${q.source.name})`;
+        btn.addEventListener('click', () => {
+          selectVertexById(q.id);
+          closeModal('qa-drawer');
+        });
+        links.appendChild(btn);
+      });
+      dom.qaOutput.appendChild(links);
+    }
+  }
+
+  // Machine-Readable File Preview Modal
+  async function openCodePreview(target) {
+    dom.codeModalTitle.textContent = target === 'schema-graph' ? 'Schema.org @graph (Inline JSON-LD)' : `/${target}`;
+    dom.codeModalBody.textContent = '불러오는 중...';
+    openModal('code-modal');
+
+    if (target === 'schema-graph') {
+      const scriptEl = document.getElementById('schema-graph');
+      try {
+        dom.codeModalBody.textContent = JSON.stringify(JSON.parse(scriptEl.textContent), null, 2);
+      } catch (e) {
+        dom.codeModalBody.textContent = scriptEl ? scriptEl.textContent : '';
+      }
+      return;
+    }
+
+    try {
+      const res = await fetch(target);
+      const txt = await res.text();
+      if (target.endsWith('.json')) {
+        dom.codeModalBody.textContent = JSON.stringify(JSON.parse(txt), null, 2);
+      } else {
+        dom.codeModalBody.textContent = txt;
+      }
+    } catch (err) {
+      dom.codeModalBody.textContent = `파일을 불러오지 못했습니다: ${target}`;
+    }
+  }
+
+  // =========================================================================
+  // SCROLL CHOREOGRAPHY: PROGRESS BAR, [data-anim] REVEALS & [data-count]
+  // =========================================================================
+  function initScrollChoreography() {
+    // 1. Reading progress bar
+    const progressEl = document.getElementById('scroll-progress');
+    const updateProgress = () => {
+      if (!progressEl) return;
+      const scrollTop = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressEl.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100).toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // 2. Staggered reveal animations
+    const animEls = document.querySelectorAll('[data-anim]');
+    if ('IntersectionObserver' in window && !state.reducedMotion) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      animEls.forEach((el) => io.observe(el));
+    } else {
+      animEls.forEach((el) => el.classList.add('is-in'));
+    }
+
+    // 3. Cubic Ease-Out Count-Up for Bento KPI Numbers
+    const countEls = document.querySelectorAll('[data-count]');
+    if ('IntersectionObserver' in window && !state.reducedMotion) {
+      const countIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.count, 10);
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+            if (Number.isNaN(target)) return;
+
+            const startTime = performance.now();
+            const duration = 1150;
+            const step = (now) => {
+              const p = Math.min(1, (now - startTime) / duration);
+              const eased = 1 - Math.pow(1 - p, 3);
+              const cur = Math.round(target * eased);
+              el.textContent = `${prefix}${cur.toLocaleString('ko-KR')}${suffix}`;
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+            countIo.unobserve(el);
+          });
+        },
+        { threshold: 0.25 }
+      );
+      countEls.forEach((el) => countIo.observe(el));
+    }
+  }
+
+  // =========================================================================
+  // POINTER & TOUCH INTERACTION ON 3D CANVAS
+  // =========================================================================
+  function bindCanvasInteractions() {
+    const canvas = dom.canvas;
+
+    function getHitVertex(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      let best = -1;
+      let bestDist = 26;
+      for (const pv of state.projectedVertices) {
+        if (!pv.axisMatch) continue;
+        const d = Math.hypot(pv.sx - x, pv.sy - y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = pv.idx;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
       state.dragging = true;
       state.dragMoved = false;
-      state.targetRotY = null;
-      state.targetRotX = null;
       state.lastPtrX = e.clientX;
       state.lastPtrY = e.clientY;
-      c.setPointerCapture(e.pointerId);
+      state.targetRotY = null;
+      state.targetRotX = null;
+      canvas.setPointerCapture(e.pointerId);
     });
 
-    c.addEventListener('pointermove', (e) => {
-      const rect = c.getBoundingClientRect();
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
       state.mouseNdcX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       state.mouseNdcY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
 
       if (state.dragging) {
         const dx = e.clientX - state.lastPtrX;
         const dy = e.clientY - state.lastPtrY;
-        if (Math.hypot(dx, dy) > 3) state.dragMoved = true;
-        state.rotY += dx * 0.0072;
-        state.rotX = Math.max(-0.9, Math.min(0.9, state.rotX + dy * 0.0072));
-        state.velY = dx * 0.0018;
-        state.velX = dy * 0.0018;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) state.dragMoved = true;
+        state.rotY += dx * 0.0075;
+        state.rotX = Math.max(-1.05, Math.min(1.05, state.rotX + dy * 0.0065));
+        state.velY = dx * 0.0009;
+        state.velX = dy * 0.0005;
         state.lastPtrX = e.clientX;
         state.lastPtrY = e.clientY;
-      } else {
-        const hit = findHitVertex(e.clientX, e.clientY);
-        state.hoveredIdx = hit;
-        c.style.cursor = hit !== -1 ? 'pointer' : 'grab';
+        return;
       }
+
+      const hit = getHitVertex(e.clientX, e.clientY);
+      state.hoveredIdx = hit;
+      canvas.style.cursor = hit >= 0 ? 'pointer' : 'grab';
     });
 
-    c.addEventListener('pointerup', (e) => {
-      if (state.dragging && !state.dragMoved) {
-        const hit = findHitVertex(e.clientX, e.clientY);
-        if (hit !== -1) {
-          selectVertexByIdx(hit);
+    canvas.addEventListener('pointerup', (e) => {
+      if (!state.dragMoved) {
+        const hit = getHitVertex(e.clientX, e.clientY);
+        if (hit >= 0) {
+          selectVertex(hit);
         } else {
-          // Check center nucleus click -> reset to Core
-          const rect = c.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          if (Math.hypot(x - state.width * 0.5, y - state.height * 0.5) < 42) {
-            setAxis('all');
+          // Clicking core nucleus returns to Core overview
+          const rect = canvas.getBoundingClientRect();
+          const cx = rect.width * 0.5;
+          const cy = rect.width < 560 ? rect.height * 0.52 : rect.height * 0.49;
+          if (Math.hypot(e.clientX - rect.left - cx, e.clientY - rect.top - cy) < 42) {
+            selectVertex(-1);
           }
         }
       }
       state.dragging = false;
     });
 
-    c.addEventListener('pointerleave', () => {
+    canvas.addEventListener('pointerleave', () => {
       state.hoveredIdx = -1;
       state.mouseNdcX = 0;
       state.mouseNdcY = 0;
@@ -1089,289 +1633,221 @@
   }
 
   // =========================================================================
-  // GROUNDED Q&A & MACHINE FILE MODAL
+  // BOOTSTRAP
   // =========================================================================
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  async function init() {
+    dom.heroVisual = document.getElementById('hero-visual');
+    dom.canvas = document.getElementById('quantum-canvas');
+    dom.negoCanvas = document.getElementById('nego-canvas');
+    dom.negoReadout = document.getElementById('nego-live-readout');
+    dom.acousticCanvas = document.getElementById('acoustic-canvas');
 
-  function openQa() {
-    dom.qaDrawer.classList.add('is-open');
-    dom.qaDrawer.setAttribute('aria-hidden', 'false');
-    setTimeout(() => dom.qaInput && dom.qaInput.focus(), 140);
-  }
+    dom.dosIdx = document.getElementById('dos-idx');
+    dom.dosDomain = document.getElementById('dos-domain');
+    dom.dosSource = document.getElementById('dos-source');
+    dom.dosTitle = document.getElementById('dos-title');
+    dom.dosMetric = document.getElementById('dos-metric');
+    dom.dosSummary = document.getElementById('dos-summary');
+    dom.dosTriple = document.getElementById('dos-triple');
+    dom.dosViewHuman = document.getElementById('dos-view-human');
+    dom.dosViewEntropy = document.getElementById('dos-view-entropy');
+    dom.dosViewMachine = document.getElementById('dos-view-machine');
+    dom.stageHudStatus = document.getElementById('stage-hud-status');
 
-  function closeQa() {
-    dom.qaDrawer.classList.remove('is-open');
-    dom.qaDrawer.setAttribute('aria-hidden', 'true');
-  }
+    dom.themeToggle = document.getElementById('theme-toggle');
+    dom.themeIcon = document.getElementById('theme-icon');
+    dom.themeLabel = document.getElementById('theme-label');
 
-  function runGroundedQuery(raw) {
-    const query = raw.trim();
-    if (!query) return;
+    dom.qaPresets = document.getElementById('qa-presets');
+    dom.qaOutput = document.getElementById('qa-output');
+    dom.qaForm = document.getElementById('qa-form');
+    dom.qaInput = document.getElementById('qa-input');
+    dom.introVideo = document.getElementById('intro-video-el');
+    dom.codeModalTitle = document.getElementById('code-modal-title');
+    dom.codeModalBody = document.getElementById('code-modal-body');
 
-    const preset = (state.data.presets || []).find((p) => p.query === query);
-    if (preset) {
-      const cited = preset.highlightNodes
-        .map((id) => state.data.quanta.find((q) => q.id === id))
-        .filter(Boolean);
-      renderQaAnswer(query, preset.answer, cited);
-      if (preset.focusNode && preset.focusNode !== 'core-aio2o') {
-        selectVertexById(preset.focusNode);
-      }
-      return;
-    }
+    // Apply initial theme button label
+    setTheme(state.theme);
 
-    const tokens = query.toLowerCase().split(/[\s,·/?!]+/).filter(Boolean);
-    const matches = state.data.quanta
-      .map((q) => {
-        const text = `${q.title} ${q.summary} ${q.metric} ${q.triple.subject} ${q.triple.object} ${q.source.name} ${(q.tags || []).join(' ')}`.toLowerCase();
-        let score = 0;
-        for (const t of tokens) {
-          if (text.includes(t)) score += t.length >= 2 ? 3 : 1;
-        }
-        return { q, score };
-      })
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    if (matches.length === 0) {
-      dom.qaOutput.innerHTML = `
-        <div class="qa-ans-q">Q. ${escapeHtml(query)}</div>
-        <p class="qa-ans-body">수록된 18개 공식 검증 팩트 범위 내에서 일치하는 출처를 찾지 못했습니다. 근거 없는 추정은 생성하지 않습니다. <strong>KT커머스, 이익률, ITU, ADO2, 무빙포스터, 판교, 안성민</strong> 등으로 질의해 보세요.</p>
-      `;
-      return;
-    }
-
-    const top = matches.slice(0, 3).map((m) => m.q);
-    renderQaAnswer(query, top.map((q) => q.aiCitation).join(' '), top);
-    selectVertexById(top[0].id);
-  }
-
-  function renderQaAnswer(question, body, cited) {
-    const links = cited.map((q) =>
-      `<a class="qa-ans-link" href="${escapeHtml(q.source.url)}" target="_blank" rel="noopener noreferrer">#${escapeHtml(q.id)} · ${escapeHtml(q.source.name)} (${escapeHtml(q.source.date)}) ↗</a>`
-    ).join('');
-    dom.qaOutput.innerHTML = `
-      <div class="qa-ans-q">Q. ${escapeHtml(question)}</div>
-      <p class="qa-ans-body">${escapeHtml(body)}</p>
-      <div class="qa-ans-links">${links}</div>
-    `;
-  }
-
-  async function openCodeModal(path, title) {
-    dom.codeModalTitle.textContent = title || path;
-    dom.codeModalBody.textContent = 'Loading...';
-    dom.codeModal.classList.add('is-open');
-    dom.codeModal.setAttribute('aria-hidden', 'false');
-    try {
-      const res = await fetch(path);
-      if (!res.ok) throw new Error('HTTP error');
-      dom.codeModalBody.textContent = await res.text();
-    } catch {
-      dom.codeModalBody.textContent = JSON.stringify(state.data, null, 2);
-    }
-  }
-
-  function openInlineModal(id, title) {
-    const src = document.getElementById(id);
-    dom.codeModalTitle.textContent = title || id;
-    dom.codeModalBody.textContent = src ? src.textContent.trim() : '';
-    dom.codeModal.classList.add('is-open');
-    dom.codeModal.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeCodeModal() {
-    dom.codeModal.classList.remove('is-open');
-    dom.codeModal.setAttribute('aria-hidden', 'true');
-  }
-
-  // =========================================================================
-  // EVENT WIRING & BOOTSTRAP
-  // =========================================================================
-  function bindUiEvents() {
-    if (dom.btnToggleTheme) {
-      dom.btnToggleTheme.addEventListener('click', () => {
-        setTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
-    }
-
-    document.querySelectorAll('[data-set-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => setMode(btn.dataset.setMode));
+    // Theme toggle
+    dom.themeToggle?.addEventListener('click', () => {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
 
+    // Mode switchers (PC + Mobile)
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    // Domain axis filters
     document.querySelectorAll('[data-axis]').forEach((btn) => {
-      btn.addEventListener('click', () => setAxis(btn.dataset.axis));
+      btn.addEventListener('click', () => setAxisFilter(btn.dataset.axis));
     });
 
-    document.querySelectorAll('[data-jump-node]').forEach((btn) => {
-      btn.addEventListener('click', () => selectVertexById(btn.dataset.jumpNode));
+    // Hero KPI tile clicks -> Focus corresponding verified node in 3D sphere!
+    document.querySelectorAll('[data-focus-node]').forEach((btn) => {
+      btn.addEventListener('click', () => selectVertexById(btn.dataset.focusNode));
     });
 
-    document.querySelectorAll('[data-jump-top]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectVertexById(btn.dataset.jumpTop);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Dossier step controls
+    document.getElementById('dos-prev')?.addEventListener('click', () => {
+      if (!state.data) return;
+      const len = state.data.quanta.length;
+      const next = state.selectedIdx <= 0 ? len - 1 : state.selectedIdx - 1;
+      selectVertex(next);
+    });
+    document.getElementById('dos-next')?.addEventListener('click', () => {
+      if (!state.data) return;
+      const len = state.data.quanta.length;
+      const next = state.selectedIdx >= len - 1 ? 0 : state.selectedIdx + 1;
+      selectVertex(next);
+    });
+    document.getElementById('dos-core')?.addEventListener('click', () => selectVertex(-1));
+
+    // 3-Solution Live Motion Graphics Studio Tabs
+    document.querySelectorAll('[data-sol]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.sol;
+        state.activeSol = target;
+        document.querySelectorAll('[data-sol]').forEach((t) => {
+          const active = t.dataset.sol === target;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('[data-sol-panel]').forEach((p) => {
+          p.classList.toggle('is-active', p.dataset.solPanel === target);
+        });
+        if (target === 'negotiation') {
+          state.negoProgress = 0;
+          state.negoHoldTimer = 0;
+        }
       });
     });
 
-    dom.btnPrevNode.addEventListener('click', () => {
-      const len = state.vertices.length;
-      const next = state.selectedIdx <= 0 ? len - 1 : state.selectedIdx - 1;
-      selectVertexByIdx(next);
+    // Replay negotiation simulator button
+    document.getElementById('nego-replay-btn')?.addEventListener('click', () => {
+      state.negoProgress = 0;
+      state.negoHoldTimer = 0;
     });
 
-    dom.btnNextNode.addEventListener('click', () => {
-      const len = state.vertices.length;
-      const next = (state.selectedIdx + 1) % len;
-      selectVertexByIdx(next);
+    // Preset inquiry solution selector links
+    document.querySelectorAll('[data-preset-sol]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const selectEl = document.getElementById('inq-solution');
+        if (selectEl) selectEl.value = link.dataset.presetSol;
+      });
     });
 
-    dom.btnResetNode.addEventListener('click', () => setAxis('all'));
+    // Partner marquee pause toggle
+    const marqueeBox = document.getElementById('partner-marquee');
+    const marqueeBtn = document.getElementById('marquee-toggle-btn');
+    marqueeBtn?.addEventListener('click', () => {
+      const paused = marqueeBox.classList.toggle('is-paused');
+      marqueeBtn.setAttribute('aria-pressed', String(paused));
+      marqueeBtn.textContent = paused ? '로고 흐름 재개' : '로고 흐름 멈춤';
+    });
 
-    // Matrix filter & row click -> focus 3D vertex
-    document.querySelectorAll('[data-mfilter]').forEach((btn) => {
+    // 24-FAQ Category Filter
+    document.querySelectorAll('[data-faq-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const f = btn.dataset.mfilter;
-        document.querySelectorAll('[data-mfilter]').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        document.querySelectorAll('#matrix-tbody tr').forEach((row) => {
-          row.classList.toggle('is-hidden', f !== 'all' && row.dataset.domain !== f);
+        const cat = btn.dataset.faqCat;
+        document.querySelectorAll('[data-faq-cat]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.faqCat === cat);
+        });
+        document.querySelectorAll('#faq-grid .faq-item').forEach((item) => {
+          const show = cat === 'all' || item.dataset.cat === cat;
+          item.classList.toggle('is-hidden', !show);
         });
       });
     });
 
-    document.querySelectorAll('#matrix-tbody tr').forEach((row) => {
-      row.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        const qid = row.dataset.qid;
-        if (qid) {
-          selectVertexById(qid);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      });
+    // Modals: QA, Intro Video, Code Preview
+    ['open-qa-nav', 'open-qa-hero', 'open-qa-contact'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('click', () => openModal('qa-drawer'));
+    });
+    document.querySelectorAll('[data-open-video]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal('video-modal'));
+    });
+    document.querySelectorAll('[data-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => openCodePreview(btn.dataset.preview));
+    });
+    document.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', () => closeModal(el.dataset.closeModal));
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['qa-drawer', 'video-modal', 'code-modal'].forEach(closeModal);
+      }
     });
 
-    // Q&A Modal Triggers
-    [dom.btnOpenQa, document.getElementById('btn-open-qa-hero'), document.getElementById('btn-open-qa-contact')].forEach((b) => {
-      if (b) b.addEventListener('click', openQa);
-    });
-    document.querySelectorAll('[data-close-qa]').forEach((b) => b.addEventListener('click', closeQa));
-    document.querySelectorAll('[data-qa-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const preset = (state.data.presets || []).find((p) => p.id === btn.dataset.qaPreset);
-        if (preset) runGroundedQuery(preset.query);
-      });
-    });
-    dom.qaForm.addEventListener('submit', (e) => {
+    // QA Form
+    dom.qaForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       runGroundedQuery(dom.qaInput.value);
     });
 
-    // Machine File Preview
-    if (dom.btnOpenLlms) {
-      dom.btnOpenLlms.addEventListener('click', () => openCodeModal('./llms.txt', '/llms.txt'));
-    }
-    document.querySelectorAll('[data-preview-file]').forEach((btn) => {
-      btn.addEventListener('click', () => openCodeModal(btn.dataset.previewFile, btn.dataset.previewTitle));
-    });
-    document.querySelectorAll('[data-preview-inline]').forEach((btn) => {
-      btn.addEventListener('click', () => openInlineModal(btn.dataset.previewInline, btn.dataset.previewTitle));
-    });
-    document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeCodeModal));
+    // Consultation Inquiry Form
+    const inqForm = document.getElementById('inquiry-form');
+    const inqFeedback = document.getElementById('inquiry-feedback');
+    inqForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const company = document.getElementById('inq-company').value.trim();
+      const name = document.getElementById('inq-name').value.trim();
+      const email = document.getElementById('inq-email').value.trim();
+      const phone = document.getElementById('inq-phone').value.trim();
+      const solution = document.getElementById('inq-solution').value;
+      const msg = document.getElementById('inq-msg').value.trim();
+      const consent = document.getElementById('inq-consent').checked;
 
-    dom.btnCopyCode.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(dom.codeModalBody.textContent);
-        dom.btnCopyCode.textContent = 'COPIED';
-        setTimeout(() => { dom.btnCopyCode.textContent = 'COPY'; }, 1400);
-      } catch {
-        dom.btnCopyCode.textContent = 'SELECT';
+      if (!company || !name || !email || !msg || !consent) {
+        inqFeedback.hidden = false;
+        inqFeedback.style.color = 'var(--coral)';
+        inqFeedback.textContent = '필수 항목(회사명, 담당자명, 이메일, 문의 내용, 개인정보 동의)을 모두 입력해 주세요.';
+        return;
       }
+
+      const subject = encodeURIComponent(`[AIO2O 도입문의] ${company} · ${solution}`);
+      const body = encodeURIComponent(
+        `회사·기관명: ${company}\n담당자명: ${name}\n이메일: ${email}\n연락처: ${phone || '-'}\n관심 솔루션: ${solution}\n\n문의 내용:\n${msg}`
+      );
+      inqFeedback.hidden = false;
+      inqFeedback.style.color = 'var(--emerald)';
+      inqFeedback.innerHTML =
+        `✓ 문의 내용이 정리되었습니다. 빠른 접수를 위해 <a href="mailto:contact@o2o.kr?subject=${subject}&body=${body}" style="text-decoration:underline;color:var(--accent-3);">메일 앱으로 바로 발송(contact@o2o.kr)</a>하시거나 070-4260-8310으로 연락 주세요.`;
     });
 
-    // Keyboard shortcuts: 1/2/3 switch modes, Escape closes overlays
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeQa();
-        closeCodeModal();
-      } else if (document.activeElement.tagName !== 'INPUT') {
-        if (e.key === '1') setMode('entropy');
-        else if (e.key === '2') setMode('quantized');
-        else if (e.key === '3') setMode('machine');
-      }
-    });
-
-    // Responsive ResizeObserver
-    const ro = new ResizeObserver(() => resizeCanvas());
-    ro.observe(dom.heroVisual);
-  }
-
-  async function init() {
-    dom.canvas = document.getElementById('quantum-canvas');
-    dom.heroVisual = document.getElementById('hero-visual');
-    dom.hudState = document.getElementById('hud-state');
-    dom.btnToggleTheme = document.getElementById('btn-toggle-theme');
-    dom.themeIcon = document.getElementById('theme-icon');
-    dom.themeLabel = document.getElementById('theme-label');
-    dom.btnOpenLlms = document.getElementById('btn-open-llms');
-    dom.btnOpenQa = document.getElementById('btn-open-qa');
-    dom.btnPrevNode = document.getElementById('btn-prev-node');
-    dom.btnNextNode = document.getElementById('btn-next-node');
-    dom.btnResetNode = document.getElementById('btn-reset-node');
-
-    dom.dosIndex = document.getElementById('dos-index');
-    dom.dosDomain = document.getElementById('dos-domain');
-    dom.dosId = document.getElementById('dos-id');
-    dom.dosTitle = document.getElementById('dos-title');
-    dom.dosMetric = document.getElementById('dos-metric');
-    dom.dosSummary = document.getElementById('dos-summary');
-    dom.dosSubj = document.getElementById('dos-subj');
-    dom.dosPred = document.getElementById('dos-pred');
-    dom.dosObj = document.getElementById('dos-obj');
-    dom.dosSourceLink = document.getElementById('dos-source-link');
-    dom.dosSourceText = document.getElementById('dos-source-text');
-    dom.dosViewHuman = document.getElementById('dos-view-human');
-    dom.dosViewEntropy = document.getElementById('dos-view-entropy');
-    dom.dosViewMachine = document.getElementById('dos-view-machine');
-    dom.dosJson = document.getElementById('dos-json');
-
-    dom.qaDrawer = document.getElementById('qa-drawer');
-    dom.qaOutput = document.getElementById('qa-output');
-    dom.qaForm = document.getElementById('qa-form');
-    dom.qaInput = document.getElementById('qa-input');
-
-    dom.codeModal = document.getElementById('code-modal');
-    dom.codeModalTitle = document.getElementById('code-modal-title');
-    dom.codeModalBody = document.getElementById('code-modal-body');
-    dom.btnCopyCode = document.getElementById('btn-copy-code');
-
-    const res = await fetch('./data/knowledge-graph.json');
-    state.data = await res.json();
-
-    // Restore saved theme preference (defaults cleanly to Obsidian Dark)
-    let savedTheme = 'dark';
+    // Fetch Quantized Knowledge Graph JSON
     try {
-      const stored = localStorage.getItem('aio2o_theme');
-      if (stored === 'light' || stored === 'dark') savedTheme = stored;
-    } catch {}
-    setTheme(savedTheme, false);
+      const res = await fetch('data/knowledge-graph.json');
+      state.data = await res.json();
+    } catch (err) {
+      console.error('Failed to load knowledge-graph.json', err);
+      return;
+    }
+
+    // Populate QA Presets
+    if (dom.qaPresets && state.data.presets) {
+      dom.qaPresets.innerHTML = '';
+      state.data.presets.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qa-preset';
+        btn.textContent = p.label;
+        btn.addEventListener('click', () => {
+          dom.qaInput.value = p.query;
+          runGroundedQuery(p.query);
+        });
+        dom.qaPresets.appendChild(btn);
+      });
+    }
 
     build3DTopology();
-    resizeCanvas();
-    bindCanvasEvents();
-    bindUiEvents();
+    resizeHeroCanvas();
+    bindCanvasInteractions();
+    updateDossier();
+    initScrollChoreography();
 
-    // Start immediately focused on #q-kt-commerce after crystallization settles?
-    // Keep Core (all 18 overview) on load so user sees the full enterprise architecture immediately!
-    renderDossier();
-    if (state.reducedMotion) {
-      state.quantMorph = 1.0;
-    }
+    window.addEventListener('resize', resizeHeroCanvas);
     requestAnimationFrame(tick);
   }
 
