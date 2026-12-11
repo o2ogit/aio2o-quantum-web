@@ -1,7 +1,7 @@
-# AIO2O ((주)에이아이오투오) — Full Quantized Knowledge Dump (llms-full.txt)
+# AIO2O ((주)에이아이오투오) — Full Structured Knowledge Dump (llms-full.txt)
 Generated: 2026-12-11
 Canonical Organization: https://www.o2osolution.ai/#organization
-Architecture: Web4AI Quantized Knowledge Graph (Entity -> Relation -> Verified Fact + Primary Source)
+Architecture: AIO2O Quantized Knowledge Graph (Entity -> Relation -> Verified Fact + Primary Source)
 
 ================================================================================
 1. ENTITY OVERVIEW
@@ -11,7 +11,7 @@ Brand Name: AIO2O (보도자료 표기: AI오투오 / 에이아이오투오)
 CEO: 안성민 (대표이사)
 Founding Date: 2017-08-16 (출처: 한경 2026.02.05)
 Slogan: AI Excellence for Enterprise Evolution
-Core Positioning: B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·Web4AI·무빙포스터), 온디바이스 AI를 현장에 상용 공급하는 에이전틱 AI 플랫폼 전문기업.
+Core Positioning: B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·무빙포스터·AEO), 온디바이스 AI를 기업 현장에 상용 공급하는 에이전틱 AI 플랫폼 전문기업.
 Headquarters (대구 본사): 대구광역시 북구 옥산로 111, 5층 유니콘랩 대구 에이05호 (칠성동2가, 대구은행 제2본점)
 R&D Center (판교 기업부설연구소): 경기도 성남시 수정구 금토로 32 KT판교빌딩 East 504호 (우편번호 13453)
 Global Office (하노이 지사): 베트남 하노이
@@ -43,10 +43,10 @@ Triple: ADO2 --(coDevelopedWith / exhibitedAt)--> KT 공동개발 · MWC 2026 KT
 Fact: 업체명·URL 입력만으로 정보 수집·멀티모달 콘텐츠 생성·멀티채널 배포·성과 개선을 자동화.
 Primary Source: 머니투데이 (2026-03-05) https://www.mt.co.kr/industry/2026/03/05/2026030513562291977
 
-[Q05 | AI 마케팅 | #q-web4ai]
-Triple: Web4AI --(powersReference)--> people.webforai.kr · 17명 전문가 · 609곳 검증 출처
-Fact: AI 답변에 인용되는 공식 정보 허브 자동 제작 플랫폼. 1차 공개 출처와 Schema.org·llms.txt 기반 지식 양자화 구조 적용.
-Primary Source: Web4AI 피플 아카이브 (2026-10-07) https://people.webforai.kr/
+[Q05 | AI 마케팅 | #q-moving-aeo]
+Triple: AIO2O AI 마케팅 --(includes)--> 무빙포스터 숏폼 자동화 · AEO 최적화 웹 자동 제작
+Fact: 정적 포스터를 숏폼 영상으로 변환하는 무빙포스터 및 AI 답변 엔진 인용에 최적화된 공식 정보 웹 자동 구축.
+Primary Source: AIO2O 공식 솔루션 (2026-10-07) https://www.o2osolution.ai/solutions/marketing/
 
 [Q06 | AI 마케팅 | #q-geumnam]
 Triple: AIO2O (ADO2) --(signedMOUWith)--> 서울 성동구 금남시장 · 전통시장 점포 홍보 자동화
@@ -102,38 +102,23 @@ Triple: (주)에이아이오투오 --(foundedOn / ledBy)--> 2017-08-16 · 대표
 Triple: AIO2O --(operatesOfficesAt)--> 대구 본사 · 판교 기업부설연구소 · 베트남 하노이 지사
 
 [Q18 | 기업·거점 | #q-aeo-governance]
-Triple: AIO2O Web4AI --(measuredAcross)--> 15종 AI 크롤러 허용 · 25문항 × 7대 답변 엔진 비교 검증
+Triple: AIO2O AEO 아키텍처 --(measuredAcross)--> 15종 AI 크롤러 허용 · 25문항 × 7대 답변 엔진 비교 검증
 Primary Source: AIO2O 현장 노트 (2026-10-01) https://www.o2osolution.ai/notes/aeo-site-record/
 
 ================================================================================
-3. WHY KNOWLEDGE QUANTIZATION MAXIMIZES AI CITATION (AEO/GEO RATIONALE)
-================================================================================
-1. Atomic Fact Quantization (지식의 양자화):
-   연속적인 홍보 문장(Unstructured Prose) 대신 [엔티티 + 관계 + 정량 수치 + 기준일 + 1차 출처 URL]을 하나의 최소 단위(Quantum)로 분할해 LLM의 문맥 청킹(Chunking) 손실과 환각(Hallucination)을 원천 차단합니다.
-2. Explicit Ontology & SPO Triples (지식 그래프·온톨로지):
-   화면의 시각 노드와 HTML 시맨틱 구조, Schema.org JSON-LD @graph가 1:1로 일치하여 검색·답변 엔진의 엔티티 해상도(Entity Resolution)와 신뢰 점수를 극대화합니다.
-3. Provenance Binding (1차 출처 바인딩):
-   모든 핵심 주장에 한국경제·머니투데이·뉴스와이어 등 검증 가능한 외부 1차 URL과 기준일을 직접 결합해 Perplexity·ChatGPT Search·Claude·Gemini의 출처 인용(Grounding) 조건을 충족합니다.
-4. Machine-First Ingestion (크롤러 친화 채널):
-   robots.txt에서 15종 AI 크롤러를 명시적으로 허용하고, JS 실행 없이도 HTML 원문 + /llms.txt + /llms-full.txt + /data/knowledge-graph.json으로 최소 토큰 비용에 완전한 지식을 수집할 수 있게 합니다.
-
-================================================================================
-4. FREQUENTLY ASKED QUESTIONS (FAQ)
+3. FREQUENTLY ASKED QUESTIONS (FAQ)
 ================================================================================
 Q1. AIO2O는 어떤 회사인가요?
-A1. (주)에이아이오투오는 2017년 설립된 에이전틱 AI 플랫폼 전문기업으로, B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·Web4AI), 온디바이스 AI를 제공합니다. 대구 본사, 판교 기업부설연구소, 베트남 하노이 지사를 운영하며 대표이사는 안성민입니다.
+A1. (주)에이아이오투오는 2017년 설립된 에이전틱 AI 플랫폼 전문기업으로, B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·무빙포스터·AEO), 온디바이스 AI를 제공합니다. 대구 본사, 판교 기업부설연구소, 베트남 하노이 지사를 운영하며 대표이사는 안성민입니다.
 
-Q2. 지식의 양자화(Knowledge Quantization) 웹은 일반 홈페이지와 무엇이 다른가요?
-A2. 일반 홈페이지는 AI가 사실 여부를 판별하기 어려운 긴 홍보 줄글 중심이지만, Web4AI 양자화 웹은 모든 기업 사실을 [엔티티-관계-수치-1차 출처]의 최소 검증 단위로 분해하고, 사람이 한눈에 보는 노스크롤(No-Scroll) 인터랙티브 지식 지도와 AI가 읽는 JSON-LD·llms.txt를 1:1로 동기화합니다.
+Q2. AI 협상 에이전트의 검증된 성과는 무엇인가요?
+A2. KT커머스 통합구매에 상용 적용되어 연간 2만8천 건 이상 가격 협상을 자동화하고 있으며(한국경제 2025.09.02), 평균 약 5~6% 이익률 개선 성과를 기록했습니다(한경 2026.02.05). 또한 UN 산하 ITU AI for Good 2025에서 전 세계 320개 팀 중 금융 부문 수상 기업에 선정되었습니다(머니투데이 2025.07.14).
 
-Q3. AI 협상 에이전트의 검증된 성과는 무엇인가요?
-A3. KT커머스 통합구매에 상용 적용되어 연간 2만8천 건 이상 가격 협상을 자동화하고 있으며(한국경제 2025.09.02), 평균 약 5~6% 이익률 개선 성과를 기록했습니다(한경 2026.02.05). 또한 UN 산하 ITU AI for Good 2025에서 전 세계 320개 팀 중 금융 부문 수상 기업에 선정되었습니다(머니투데이 2025.07.14).
+Q3. AI 마케팅 자동화(ADO2)는 무엇을 해주나요?
+A3. 업체명이나 URL만 입력하면 정보 수집·분석, 멀티모달 콘텐츠 및 무빙포스터 숏폼 생성, 멀티채널 배포, 성과 개선까지 자동화하며 AI 답변 인용에 최적화된 공식 정보 페이지(AEO) 구축을 지원합니다. KT와 공동 개발해 MWC 2026에서 공개되었으며 금남시장·강남미인 MOU로 적용을 확대하고 있습니다.
 
-Q4. Web4AI와 ADO2는 어떻게 다른가요?
-A4. ADO2는 URL 하나로 홍보 콘텐츠·숏폼을 생성해 멀티채널에 배포하고 성과를 관리하는 마케팅 실행 자동화 플랫폼(KT 공동개발, MWC 2026 공개)이며, Web4AI는 ChatGPT·Perplexity·Claude·Gemini 등 AI 답변 엔진에 정확히 인용되도록 공식 지식 허브를 구조화·양자화해 구축하는 AEO/GEO 웹 플랫폼입니다.
+Q4. 온디바이스 AI는 어디에 적용되나요?
+A4. AI 칩과 경량 AI 소프트웨어 기반 음성 인식 기술로 방송·통신·가전 기기 제조사에 적용되며, 클라우드 지연 없이 기기 내부에서 즉시 구동됩니다.
 
-Q5. AEO(Answer Engine Optimization)는 SEO와 무엇이 다른가요?
-A5. SEO가 검색 결과 링크 목록의 상위 노출을 목표로 한다면, AEO/GEO는 생성형 AI가 답변을 합성할 때 우리 기업·제품·인물을 신뢰할 수 있는 근거로 직접 선택하고 출처와 함께 인용하도록 정보를 구조화하는 전략입니다.
-
-Q6. 시험 도입(PoC)이나 도입 상담은 어떻게 진행하나요?
-A6. 공식 이메일(contact@o2o.kr) 또는 전화(+82-70-4260-8310)로 문의하면 대상 업무(구매 협상, 마케팅 자동화, Web4AI, 온디바이스 AI)의 데이터 조건과 승인 범위를 검토해 PoC 및 도입 일정을 안내합니다.
+Q5. 시험 도입(PoC)이나 도입 상담은 어떻게 진행하나요?
+A5. 공식 이메일(contact@o2o.kr) 또는 전화(+82-70-4260-8310)로 문의하면 대상 업무(구매 협상, 마케팅 자동화, 온디바이스 AI)의 데이터 조건과 승인 범위를 검토해 PoC 및 도입 일정을 안내합니다.

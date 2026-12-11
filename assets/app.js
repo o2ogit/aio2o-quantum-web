@@ -959,9 +959,9 @@
     });
 
     const hudLabels = {
-      entropy: 'STATE: UNSTRUCTURED NOISE · CITATION RELIABILITY 14%',
-      quantized: 'STATE: QUANTIZED LATTICE · 18 VERTICES · GROUNDING 100%',
-      machine: 'STATE: MACHINE ONTOLOGY · SCHEMA.ORG @GRAPH · 15 AI BOTS'
+      entropy: 'UNSTRUCTURED WEB · CITATION RELIABILITY 14%',
+      quantized: 'AIO2O ENTERPRISE GRAPH · 18 VERIFIED FACTS',
+      machine: 'AI CRAWLER VIEW · SCHEMA.ORG @GRAPH · 15 AI BOTS'
     };
     dom.hudState.textContent = hudLabels[mode];
 
@@ -1142,7 +1142,7 @@
     if (matches.length === 0) {
       dom.qaOutput.innerHTML = `
         <div class="qa-ans-q">Q. ${escapeHtml(query)}</div>
-        <p class="qa-ans-body">수록된 18개 검증 지식 양자 범위 내에서 일치하는 공식 출처를 찾지 못했습니다. 아카이브 원칙에 따라 근거 없는 추정은 생성하지 않습니다. <strong>KT커머스, 이익률, ITU, ADO2, Web4AI, 판교, 안성민</strong> 등으로 질의해 보세요.</p>
+        <p class="qa-ans-body">수록된 18개 공식 검증 팩트 범위 내에서 일치하는 출처를 찾지 못했습니다. 근거 없는 추정은 생성하지 않습니다. <strong>KT커머스, 이익률, ITU, ADO2, 무빙포스터, 판교, 안성민</strong> 등으로 질의해 보세요.</p>
       `;
       return;
     }
@@ -1212,6 +1212,13 @@
       btn.addEventListener('click', () => selectVertexById(btn.dataset.jumpNode));
     });
 
+    document.querySelectorAll('[data-jump-top]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectVertexById(btn.dataset.jumpTop);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
     dom.btnPrevNode.addEventListener('click', () => {
       const len = state.vertices.length;
       const next = state.selectedIdx <= 0 ? len - 1 : state.selectedIdx - 1;
@@ -1249,8 +1256,10 @@
       });
     });
 
-    // Q&A Modal
-    dom.btnOpenQa.addEventListener('click', openQa);
+    // Q&A Modal Triggers
+    [dom.btnOpenQa, document.getElementById('btn-open-qa-hero'), document.getElementById('btn-open-qa-contact')].forEach((b) => {
+      if (b) b.addEventListener('click', openQa);
+    });
     document.querySelectorAll('[data-close-qa]').forEach((b) => b.addEventListener('click', closeQa));
     document.querySelectorAll('[data-qa-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1264,7 +1273,9 @@
     });
 
     // Machine File Preview
-    dom.btnOpenLlms.addEventListener('click', () => openCodeModal('./llms.txt', '/llms.txt'));
+    if (dom.btnOpenLlms) {
+      dom.btnOpenLlms.addEventListener('click', () => openCodeModal('./llms.txt', '/llms.txt'));
+    }
     document.querySelectorAll('[data-preview-file]').forEach((btn) => {
       btn.addEventListener('click', () => openCodeModal(btn.dataset.previewFile, btn.dataset.previewTitle));
     });

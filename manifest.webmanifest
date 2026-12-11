@@ -1,10 +1,10 @@
 {
-  "name": "AIO2O · Web4AI 양자화 지식 허브",
-  "short_name": "AIO2O Web4AI",
-  "description": "에이전틱 AI 플랫폼 전문기업 (주)에이아이오투오의 양자화 지식 그래프 및 AI 인용 최적화 공식 허브",
+  "name": "AIO2O · 에이전틱 AI 플랫폼 전문기업",
+  "short_name": "AIO2O",
+  "description": "구매 협상, 마케팅 자동화, 온디바이스 AI를 기업 현장에 상용 공급하는 (주)에이아이오투오 공식 홈페이지",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f6fa",
-  "theme_color": "#2563eb",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
   "lang": "ko"
 }

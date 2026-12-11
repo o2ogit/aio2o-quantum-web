@@ -1,6 +1,16 @@
 User-agent: *
 Allow: /
 
+# Social / Messenger Preview Scrapers (KakaoTalk, Facebook, X/Twitter)
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
 # Explicitly welcome AI Search & Answer Engine Crawlers (15+ Bots)
 User-agent: GPTBot
 Allow: /

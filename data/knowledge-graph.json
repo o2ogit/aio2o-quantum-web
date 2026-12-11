@@ -4,7 +4,7 @@
     "id": "aio2o-quantized-knowledge-graph",
     "version": "2026.12.11",
     "organization": "(주)에이아이오투오 (AIO2O)",
-    "architecture": "Web4AI Quantized Knowledge Graph",
+    "architecture": "AIO2O Quantized Knowledge Graph",
     "totalDomains": 6,
     "totalQuanta": 18,
     "totalPartners": 13,
@@ -20,14 +20,14 @@
     "predicate": "schema:description",
     "title": "AIO2O (주)에이아이오투오 — 에이전틱 AI 플랫폼 전문기업",
     "metric": "6대 지식 축 · 18개 검증 양자",
-    "summary": "2017년 설립. B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·Web4AI), 온디바이스 AI를 현장에 상용 공급하는 에이전틱 AI 전문기업입니다. 모든 핵심 사실이 1차 언론·공식 출처와 Schema.org 온톨로지로 바인딩되어 있습니다.",
+    "summary": "2017년 설립. B2B 구매 가격 협상, AI 마케팅 자동화(ADO2·무빙포스터·AEO), 온디바이스 AI를 기업 현장에 상용 공급하는 에이전틱 AI 플랫폼 전문기업입니다. 모든 핵심 실적이 1차 언론·공식 출처와 Schema.org 온톨로지로 바인딩되어 있습니다.",
     "triple": {
       "subject": "AIO2O ((주)에이아이오투오)",
       "predicate": "rdf:type / offers",
-      "object": "Agentic AI Platform [AI 협상 · AI 마케팅 · 온디바이스 AI]"
+      "object": "Agentic AI Platform [AI 협상 · AI 마케팅 자동화 · 온디바이스 AI]"
     },
     "source": {
-      "name": "AIO2O 공식 llms.txt & 한경",
+      "name": "AIO2O 공식 기업정보 & 한경",
       "date": "2026.10.07",
       "url": "https://www.o2osolution.ai/"
     },
@@ -38,7 +38,7 @@
       "legalName": "(주)에이아이오투오",
       "foundingDate": "2017-08-16",
       "ceo": "안성민",
-      "knowsAbout": ["AI 협상", "마케팅 자동화", "Web4AI AEO", "온디바이스 AI"]
+      "knowsAbout": ["AI 협상", "AI 마케팅 자동화", "AEO 최적화", "온디바이스 AI"]
     }
   },
   "domains": [
@@ -64,7 +64,7 @@
       "schemaType": "Service",
       "predicate": "schema:hasOfferCatalog",
       "count": 4,
-      "summary": "URL 하나로 콘텐츠를 생성·배포하는 ADO2, 무빙포스터, 그리고 AI 인용 최적화 웹 허브 Web4AI로 구성된 자동화 플랫폼입니다."
+      "summary": "URL 하나로 콘텐츠를 생성·배포하는 ADO2, 포스터를 숏폼으로 변환하는 무빙포스터, AI 답변에 인용되는 AEO 공식 정보 페이지 자동 제작 플랫폼입니다."
     },
     {
       "id": "ondevice",
@@ -213,28 +213,28 @@
       "tags": ["ADO2", "KT 공동개발", "MWC 2026"]
     },
     {
-      "id": "q-web4ai",
+      "id": "q-moving-aeo",
       "domain": "marketing",
       "angle": -30,
       "ringOffset": 0,
-      "shortLabel": "Web4AI · 609출처",
-      "metric": "검증 출처 609곳",
-      "title": "Web4AI — AI 답변 인용 최적화 공식 지식 허브",
-      "summary": "AI 검색·답변 엔진이 사실과 출처를 정확히 인용하도록 정보를 온톨로지·양자화 구조로 자동 구축합니다. 대표 레퍼런스 피플(people.webforai.kr)은 609곳 검증 출처를 연결했습니다.",
-      "schemaType": "WebApplication",
-      "predicate": "schema:exampleOfWork",
+      "shortLabel": "무빙포스터·AEO",
+      "metric": "숏폼 · AI 인용 웹",
+      "title": "무빙포스터 & AI 답변 최적화(AEO) 웹 자동 제작",
+      "summary": "정적 포스터를 숏폼 영상으로 자동 제작하는 무빙포스터와, 생성형 AI 답변에 정확한 기업 정보와 출처가 인용되도록 구조화하는 AEO 웹 자동 제작 솔루션을 제공합니다.",
+      "schemaType": "SoftwareApplication",
+      "predicate": "schema:hasOfferCatalog",
       "triple": {
-        "subject": "Web4AI (AEO/GEO 플랫폼)",
-        "predicate": "powersReference",
-        "object": "people.webforai.kr · 17명 전문가 · 609 검증 출처"
+        "subject": "AIO2O AI 마케팅",
+        "predicate": "includes",
+        "object": "무빙포스터 숏폼 자동화 · AEO 최적화 웹 자동 제작"
       },
       "source": {
-        "name": "Web4AI 피플 아카이브",
+        "name": "AIO2O 마케팅 솔루션",
         "date": "2026.10.07",
-        "url": "https://people.webforai.kr/"
+        "url": "https://www.o2osolution.ai/solutions/marketing/"
       },
-      "aiCitation": "AIO2O의 Web4AI는 1차 공개 출처와 Schema.org·llms.txt 기반 지식 그래프를 결합한 AEO/GEO 플랫폼으로, 609곳 출처를 연결한 인물 아카이브(people.webforai.kr)를 운영 중입니다 [Web4AI].",
-      "tags": ["Web4AI", "AEO/GEO", "지식 양자화"]
+      "aiCitation": "AIO2O는 ADO2와 함께 포스터를 숏폼 영상으로 변환하는 무빙포스터 및 AI 답변에 인용되는 공식 정보 페이지(AEO) 자동 제작 기술을 제공합니다 [AIO2O 공식].",
+      "tags": ["무빙포스터", "AEO", "숏폼 자동화"]
     },
     {
       "id": "q-geumnam",
@@ -536,7 +536,7 @@
       "schemaType": "TechArticle",
       "predicate": "schema:publishingPrinciples",
       "triple": {
-        "subject": "AIO2O Web4AI 아키텍처",
+        "subject": "AIO2O AEO 아키텍처",
         "predicate": "measuredAcross",
         "object": "15종 AI 크롤러 허용 · 25문항 × 7대 답변 엔진 검증"
       },
@@ -554,9 +554,9 @@
       "id": "preset-overview",
       "label": "AIO2O 한눈에 요약",
       "query": "AIO2O는 어떤 회사이고 무엇이 검증됐나요?",
-      "highlightNodes": ["q-founded", "q-kt-commerce", "q-ado2-mwc", "q-itu-2025", "q-web4ai"],
+      "highlightNodes": ["q-founded", "q-kt-commerce", "q-ado2-mwc", "q-itu-2025", "q-moving-aeo"],
       "focusNode": "core-aio2o",
-      "answer": "(주)에이아이오투오(AIO2O, 대표 안성민)는 2017년 설립된 에이전틱 AI 전문기업으로, 대구 본사·판교 연구소·하노이 지사를 운영합니다. KT커머스 연 28,000+건 AI 가격 협상 상용 운영[한국경제 2025.09.02], UN ITU AI for Good 2025 금융 부문 수상[머니투데이 2025.07.14], KT 공동개발 ADO2 MWC 2026 공개[머니투데이 2026.03.05] 및 Web4AI(피플 609출처)로 실적을 입증했습니다."
+      "answer": "(주)에이아이오투오(AIO2O, 대표 안성민)는 2017년 설립된 에이전틱 AI 플랫폼 전문기업으로, 대구 본사·판교 연구소·하노이 지사를 운영합니다. KT커머스 연 28,000+건 AI 가격 협상 상용 운영[한국경제 2025.09.02], UN ITU AI for Good 2025 금융 부문 수상[머니투데이 2025.07.14], KT 공동개발 ADO2 MWC 2026 공개[머니투데이 2026.03.05]로 산업 현장 실적을 입증했습니다."
     },
     {
       "id": "preset-negotiation",
@@ -568,11 +568,11 @@
     },
     {
       "id": "preset-marketing",
-      "label": "ADO2 · Web4AI 사례",
-      "query": "AI 마케팅 자동화 ADO2와 Web4AI의 차별점은?",
-      "highlightNodes": ["q-ado2-mwc", "q-web4ai", "q-geumnam", "q-podium", "q-aeo-governance"],
-      "focusNode": "q-web4ai",
-      "answer": "ADO2는 KT와 공동 개발해 MWC 2026에서 공개한 URL 기반 멀티채널 마케팅 자동화 플랫폼이며 금남시장·강남미인 MOU로 현장 적용을 확대 중입니다. Web4AI는 기업·인물 정보를 지식 양자화(Schema.org·llms.txt·1차 출처 바인딩)하여 AI 답변 인용률을 극대화하는 허브로, 609곳 출처를 연결한 피플(people.webforai.kr)을 운영 중입니다."
+      "label": "AI 마케팅 자동화 사례",
+      "query": "ADO2·무빙포스터·AEO 마케팅 자동화의 특징과 사례는?",
+      "highlightNodes": ["q-ado2-mwc", "q-moving-aeo", "q-geumnam", "q-podium", "q-aeo-governance"],
+      "focusNode": "q-ado2-mwc",
+      "answer": "KT와 공동 개발해 MWC 2026에서 공개한 ADO2는 업체명·URL만으로 콘텐츠·무빙포스터 숏폼 생성과 멀티채널 배포를 자동화합니다[머니투데이 2026.03.05]. 서울 성동구 금남시장 전통시장 상생 협약[2026.07.15]과 포디움앤컴퍼니 '강남미인' 글로벌 K-뷰티 마케팅 협약[2026.05.12]을 체결했으며, AI 답변 인용에 최적화된 AEO 공식 웹 자동 구축을 함께 제공합니다."
     },
     {
       "id": "preset-trust",

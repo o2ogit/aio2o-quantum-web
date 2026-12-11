@@ -67,12 +67,12 @@
       "quanta": ["q-geumnam"]
     },
     {
-      "id": "src-web4ai-people",
-      "outlet": "Web4AI 피플 아카이브",
+      "id": "src-aio2o-marketing",
+      "outlet": "AIO2O 공식 솔루션",
       "date": "2026-10-07",
-      "title": "피플(people.webforai.kr) 검증 인물 지식 허브 — 공개 출처 609곳 연결",
-      "url": "https://people.webforai.kr/",
-      "quanta": ["q-web4ai"]
+      "title": "AI 마케팅 자동화 — ADO2, 무빙포스터 및 AEO 최적화 웹 자동 제작",
+      "url": "https://www.o2osolution.ai/solutions/marketing/",
+      "quanta": ["q-moving-aeo"]
     },
     {
       "id": "src-aeo-note-20261001",
