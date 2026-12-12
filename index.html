@@ -288,52 +288,59 @@
 
 <main id="main-content">
 
-<!-- 1. 100dvh CORPORATE FLAGSHIP HERO + CEO 3D KNOWLEDGE SPHERE -->
-<section class="hero-flagship" aria-label="AIO2O 메인 히어로">
-  <div class="container hero-grid">
-    <div class="hero-left">
-      <div class="hero-eyebrow"><span class="pulse-dot"></span>AGENTIC AI FOR ENTERPRISES · EST. 2017</div>
-      <h1 class="hero-title">산업 현장에서 숫자로 증명하는<br><span class="text-gradient">에이전틱 AI 기업, AIO2O</span></h1>
-      <p class="hero-sub">24시간 B2B 구매 가격 협상(NEGOTIUM), URL 기반 전주기 AI 마케팅 자동화(ADO2·무빙포스터·새로세로), 메디컬 AX(INFINITH), 초경량 온디바이스 음성 AI까지 — 기업의 AX 전환을 실제 성과로 완성합니다.</p>
-      <div class="hero-cta-row">
-        <a class="btn btn-primary btn-lg" href="/contact/">도입 상담 신청 →</a>
-        <a class="btn btn-secondary btn-lg" href="#film">▶ 기업 소개 영상 (1분 7초)</a>
-      </div>
-      <div class="hero-solution-links">
-        <a class="hero-chip-link" href="/solutions/negotiation/">AI 협상 · NEGOTIUM</a>
-        <a class="hero-chip-link" href="/solutions/marketing/">AI 마케팅 · ADO2</a>
-        <a class="hero-chip-link" href="/solutions/infinith/">메디컬 AX · INFINITH</a>
-        <a class="hero-chip-link" href="/solutions/on-device/">온디바이스 AI</a>
-      </div>
-      <div class="hero-kpi-strip">
-        <div class="hero-kpi"><strong>+6.15%</strong><span>AI 협상 영업이익률</span></div>
-        <div class="hero-kpi"><strong>28,000+</strong><span>KT커머스 연 협상 건수</span></div>
-        <div class="hero-kpi"><strong>-90%</strong><span>콘텐츠 제작 시간 단축</span></div>
-        <div class="hero-kpi"><strong>20+년</strong><span>온디바이스 음성 AI</span></div>
-      </div>
-    </div>
+<!-- 1. FULL-BLEED 100vw x 100dvh IMMERSIVE 3D HOLOGRAPHIC QUANTUM HERO -->
+<section class="hero-immersive" aria-label="AIO2O 풀스크린 3D 지식 양자화 히어로">
+  <!-- Edge-to-Edge 60fps 3D Universe Canvas -->
+  <canvas id="quantum-canvas" class="hero-canvas-full" aria-label="AIO2O 18개 검증 실적 풀스크린 3D 인터랙티브 구체"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
 
-    <div class="hero-stage" aria-label="AIO2O 3D 지식 양자화 및 생태계 구체">
-      <div class="stage-top">
-        <span class="stage-badge" id="stage-badge">STATE 01 · 18 VERIFIED QUANTA · DRAG 3D</span>
-        <div class="stage-modes" role="group" aria-label="3D 시각화 상태 전환">
+  <!-- Floating HUD Layer -->
+  <div class="hero-hud container">
+    <!-- Top Row: Executive Title Overlay (Left) + 3-State Morph Controls (Right) -->
+    <div class="hero-hud-top">
+      <div class="hero-editorial">
+        <div class="hero-eyebrow"><span class="pulse-dot"></span>AGENTIC AI FOR ENTERPRISES · EST. 2017</div>
+        <h1 class="hero-display">산업 현장에서 숫자로 증명하는<br><span class="text-gradient">에이전틱 AI 기업, AIO2O</span></h1>
+        <p class="hero-lead-compact">AI 협상(NEGOTIUM) · AI 마케팅(ADO2·무빙포스터·새로세로) · INFINITH · 온디바이스 음성 AI</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="/contact/">도입 상담 신청 →</a>
+          <a class="btn btn-ghost-white" href="#film">▶ 1분 7초 영상</a>
+        </div>
+      </div>
+
+      <div class="hero-controls-cluster">
+        <div class="stage-modes-glass" role="group" aria-label="3D 시각화 상태 전환">
           <button class="mode-btn" type="button" data-sphere-mode="0">00 일반 웹</button>
           <button class="mode-btn is-active" type="button" data-sphere-mode="1">01 지식 양자화</button>
           <button class="mode-btn" type="button" data-sphere-mode="2">02 AI 시선</button>
         </div>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="quantum-canvas" aria-label="AIO2O 18개 검증 실적 3D 인터랙티브 구체"></canvas>
-      </div>
-      <div class="stage-inspector" id="stage-inspector" hidden>
-        <div class="stage-inspector-body">
-          <div class="stage-inspector-cat" id="ins-cat">AI 협상</div>
+        <div class="hero-telemetry-hint">
+          <span class="stage-badge" id="stage-badge">STATE 01 · 18 VERIFIED QUANTA · DRAG 3D</span>
+        </div>
+
+        <!-- Floating Glass Node Dossier (opens on node click or axis filter) -->
+        <div class="hero-dossier" id="stage-inspector" hidden>
+          <div class="hero-dossier-head">
+            <span class="stage-inspector-cat" id="ins-cat">AI 협상</span>
+            <button type="button" class="hero-dossier-close" id="ins-close" aria-label="닫기">✕</button>
+          </div>
           <div class="stage-inspector-title" id="ins-title">KT커머스 통합구매 상용 운영</div>
           <div class="stage-inspector-desc" id="ins-desc">연간 28,000건 이상 가격 협상 자동화</div>
+          <a class="stage-inspector-cta" id="ins-cta" href="/cases/kt-commerce/">상세 사례 보기 →</a>
         </div>
-        <a class="stage-inspector-cta" id="ins-cta" href="/cases/kt-commerce/">자세히 →</a>
       </div>
-      <div class="stage-axes" role="group" aria-label="영역 필터">
+    </div>
+
+    <!-- Bottom Command Dock: Verified KPIs + 6-Axis Interactive Constellation Filter + Scroll Cue -->
+    <div class="hero-dock">
+      <div class="hero-dock-kpis">
+        <div class="dock-kpi"><strong>+6.15%</strong><span>AI 협상 이익률</span></div>
+        <div class="dock-kpi"><strong>28,000+</strong><span>연 상용 협상</span></div>
+        <div class="dock-kpi"><strong>-90%</strong><span>제작 시간 단축</span></div>
+        <div class="dock-kpi"><strong>20+년</strong><span>온디바이스 AI</span></div>
+      </div>
+
+      <div class="hero-dock-axes" role="group" aria-label="3D 지식 축 필터">
         <button class="axis-pill is-active" type="button" data-axis-filter="all">전체 18</button>
         <button class="axis-pill" type="button" data-axis-filter="negotiation">AI 협상</button>
         <button class="axis-pill" type="button" data-axis-filter="marketing">AI 마케팅</button>
@@ -342,6 +349,11 @@
         <button class="axis-pill" type="button" data-axis-filter="partners">파트너</button>
         <button class="axis-pill" type="button" data-axis-filter="company">기업·거점</button>
       </div>
+
+      <a class="hero-scroll-cue" href="#workbench" aria-label="아래로 스크롤">
+        <span>EXPLORE</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
 </section>

@@ -227,7 +227,7 @@
     els.forEach((el) => io.observe(el));
   }
 
-  /* ---------- 7. CEO's 3D Interactive Knowledge & Ecosystem Sphere ---------- */
+  /* ---------- 7. Cinema-Grade Full-Bleed 3D Holographic Knowledge Core ---------- */
   function initQuantumSphere() {
     const canvas = document.getElementById('quantum-canvas');
     if (!canvas) return;
@@ -235,24 +235,24 @@
     const wrap = canvas.parentElement;
 
     const NODES = [
-      { id: 'n1', axis: 'negotiation', label: '연 2.8만건 협상', cat: 'AI 협상 · KT커머스', title: 'KT커머스 통합구매 상용 운영', desc: '공급사와 24시간 대화형 협상, 연간 28,000건+ 자동화 (한국경제 2025.09.02)', href: '/cases/kt-commerce/' },
-      { id: 'n2', axis: 'negotiation', label: '+6.15% 이익률', cat: 'AI 협상 · NEGOTIUM', title: '대기업 현장 영업이익률 +6.15% 개선', desc: '도입 전 -3.2%에서 도입 후 +2.23%, 협상 시간 0.5~1일 → 5분 단축', href: '/solutions/negotiation/' },
-      { id: 'n3', axis: 'negotiation', label: '포토닉스 제조협상', cat: 'AI 협상 · 제조업', title: '제조업 원자재 B2B AI 협상 진출', desc: '포토닉스코리아 2025 시연 및 정밀 부품·원자재 가격 협상 자동화', href: '/solutions/negotiation/' },
-      { id: 'n4', axis: 'marketing', label: 'ADO2 · MWC 2026', cat: 'AI 마케팅 · KT 공동개발', title: 'MWC 2026 KT 상생협력관 글로벌 공개', desc: 'URL 하나로 이미지·영상·노래 생성부터 멀티채널 배포·성과 관리까지 자동화', href: '/cases/kt/' },
-      { id: 'n5', axis: 'marketing', label: '금남시장 135점포', cat: 'AI 마케팅 · 전통시장', title: '성동구 금남시장 135개 점포 상생 협력', desc: '소상공인 전주기 홍보 영상 제작과 채널 운영 자동화 MOU (뉴스와이어 2026.07.15)', href: '/cases/geumnam-market/' },
-      { id: 'n6', axis: 'marketing', label: '강남미인 K-뷰티', cat: 'AI 마케팅 · 글로벌', title: '포디움앤컴퍼니 · 강남미인 글로벌 진출', desc: 'AI 마케팅·협상 플랫폼 사업확산 MOU, K-뷰티 해외 마케팅 자동화 적용', href: '/cases/podium/' },
-      { id: 'n7', axis: 'marketing', label: '인피니스 · 뷰성형외과', cat: '메디컬 AX · INFINITH', title: '의료 클리닉 AI 마케팅 전략 플래너', desc: '뷰성형외과 도입, 의료법 심의·AI 검색 가시성·전략 리포트 자동화', href: '/solutions/infinith/' },
-      { id: 'n8', axis: 'marketing', label: '새로세로 · 모두의창업', cat: '멀티모달 AI', title: '창업진흥원 「모두의 창업」 공급기업 선정', desc: '문서·포스터·이미지를 멀티모달 숏폼으로 자동 전환하는 새로세로·무빙포스터', href: '/solutions/marketing/' },
-      { id: 'n9', axis: 'on-device', label: '온디바이스 20+년', cat: '온디바이스 AI', title: 'AI 칩·경량 SW 기반 셋톱박스 음성 AI', desc: '클라우드 없이 기기 안에서 TV 에코·생활 소음을 실시간 제거하는 음성 AI', href: '/solutions/on-device/' },
-      { id: 'n10', axis: 'on-device', label: '마르시스 베트남', cat: '글로벌 Pay-TV', title: '마르시스 베트남 AI 멀티모달 개발 계약', desc: 'APAC TV Summit 참가 및 글로벌 방송·통신사 콘텐츠 자동화 플랫폼 공급', href: '/cases/marusys/' },
-      { id: 'n11', axis: 'on-device', label: 'KT스카이라이프', cat: '방송·통신 AI', title: 'AI 음성인식 리모컨 및 VOD 메타 추천', desc: '방송·통신 셋톱박스 음성 제어와 AI 콘텐츠 추천 상용 적용', href: '/solutions/on-device/' },
-      { id: 'n12', axis: 'awards', label: 'ITU 2025 수상', cat: 'UN 산하 국제수상', title: 'UN ITU AI for Good 2025 Finance 부문 수상', desc: '전 세계 320개 팀 경쟁 뚫고 AI 가격 협상 솔루션으로 글로벌 혁신성 인정', href: '/company/#awards' },
-      { id: 'n13', axis: 'awards', label: 'AI 혁신대상', cat: '국회 시상 · 2025', title: '제1회 대한민국 인공지능 혁신대상 수상', desc: 'AI 협상과 마케팅 자동화의 산업 현장 실용성과 기술 혁신성 인정', href: '/company/#awards' },
-      { id: 'n14', axis: 'awards', label: '국가품질혁신', cat: '산업부·표준협회', title: '제51회 국가품질혁신경진대회 상생협력 수상', desc: '전국 317개 팀 참가 대회에서 대기업-중소기업 AI 상생협력 성과 입증', href: '/company/#awards' },
-      { id: 'n15', axis: 'partners', label: 'KAIST · 고려대', cat: '산학 R&D', title: '고려대 HI-AI 연구원 협상 알고리즘 공동 연구', desc: '과기정통부 지정 우수 기업부설연구소 기반 원천 협상·멀티모달 알고리즘 고도화', href: '/company/#partners' },
-      { id: 'n16', axis: 'partners', label: 'DB손보 · KT그룹', cat: '엔터프라이즈 파트너', title: '통신·금융·공공 13+ 핵심 파트너 생태계', desc: 'KT, KT커머스, KT스카이라이프, DB손해보험, 부산관광공사, 한국전력 등 협력', href: '/company/#partners' },
-      { id: 'n17', axis: 'company', label: '4년 연속 100억+', cat: '재무·IPO 준비', title: '최근 4년 연속 매출 100억+ 흑자 · 신한투자증권', desc: '2017년 설립, 신한투자증권 상장 대표주관 계약 및 대구 고성장기업 단독 선정', href: '/company/' },
-      { id: 'n18', axis: 'company', label: '대구·판교·하노이', cat: '글로벌 3대 거점', title: '대구 본사 · 판교 R&D 연구소 · 하노이 지사', desc: '국내 본사·연구 거점과 베트남 하노이 지사를 잇는 글로벌 AX 실행 네트워크', href: '/company/#locations' }
+      { id: 'n1', axis: 'negotiation', label: '연 2.8만건 AI 협상', sub: 'KT커머스 상용 · 한국경제', cat: 'AI 협상 · KT커머스', title: 'KT커머스 통합구매 상용 운영', desc: '공급사와 24시간 대화형 협상, 연간 28,000건+ 자동화 (한국경제 2025.09.02)', href: '/cases/kt-commerce/' },
+      { id: 'n2', axis: 'negotiation', label: '영업이익률 +6.15%', sub: 'NEGOTIUM · 5분 합의', cat: 'AI 협상 · NEGOTIUM', title: '대기업 현장 영업이익률 +6.15% 개선', desc: '도입 전 -3.2%에서 도입 후 +2.23%, 협상 시간 0.5~1일 → 5분 단축', href: '/solutions/negotiation/' },
+      { id: 'n3', axis: 'negotiation', label: '제조 B2B AI 협상', sub: '포토닉스코리아 2025', cat: 'AI 협상 · 제조업', title: '제조업 원자재 B2B AI 협상 진출', desc: '포토닉스코리아 2025 시연 및 정밀 부품·원자재 가격 협상 자동화', href: '/solutions/negotiation/' },
+      { id: 'n4', axis: 'marketing', label: 'ADO2 · MWC 2026', sub: 'KT 상생협력관 글로벌 공개', cat: 'AI 마케팅 · KT 공동개발', title: 'MWC 2026 KT 상생협력관 글로벌 공개', desc: 'URL 하나로 이미지·영상·노래 생성부터 멀티채널 배포·성과 관리까지 자동화', href: '/cases/kt/' },
+      { id: 'n5', axis: 'marketing', label: '금남시장 135점포', sub: 'ADO2 전통시장 상생 MOU', cat: 'AI 마케팅 · 전통시장', title: '성동구 금남시장 135개 점포 상생 협력', desc: '소상공인 전주기 홍보 영상 제작과 채널 운영 자동화 MOU (뉴스와이어 2026.07.15)', href: '/cases/geumnam-market/' },
+      { id: 'n6', axis: 'marketing', label: '강남미인 K-뷰티', sub: '글로벌 AI 마케팅·협상', cat: 'AI 마케팅 · 글로벌', title: '포디움앤컴퍼니 · 강남미인 글로벌 진출', desc: 'AI 마케팅·협상 플랫폼 사업확산 MOU, K-뷰티 해외 마케팅 자동화 적용', href: '/cases/podium/' },
+      { id: 'n7', axis: 'marketing', label: 'INFINITH · 뷰성형외과', sub: '메디컬 AI 전략 · 9+/10', cat: '메디컬 AX · INFINITH', title: '의료 클리닉 AI 마케팅 전략 플래너', desc: '뷰성형외과 도입, 의료법 심의·AI 검색 가시성·전략 리포트 자동화', href: '/solutions/infinith/' },
+      { id: 'n8', axis: 'marketing', label: '새로세로 · 모두의창업', sub: '창업진흥원 공급기업', cat: '멀티모달 AI', title: '창업진흥원 「모두의 창업」 공급기업 선정', desc: '문서·포스터·이미지를 멀티모달 숏폼으로 자동 전환하는 새로세로·무빙포스터', href: '/solutions/marketing/' },
+      { id: 'n9', axis: 'on-device', label: '온디바이스 20+년', sub: 'SoC 경량 음성·에코제거', cat: '온디바이스 AI', title: 'AI 칩·경량 SW 기반 셋톱박스 음성 AI', desc: '클라우드 없이 기기 안에서 TV 에코·생활 소음을 실시간 제거하는 음성 AI', href: '/solutions/on-device/' },
+      { id: 'n10', axis: 'on-device', label: '마르시스 베트남', sub: 'APAC Pay-TV 멀티모달', cat: '글로벌 Pay-TV', title: '마르시스 베트남 AI 멀티모달 개발 계약', desc: 'APAC TV Summit 참가 및 글로벌 방송·통신사 콘텐츠 자동화 플랫폼 공급', href: '/cases/marusys/' },
+      { id: 'n11', axis: 'on-device', label: 'KT스카이라이프', sub: 'AI 음성 리모컨 · VOD', cat: '방송·통신 AI', title: 'AI 음성인식 리모컨 및 VOD 메타 추천', desc: '방송·통신 셋톱박스 음성 제어와 AI 콘텐츠 추천 상용 적용', href: '/solutions/on-device/' },
+      { id: 'n12', axis: 'awards', label: 'UN ITU 2025 수상', sub: '320팀 중 Finance 수상', cat: 'UN 산하 국제수상', title: 'UN ITU AI for Good 2025 Finance 부문 수상', desc: '전 세계 320개 팀 경쟁 뚫고 AI 가격 협상 솔루션으로 글로벌 혁신성 인정', href: '/company/#awards' },
+      { id: 'n13', axis: 'awards', label: '대한민국 AI 혁신대상', sub: '제1회 국회 체험관 시상', cat: '국회 시상 · 2025', title: '제1회 대한민국 인공지능 혁신대상 수상', desc: 'AI 협상과 마케팅 자동화의 산업 현장 실용성과 기술 혁신성 인정', href: '/company/#awards' },
+      { id: 'n14', axis: 'awards', label: '국가품질혁신 수상', sub: '산업부·표준협회 317팀', cat: '산업부·표준협회', title: '제51회 국가품질혁신경진대회 상생협력 수상', desc: '전국 317개 팀 참가 대회에서 대기업-중소기업 AI 상생협력 성과 입증', href: '/company/#awards' },
+      { id: 'n15', axis: 'partners', label: 'KAIST · 고려대 HI-AI', sub: '우수 기업부설연구소 R&D', cat: '산학 R&D', title: '고려대 HI-AI 연구원 협상 알고리즘 공동 연구', desc: '과기정통부 지정 우수 기업부설연구소 기반 원천 협상·멀티모달 알고리즘 고도화', href: '/company/#partners' },
+      { id: 'n16', axis: 'partners', label: 'KT · DB손보 · 13+ 파트너', sub: '엔터프라이즈 생태계', cat: '엔터프라이즈 파트너', title: '통신·금융·공공 13+ 핵심 파트너 생태계', desc: 'KT, KT커머스, KT스카이라이프, DB손해보험, 부산관광공사, 한국전력 등 협력', href: '/company/#partners' },
+      { id: 'n17', axis: 'company', label: '4년 연속 매출 100억+', sub: '영업흑자 · 신한투자증권', cat: '재무·IPO 준비', title: '최근 4년 연속 매출 100억+ 흑자 · 신한투자증권', desc: '2017년 설립, 신한투자증권 상장 대표주관 계약 및 대구 고성장기업 단독 선정', href: '/company/' },
+      { id: 'n18', axis: 'company', label: '대구 · 판교 · 하노이', sub: '글로벌 3대 AX 거점', cat: '글로벌 3대 거점', title: '대구 본사 · 판교 R&D 연구소 · 하노이 지사', desc: '국내 본사·연구 거점과 베트남 하노이 지사를 잇는 글로벌 AX 실행 네트워크', href: '/company/#locations' }
     ];
 
     const AXIS_COLORS = {
@@ -264,54 +264,103 @@
       company: '#22d3ee'
     };
 
-    // Distribute 18 nodes cleanly on a Fibonacci sphere
     const golden = Math.PI * (3 - Math.sqrt(5));
+
+    // 18 primary verified nodes distributed on a Fibonacci sphere
     const pts = NODES.map((n, i) => {
       const y = 1 - (i / (NODES.length - 1)) * 2;
       const r = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = golden * i;
       return {
         ...n,
-        sx: Math.cos(theta) * r,
-        sy: y * 0.88,
-        sz: Math.sin(theta) * r,
-        rx: (Math.random() - 0.5) * 2.1,
-        ry: (Math.random() - 0.5) * 1.6,
-        rz: (Math.random() - 0.5) * 1.6,
-        px: 0, py: 0, pz: 0, screenR: 6
+        sx: Math.cos(theta) * r * 0.96,
+        sy: y * 0.86,
+        sz: Math.sin(theta) * r * 0.96,
+        rx: (Math.random() - 0.5) * 3.1,
+        ry: (Math.random() - 0.5) * 1.9,
+        rz: (Math.random() - 0.5) * 2.1,
+        px: 0, py: 0, pz: 0, scale: 1
       };
     });
 
-    // Background ambient quantum particles
-    const bgStars = Array.from({ length: 42 }, (_, i) => {
-      const y = 1 - (i / 41) * 2;
+    // 140 luminous micro-quanta forming the holographic Fibonacci sphere shell
+    const shellPts = Array.from({ length: 140 }, (_, i) => {
+      const y = 1 - (i / 139) * 2;
       const r = Math.sqrt(Math.max(0, 1 - y * y));
-      const a = golden * (i + 7);
-      return { x: Math.cos(a) * r * 1.06, y: y * 1.02, z: Math.sin(a) * r * 1.06, s: 1.1 + (i % 3) * 0.5 };
+      const a = golden * i * 1.002;
+      return {
+        sx: Math.cos(a) * r,
+        sy: y,
+        sz: Math.sin(a) * r,
+        rx: (Math.random() - 0.5) * 3.8,
+        ry: (Math.random() - 0.5) * 2.2,
+        rz: (Math.random() - 0.5) * 2.4,
+        s: 0.9 + (i % 4) * 0.42
+      };
     });
 
-    let mode = 1; // 0: raw web scatter, 1: quantized sphere, 2: AI citation beam
+    // 70 deep-field drifting stardust particles across full viewport
+    const deepStars = Array.from({ length: 70 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.3 + Math.random() * 0.9,
+      s: 0.7 + (i % 3) * 0.55,
+      tw: Math.random() * Math.PI * 2
+    }));
+
+    // 32 live travelling data photons racing between central AIO2O core and nodes
+    const photons = Array.from({ length: 32 }, (_, i) => ({
+      nodeIdx: i % pts.length,
+      t: Math.random(),
+      speed: 0.0055 + Math.random() * 0.0065,
+      outward: i % 2 === 0
+    }));
+
+    // 3 true-3D inclined orbital rings
+    const ORBITS = [
+      { tiltX: 0.48, tiltZ: 0.22, r: 1.13, speed: 0.25, color: 'rgba(56, 189, 248, 0.34)' },
+      { tiltX: -0.62, tiltZ: -0.45, r: 1.05, speed: -0.18, color: 'rgba(96, 165, 250, 0.26)' },
+      { tiltX: 1.12, tiltZ: 0.65, r: 0.98, speed: 0.14, color: 'rgba(20, 184, 166, 0.22)' }
+    ];
+
+    let mode = 1; // 0: unstructured web, 1: quantized holographic core, 2: AI citation radar
     let activeAxis = 'all';
     let selected = null;
-    let rotY = 0.45;
-    let rotX = 0.18;
+    let hovered = null;
+    let rotY = 0.52;
+    let rotX = 0.16;
     let targetRotY = rotY;
     let targetRotX = rotX;
+    let velY = 0;
+    let velX = 0;
+    let parallaxX = 0;
+    let parallaxY = 0;
     let dragging = false;
     let lastX = 0, lastY = 0;
-    let morph = 1; // 0 -> 1
-    let W = 500, H = 420;
+    let downX = 0, downY = 0;
+    let morph = 1;
+    let W = 1280, H = 800;
 
-    // Preload official wordmark SVG as white image for sphere core
-    const logoImg = new Image();
-    logoImg.src = '/assets/aio2o-wordmark.svg';
-    let logoLoaded = false;
-    logoImg.onload = () => { logoLoaded = true; };
+    // Pre-tint official AIO2O vector wordmark to pure gleaming white on offscreen canvas
+    let whiteLogoCanvas = null;
+    const rawLogo = new Image();
+    rawLogo.src = '/assets/aio2o-wordmark.svg';
+    rawLogo.onload = () => {
+      const oc = document.createElement('canvas');
+      oc.width = 436;
+      oc.height = 72;
+      const octx = oc.getContext('2d');
+      octx.drawImage(rawLogo, 0, 0, 436, 72);
+      octx.globalCompositeOperation = 'source-in';
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, 436, 72);
+      whiteLogoCanvas = oc;
+    };
 
     function resize() {
       const rect = wrap.getBoundingClientRect();
-      W = Math.max(260, rect.width);
-      H = Math.max(220, rect.height);
+      W = Math.max(300, rect.width);
+      H = Math.max(360, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = W * dpr;
       canvas.height = H * dpr;
@@ -320,12 +369,12 @@
     resize();
     window.addEventListener('resize', resize);
 
-    // Inspector UI
     const inspector = document.getElementById('stage-inspector');
     const insCat = document.getElementById('ins-cat');
     const insTitle = document.getElementById('ins-title');
     const insDesc = document.getElementById('ins-desc');
     const insCta = document.getElementById('ins-cta');
+    const insClose = document.getElementById('ins-close');
     const stageBadge = document.getElementById('stage-badge');
 
     function showNode(node) {
@@ -342,23 +391,23 @@
       inspector.hidden = false;
     }
 
-    // Mode switcher buttons
+    insClose?.addEventListener('click', () => showNode(null));
+
     document.querySelectorAll('[data-sphere-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         mode = parseInt(btn.dataset.sphereMode, 10);
         document.querySelectorAll('[data-sphere-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
         if (stageBadge) {
           const labels = [
-            'STATE 00 · UNSTRUCTURED WEB · DRAG 3D',
+            'STATE 00 · UNSTRUCTURED WEB NOISE · DRAG 3D',
             'STATE 01 · 18 VERIFIED QUANTA · DRAG 3D',
-            'STATE 02 · AI CITATION GRAPH · VERIFIED'
+            'STATE 02 · AI CITATION RADAR LOCK-ON'
           ];
           stageBadge.textContent = labels[mode] || labels[1];
         }
       });
     });
 
-    // Axis filter pills
     document.querySelectorAll('[data-axis-filter]').forEach((pill) => {
       pill.addEventListener('click', () => {
         activeAxis = pill.dataset.axisFilter;
@@ -372,32 +421,51 @@
       });
     });
 
-    // Pointer interaction
     canvas.addEventListener('pointerdown', (e) => {
       dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lastX = downX = e.clientX;
+      lastY = downY = e.clientY;
+      velX = velY = 0;
       canvas.setPointerCapture(e.pointerId);
     });
 
     canvas.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      targetRotY += dx * 0.008;
-      targetRotX = Math.max(-1.05, Math.min(1.05, targetRotX + dy * 0.006));
-      lastX = e.clientX;
-      lastY = e.clientY;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      parallaxX = ((mx / W) - 0.5) * 18;
+      parallaxY = ((my / H) - 0.5) * 12;
+
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        velY = dx * 0.0075;
+        velX = dy * 0.0055;
+        targetRotY += velY;
+        targetRotX = Math.max(-1.05, Math.min(1.05, targetRotX + velX));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        return;
+      }
+
+      // Hover hit-detection for magnetic highlight
+      let hit = null, best = 28;
+      for (const p of pts) {
+        const d = Math.hypot(p.px - mx, p.py - my);
+        if (d < best) { best = d; hit = p; }
+      }
+      hovered = hit;
+      canvas.style.cursor = hit ? 'pointer' : 'grab';
     });
 
     canvas.addEventListener('pointerup', (e) => {
-      const moved = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
       dragging = false;
-      if (moved < 6) {
+      if (moved < 8) {
         const rect = canvas.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
-        let hit = null, best = 24;
+        let hit = null, best = 30;
         for (const p of pts) {
           const d = Math.hypot(p.px - mx, p.py - my);
           if (d < best) { best = d; hit = p; }
@@ -406,100 +474,325 @@
       }
     });
 
-    function project(x, y, z, radius) {
-      const cy = Math.cos(rotY), sy = Math.sin(rotY);
-      const cx = Math.cos(rotX), sx = Math.sin(rotX);
-      const x1 = x * cy - z * sy;
-      const z1 = x * sy + z * cy;
-      const y2 = y * cx - z1 * sx;
-      const z2 = y * sx + z1 * cx;
-      const fov = 3.2;
+    function project3D(x, y, z, cx, cy, radius) {
+      const cY = Math.cos(rotY), sY = Math.sin(rotY);
+      const cX = Math.cos(rotX), sX = Math.sin(rotX);
+      const x1 = x * cY - z * sY;
+      const z1 = x * sY + z * cY;
+      const y2 = y * cX - z1 * sX;
+      const z2 = y * sX + z1 * cX;
+      const fov = 3.45;
       const scale = fov / (fov - z2);
       return {
-        px: W * 0.5 + x1 * radius * scale,
-        py: H * 0.5 + y2 * radius * scale,
+        px: cx + x1 * radius * scale,
+        py: cy + y2 * radius * scale,
         pz: z2,
         scale
       };
     }
 
-    let time = 0;
-    function frame() {
-      time += 0.014;
-      if (!dragging) targetRotY += 0.0032;
-      rotY += (targetRotY - rotY) * 0.09;
-      rotX += (targetRotX - rotX) * 0.09;
-      const goalMorph = mode === 0 ? 0.06 : 1;
-      morph += (goalMorph - morph) * 0.07;
-
-      ctx.clearRect(0, 0, W, H);
-      const cx = W * 0.5;
-      const cy = H * 0.5;
-      const radius = Math.min(W, H) * (W < 420 ? 0.35 : 0.37);
-
-      // Outer calibrated orbital rings
+    function drawPerspectiveFloor(cx, H, W) {
+      const horizonY = H * 0.68;
+      const bottomY = H;
       ctx.save();
-      ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)';
+      const grad = ctx.createLinearGradient(0, horizonY, 0, bottomY);
+      grad.addColorStop(0, 'rgba(37, 99, 235, 0)');
+      grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.11)');
+      grad.addColorStop(1, 'rgba(56, 189, 248, 0.18)');
+      ctx.strokeStyle = grad;
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
-      ctx.stroke();
 
-      ctx.setLineDash([2, 8]);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.02, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Tilted meridian ellipses
-      for (let i = 0; i < 3; i++) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(i * (Math.PI / 3) + rotY * 0.18);
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.12)';
+      // Radial floor spokes from vanishing point
+      const spokes = W < 680 ? 9 : 17;
+      for (let i = -spokes; i <= spokes; i++) {
+        const spread = i * (W * 0.12);
         ctx.beginPath();
-        ctx.ellipse(0, 0, radius * 0.96, radius * 0.36, 0, 0, Math.PI * 2);
+        ctx.moveTo(cx + spread * 0.08, horizonY);
+        ctx.lineTo(cx + spread * 1.45, bottomY);
         ctx.stroke();
-        ctx.restore();
+      }
+      // Horizontal receding depth lines
+      for (let j = 1; j <= 6; j++) {
+        const t = Math.pow(j / 6, 1.85);
+        const y = horizonY + (bottomY - horizonY) * t;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
       }
       ctx.restore();
+    }
 
-      // Background ambient stars
-      for (const s of bgStars) {
-        const pr = project(s.x, s.y, s.z, radius);
-        const alpha = Math.max(0.08, (pr.pz + 1.2) * 0.24);
-        ctx.fillStyle = `rgba(147, 197, 253, ${alpha.toFixed(3)})`;
+    function drawCoreNucleus(cx, cy, coreR, time) {
+      // Multi-layered Fresnel volumetric plasma bloom
+      const outerBloom = ctx.createRadialGradient(cx, cy, coreR * 0.2, cx, cy, coreR * 2.55);
+      outerBloom.addColorStop(0, 'rgba(56, 189, 248, 0.38)');
+      outerBloom.addColorStop(0.35, 'rgba(37, 99, 235, 0.24)');
+      outerBloom.addColorStop(0.7, 'rgba(6, 30, 92, 0.08)');
+      outerBloom.addColorStop(1, 'rgba(4, 10, 28, 0)');
+      ctx.fillStyle = outerBloom;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR * 2.55, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rotating outer micro-ring around core
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(time * 0.45);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR + 8, 0, Math.PI * 0.72);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR + 8, Math.PI, Math.PI * 1.68);
+      ctx.stroke();
+      ctx.restore();
+
+      // Counter-rotating dashed halo
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-time * 0.3);
+      ctx.setLineDash([2, 6]);
+      ctx.strokeStyle = 'rgba(147, 197, 253, 0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR + 15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Glossy dark-sapphire obsidian glass orb
+      const orbGrad = ctx.createRadialGradient(cx - coreR * 0.32, cy - coreR * 0.34, coreR * 0.1, cx, cy, coreR);
+      orbGrad.addColorStop(0, '#174299');
+      orbGrad.addColorStop(0.55, '#071b47');
+      orbGrad.addColorStop(1, '#02091b');
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fresnel edge highlight
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.82)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Top glossy glass specular crescent
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR - 2, 0, Math.PI * 2);
+      ctx.clip();
+      const spec = ctx.createRadialGradient(cx, cy - coreR * 0.72, 2, cx, cy - coreR * 0.45, coreR * 0.9);
+      spec.addColorStop(0, 'rgba(255, 255, 255, 0.26)');
+      spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = spec;
+      ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR);
+      ctx.restore();
+
+      // Razor-sharp PURE WHITE official AIO2O vector wordmark
+      if (whiteLogoCanvas) {
+        const lw = coreR * 1.44;
+        const lh = lw * (72 / 436);
+        ctx.drawImage(whiteLogoCanvas, cx - lw / 2, cy - lh / 2 - 6, lw, lh);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(coreR * 0.34)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('AIO2O', cx, cy + 1);
+      }
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = `700 ${Math.max(8, Math.round(coreR * 0.165))}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.fillText('18 QUANTA', cx, cy + coreR * 0.34);
+    }
+
+    let time = 0;
+    function frame() {
+      time += 0.015;
+      if (!dragging) {
+        velY *= 0.94;
+        velX *= 0.94;
+        targetRotY += 0.0028 + velY;
+        targetRotX = Math.max(-1.05, Math.min(1.05, targetRotX + velX));
+      }
+      rotY += (targetRotY - rotY) * 0.09;
+      rotX += (targetRotX - rotX) * 0.09;
+      const goalMorph = mode === 0 ? 0.04 : 1;
+      morph += (goalMorph - morph) * 0.065;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const isMobile = W < 680;
+      const isTablet = W < 1100;
+      const cx = (isTablet ? W * 0.5 : W * 0.56) + parallaxX * 0.65;
+      const cy = (isMobile ? H * 0.545 : H * 0.505) + parallaxY * 0.65;
+      const radius = isMobile
+        ? Math.min(W * 0.38, H * 0.215)
+        : Math.min(W * 0.285, H * 0.355);
+
+      // 1. Subtle 3D perspective telemetry floor grid
+      drawPerspectiveFloor(cx, H, W);
+
+      // 2. Deep-space ambient drifting stars across full 100vw x 100dvh
+      for (const s of deepStars) {
+        const sx = (s.x * W + parallaxX * s.z * 1.4 + W) % W;
+        const sy = (s.y * H + parallaxY * s.z * 1.4 + H) % H;
+        const tw = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(time * 1.8 + s.tw));
+        ctx.fillStyle = `rgba(186, 224, 255, ${(tw * 0.65).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(pr.px, pr.py, s.s * pr.scale * 0.85, 0, Math.PI * 2);
+        ctx.arc(sx, sy, s.s, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Compute node positions
+      // 3. Giant Ambient Volumetric Sapphire Halo behind Sphere
+      const bgGlow = ctx.createRadialGradient(cx, cy, radius * 0.15, cx, cy, radius * 1.72);
+      bgGlow.addColorStop(0, mode === 2 ? 'rgba(20, 184, 166, 0.22)' : 'rgba(37, 99, 235, 0.24)');
+      bgGlow.addColorStop(0.5, 'rgba(6, 40, 118, 0.12)');
+      bgGlow.addColorStop(1, 'rgba(2, 6, 18, 0)');
+      ctx.fillStyle = bgGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4. Calibrated Precision Astrolabe Outer Compass Ring (when structured)
+      if (morph > 0.25) {
+        ctx.save();
+        ctx.globalAlpha = morph;
+        const astroR = radius * 1.24;
+
+        // Hairline outer compass circle
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, astroR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 72 precision compass degree tick marks
+        for (let k = 0; k < 72; k++) {
+          const ang = (k / 72) * Math.PI * 2 + time * 0.04;
+          const major = k % 6 === 0;
+          const rIn = astroR - (major ? 9 : 4);
+          const rOut = astroR + (major ? 4 : 0);
+          ctx.strokeStyle = major ? 'rgba(125, 211, 252, 0.45)' : 'rgba(96, 165, 250, 0.18)';
+          ctx.lineWidth = major ? 1.3 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+          ctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+          ctx.stroke();
+        }
+
+        // Twin glowing counter-rotating telemetry arcs
+        ctx.strokeStyle = mode === 2 ? 'rgba(45, 212, 191, 0.72)' : 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, astroR + 10, time * 0.35, time * 0.35 + Math.PI * 0.32);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, astroR + 10, time * 0.35 + Math.PI, time * 0.35 + Math.PI * 1.28);
+        ctx.stroke();
+
+        // Mode 02: Volumetric Sweeping AI Citation Radar Wedge
+        if (mode === 2) {
+          const sweep = time * 1.15;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(sweep);
+          const wedge = ctx.createRadialGradient(0, 0, 12, 0, 0, astroR);
+          wedge.addColorStop(0, 'rgba(45, 212, 191, 0.32)');
+          wedge.addColorStop(0.7, 'rgba(56, 189, 248, 0.14)');
+          wedge.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = wedge;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, astroR, -0.45, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(94, 234, 212, 0.85)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(astroR, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 5. Three True 3D-Projected Orbital Gimbal Rings
+      if (morph > 0.3) {
+        ctx.save();
+        ctx.globalAlpha = morph;
+        for (const orb of ORBITS) {
+          const segs = 72;
+          ctx.beginPath();
+          for (let s = 0; s <= segs; s++) {
+            const a = (s / segs) * Math.PI * 2 + time * orb.speed;
+            let x = Math.cos(a) * orb.r;
+            let y = 0;
+            let z = Math.sin(a) * orb.r;
+            // Tilt X
+            const y1 = y * Math.cos(orb.tiltX) - z * Math.sin(orb.tiltX);
+            const z1 = y * Math.sin(orb.tiltX) + z * Math.cos(orb.tiltX);
+            // Tilt Z
+            const x2 = x * Math.cos(orb.tiltZ) - y1 * Math.sin(orb.tiltZ);
+            const y2 = x * Math.sin(orb.tiltZ) + y1 * Math.cos(orb.tiltZ);
+            const pr = project3D(x2, y2, z1, cx, cy, radius);
+            if (s === 0) ctx.moveTo(pr.px, pr.py);
+            else ctx.lineTo(pr.px, pr.py);
+          }
+          ctx.strokeStyle = orb.color;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 6. 140-Particle Luminous Holographic Fibonacci Shell
+      for (const sp of shellPts) {
+        const x = sp.rx + (sp.sx - sp.rx) * morph;
+        const y = sp.ry + (sp.sy - sp.ry) * morph;
+        const z = sp.rz + (sp.sz - sp.rz) * morph;
+        const pr = project3D(x, y, z, cx, cy, radius);
+        const depth = Math.max(0.06, Math.min(0.85, (pr.pz + 1.2) * 0.34));
+        ctx.fillStyle = mode === 2
+          ? `rgba(94, 234, 212, ${(depth * 0.72).toFixed(3)})`
+          : `rgba(147, 197, 253, ${(depth * 0.68).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(pr.px, pr.py, sp.s * pr.scale * 0.78, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 7. Project 18 Verified AIO2O Quanta Nodes
       for (const p of pts) {
         const x = p.rx + (p.sx - p.rx) * morph;
         const y = p.ry + (p.sy - p.ry) * morph;
         const z = p.rz + (p.sz - p.rz) * morph;
-        const pr = project(x, y, z, radius);
+        const pr = project3D(x, y, z, cx, cy, radius);
         p.px = pr.px;
         p.py = pr.py;
         p.pz = pr.pz;
         p.scale = pr.scale;
       }
 
-      // Mesh links between nearby quanta (when structured)
-      if (morph > 0.35) {
-        ctx.lineWidth = 0.8;
+      // 8. Geodesic Constellation Mesh between nearby quanta
+      if (morph > 0.32) {
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
             const a = pts[i], b = pts[j];
             const dist3 = Math.hypot(a.sx - b.sx, a.sy - b.sy, a.sz - b.sz);
-            if (dist3 < 0.95) {
-              const highlight = activeAxis === 'all' || a.axis === activeAxis || b.axis === activeAxis;
-              const alpha = (highlight ? 0.2 : 0.04) * morph;
-              ctx.strokeStyle = mode === 2
-                ? `rgba(56, 189, 248, ${(alpha * 1.45).toFixed(3)})`
-                : `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
+            if (dist3 < 1.05) {
+              const isHoverEdge = hovered && (hovered.id === a.id || hovered.id === b.id);
+              const isAxisMatch = activeAxis === 'all' || a.axis === activeAxis || b.axis === activeAxis;
+              const baseAlpha = isHoverEdge ? 0.65 : isAxisMatch ? 0.24 : 0.04;
+              ctx.strokeStyle = isHoverEdge
+                ? `rgba(125, 211, 252, ${baseAlpha})`
+                : mode === 2
+                  ? `rgba(45, 212, 191, ${(baseAlpha * 1.25 * morph).toFixed(3)})`
+                  : `rgba(96, 165, 250, ${(baseAlpha * morph).toFixed(3)})`;
+              ctx.lineWidth = isHoverEdge ? 1.6 : 0.85;
               ctx.beginPath();
               ctx.moveTo(a.px, a.py);
               ctx.lineTo(b.px, b.py);
@@ -509,123 +802,207 @@
         }
       }
 
-      // Mode 2 AI citation rays from core to verified quanta
-      if (mode === 2) {
-        for (const p of pts) {
-          if (activeAxis !== 'all' && p.axis !== activeAxis) continue;
-          const grad = ctx.createLinearGradient(cx, cy, p.px, p.py);
-          grad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
-          grad.addColorStop(1, 'rgba(37, 99, 235, 0.08)');
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.2;
+      // 9. Mode 2 AI Citation Laser Beams + Live Travelling Data Photons (Modes 1 & 2)
+      if (morph > 0.4) {
+        if (mode === 2) {
+          for (const p of pts) {
+            if (activeAxis !== 'all' && p.axis !== activeAxis) continue;
+            const grad = ctx.createLinearGradient(cx, cy, p.px, p.py);
+            grad.addColorStop(0, 'rgba(45, 212, 191, 0.55)');
+            grad.addColorStop(1, 'rgba(56, 189, 248, 0.14)');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(p.px, p.py);
+            ctx.stroke();
+          }
+        }
+
+        // Travelling luminous photons along rays
+        for (const ph of photons) {
+          ph.t += ph.speed;
+          if (ph.t > 1) {
+            ph.t = 0;
+            ph.nodeIdx = Math.floor(Math.random() * pts.length);
+          }
+          const target = pts[ph.nodeIdx];
+          if (activeAxis !== 'all' && target.axis !== activeAxis) continue;
+          const u = ph.outward ? ph.t : 1 - ph.t;
+          const px = cx + (target.px - cx) * u;
+          const py = cy + (target.py - cy) * u;
+          const tx = cx + (target.px - cx) * Math.max(0, u - (ph.outward ? 0.08 : -0.08));
+          const ty = cy + (target.py - cy) * Math.max(0, u - (ph.outward ? 0.08 : -0.08));
+
+          const trail = ctx.createLinearGradient(tx, ty, px, py);
+          trail.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          trail.addColorStop(1, mode === 2 ? 'rgba(94, 234, 212, 0.95)' : 'rgba(125, 211, 252, 0.92)');
+          ctx.strokeStyle = trail;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(p.px, p.py);
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(px, py);
           ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
-      // Sort back-to-front
+      // 10. Depth-Sorted Rendering: Back Nodes -> Central AIO2O Core -> Front Nodes
       const sorted = [...pts].sort((a, b) => a.pz - b.pz);
+      const coreR = isMobile
+        ? Math.max(34, Math.min(44, radius * 0.34))
+        : Math.max(48, Math.min(66, radius * 0.26));
 
-      // Draw central AIO2O nucleus behind foreground nodes
-      const coreR = Math.max(32, Math.min(46, radius * 0.28));
-      const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, coreR * 1.65);
-      coreGrad.addColorStop(0, 'rgba(37, 99, 235, 0.48)');
-      coreGrad.addColorStop(0.55, 'rgba(6, 22, 58, 0.92)');
-      coreGrad.addColorStop(1, 'rgba(6, 22, 58, 0)');
-      ctx.fillStyle = coreGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, coreR * 1.65, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#040e24';
-      ctx.strokeStyle = 'rgba(96, 165, 250, 0.65)';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Draw official AIO2O wordmark inside nucleus
-      if (logoLoaded) {
-        ctx.save();
-        ctx.filter = 'brightness(0) invert(1)';
-        const lw = coreR * 1.48;
-        const lh = lw * (71.71 / 436.13);
-        ctx.drawImage(logoImg, cx - lw / 2, cy - lh / 2 - 4, lw, lh);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('AIO2O', cx, cy + 1);
-      }
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('18 QUANTA', cx, cy + 15);
-
-      // Draw nodes + clean non-overlapping callout labels for frontmost nodes
-      let labelsShown = 0;
-      const maxLabels = W < 440 ? 3 : 5;
-      const placedBoxes = [];
-
-      for (const p of sorted) {
+      function drawNodeDot(p) {
         const isMatch = activeAxis === 'all' || p.axis === activeAxis;
         const isSel = selected && selected.id === p.id;
-        const depthAlpha = Math.max(0.24, Math.min(1, (p.pz + 1.15) / 1.9));
-        const r = (isSel ? 6.5 : isMatch ? 4.4 : 2.6) * p.scale;
+        const isHov = hovered && hovered.id === p.id;
+        // Fade front nodes slightly if passing directly over central AIO2O wordmark aperture
+        const distToCore = Math.hypot(p.px - cx, p.py - cy);
+        const overCore = p.pz > 0 && distToCore < coreR + 10;
+        const depthAlpha = Math.max(0.22, Math.min(1, (p.pz + 1.15) / 1.85)) * (overCore ? 0.25 : 1);
+        const r = (isSel || isHov ? 7.2 : isMatch ? 4.8 : 2.8) * p.scale;
         const col = AXIS_COLORS[p.axis] || '#60a5fa';
 
         ctx.save();
-        ctx.globalAlpha = isMatch ? depthAlpha : 0.16;
-        if (isSel || (isMatch && p.pz > 0.35)) {
+        ctx.globalAlpha = isMatch ? depthAlpha : 0.14;
+        if (isSel || isHov || (isMatch && p.pz > 0.28)) {
           ctx.beginPath();
-          ctx.arc(p.px, p.py, r * 2.1, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+          ctx.arc(p.px, p.py, r * 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = isSel || isHov ? 'rgba(56, 189, 248, 0.38)' : 'rgba(56, 189, 248, 0.2)';
           ctx.fill();
         }
+        // Mode 2 AI target reticle brackets around front verified nodes
+        if (mode === 2 && isMatch && p.pz > 0.15 && !overCore) {
+          const b = r + 6;
+          ctx.strokeStyle = 'rgba(94, 234, 212, 0.85)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p.px - b, p.py - b + 4); ctx.lineTo(p.px - b, p.py - b); ctx.lineTo(p.px - b + 4, p.py - b);
+          ctx.moveTo(p.px + b - 4, p.py - b); ctx.lineTo(p.px + b, p.py - b); ctx.lineTo(p.px + b, p.py - b + 4);
+          ctx.moveTo(p.px - b, p.py + b - 4); ctx.lineTo(p.px - b, p.py + b); ctx.lineTo(p.px - b + 4, p.py + b);
+          ctx.moveTo(p.px + b - 4, p.py + b); ctx.lineTo(p.px + b, p.py + b); ctx.lineTo(p.px + b, p.py + b - 4);
+          ctx.stroke();
+        }
+
         ctx.beginPath();
         ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? '#ffffff' : col;
+        ctx.fillStyle = isSel || isHov ? '#ffffff' : col;
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = isSel ? 2 : 1;
+        ctx.lineWidth = isSel || isHov ? 2.2 : 1.1;
         ctx.stroke();
         ctx.restore();
+      }
 
-        // Callout tags on front-facing key nodes
-        const wantLabel = (isSel || (isMatch && p.pz > 0.38 && labelsShown < maxLabels)) && mode !== 0;
-        if (wantLabel) {
+      // Draw back hemisphere nodes
+      for (const p of sorted) {
+        if (p.pz <= 0) drawNodeDot(p);
+      }
+
+      // Draw gleaming central AIO2O holographic nucleus
+      drawCoreNucleus(cx, cy, coreR, time);
+
+      // Draw front hemisphere nodes
+      for (const p of sorted) {
+        if (p.pz > 0) drawNodeDot(p);
+      }
+
+      // 11. Precision Elbowed Laser Callout HUD Cards (Safe-Zone Protected)
+      if (mode !== 0 && morph > 0.55) {
+        const cardW = isMobile ? 132 : 176;
+        const cardH = isMobile ? 28 : 42;
+        const maxLabels = isMobile ? 3 : 6;
+        const placed = [];
+        let shown = 0;
+
+        // Prioritize hovered, selected, then front-most well-spaced nodes
+        const candidates = [...pts].sort((a, b) => {
+          const sa = (selected?.id === a.id ? 10 : 0) + (hovered?.id === a.id ? 8 : 0) + a.pz;
+          const sb = (selected?.id === b.id ? 10 : 0) + (hovered?.id === b.id ? 8 : 0) + b.pz;
+          return sb - sa;
+        });
+
+        function inForbiddenZone(lx, ly) {
+          // Top nav bar & bottom command dock
+          if (ly < (isMobile ? 285 : 88) || ly + cardH > H - (isMobile ? 136 : 108)) return true;
+          // Desktop top-left editorial headline + CTA buttons safe zone
+          if (!isTablet && lx < 555 && ly < 425) return true;
+          // Desktop top-right 3-mode switcher & dossier safe zone
+          const rightSafeH = inspector && !inspector.hidden ? 430 : 210;
+          if (!isTablet && lx + cardW > W - 395 && ly < rightSafeH) return true;
+          // Central AIO2O core safe aperture
+          const midX = lx + cardW * 0.5;
+          const midY = ly + cardH * 0.5;
+          if (Math.hypot(midX - cx, midY - cy) < coreR + (isMobile ? 48 : 84)) return true;
+          return false;
+        }
+
+        for (const p of candidates) {
+          if (shown >= maxLabels) break;
+          const isMatch = activeAxis === 'all' || p.axis === activeAxis;
+          const isPri = (selected && selected.id === p.id) || (hovered && hovered.id === p.id);
+          if (!isPri && (!isMatch || p.pz < 0.12)) continue;
+          if (Math.hypot(p.px - cx, p.py - cy) < coreR + 14) continue;
+
           const isRight = p.px >= cx;
-          const lx = Math.max(12, Math.min(W - 134, isRight ? p.px + 14 : p.px - 130));
-          const ly = Math.max(14, Math.min(H - 36, p.py - 12));
-          const collides = placedBoxes.some((b) => Math.abs(b.x - lx) < 126 && Math.abs(b.y - ly) < 32);
-          if (!collides || isSel) {
-            placedBoxes.push({ x: lx, y: ly });
-            labelsShown++;
-            ctx.save();
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.45)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(p.px, p.py);
-            ctx.lineTo(isRight ? lx : lx + 122, ly + 12);
-            ctx.stroke();
+          const kneeX = p.px + (isRight ? 20 : -20);
+          const kneeY = p.py + (p.py < cy ? -14 : 14);
+          let lx = isRight ? kneeX + 12 : kneeX - 12 - cardW;
+          let ly = kneeY - cardH * 0.5;
+          lx = Math.max(14, Math.min(W - cardW - 14, lx));
+          ly = Math.max(88, Math.min(H - cardH - 104, ly));
 
-            ctx.fillStyle = isSel ? 'rgba(37, 99, 235, 0.92)' : 'rgba(6, 17, 40, 0.86)';
-            ctx.strokeStyle = isSel ? '#93c5fd' : 'rgba(96, 165, 250, 0.35)';
-            ctx.beginPath();
-            ctx.roundRect(lx, ly, 122, 24, 8);
-            ctx.fill();
-            ctx.stroke();
+          if (!isPri && inForbiddenZone(lx, ly)) continue;
+          const collides = placed.some((b) => Math.abs(b.x - lx) < cardW + 14 && Math.abs(b.y - ly) < cardH + 12);
+          if (collides && !isPri) continue;
 
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = '700 10.5px "Pretendard", sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText(p.label, lx + 9, ly + 15.5);
-            ctx.restore();
+          placed.push({ x: lx, y: ly });
+          shown++;
+
+          const col = AXIS_COLORS[p.axis] || '#60a5fa';
+          ctx.save();
+          // Elbowed precision laser leader line
+          ctx.strokeStyle = isPri ? '#7dd3fc' : 'rgba(147, 197, 253, 0.52)';
+          ctx.lineWidth = isPri ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(kneeX, kneeY);
+          ctx.lineTo(isRight ? lx : lx + cardW, kneeY);
+          ctx.stroke();
+
+          // Glass HUD card
+          ctx.fillStyle = isPri ? 'rgba(15, 42, 108, 0.92)' : 'rgba(5, 15, 38, 0.84)';
+          ctx.strokeStyle = isPri ? '#7dd3fc' : 'rgba(96, 165, 250, 0.36)';
+          ctx.lineWidth = isPri ? 1.4 : 1;
+          ctx.beginPath();
+          ctx.roundRect(lx, ly, cardW, cardH, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          // Colored status dot
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(lx + 11, ly + (isMobile ? 14 : 15), 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bold Korean title
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = `700 ${isMobile ? 10 : 11.5}px "Pretendard", sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(p.label, lx + 20, ly + (isMobile ? 17.5 : 18.5));
+
+          // Verified subtitle on Desktop
+          if (!isMobile) {
+            ctx.fillStyle = '#93c5fd';
+            ctx.font = '500 9.5px "Pretendard", sans-serif';
+            ctx.fillText(p.sub, lx + 20, ly + 33);
           }
+          ctx.restore();
         }
       }
 
