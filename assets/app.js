@@ -1,1389 +1,1181 @@
 /* ==========================================================================
-   AIO2O Official Corporate Homepage v5 — Enterprise Motion & Interaction Engine
-   1. CEO's 3D Knowledge Quantization Orbital Sphere (#quantum-canvas)
-   2. Salesforce-Style 4-Tab Auto-Progress Spotlight Reel (6s + Pause)
-   3. Live 60fps AI Negotiation (#nego-canvas) & On-Device DSP (#acoustic-canvas)
-   4. Mid-Page Zero-Friction 1-Field Diagnosis Flow (#diag-form)
-   5. 3D Perspective Coverflow Customer Case Carousel (#coverflow-stage)
-   6. Objection-First 24-FAQ Filter, Scrollspy, KPI Count-Up & Modals
+   AIO2O Corporate Flagship — Interactive 3D & Salesforce Motion Engine (v6)
+   Works seamlessly across Homepage + All Dedicated Subpages
    ========================================================================== */
-
 (() => {
   'use strict';
 
-  // Official AIO2O Vector Wordmark Path2D Cache (436.13 x 71.71)
-  const AIO2O_LOGO_PATHS = [
-    'M390.07,71.5c-30.68,0-46.06-11-46.06-35.67S359.39.26,390.07.26s46.06,10.93,46.06,35.57S420.74,71.5,390.07,71.5Zm0-61.85c-24.32,0-35,6.8-35,26.18s10.66,26.29,35,26.29,35-6.9,35-26.29S414.38,9.65,390.07,9.65Z',
-    'M254.35,70.37V49.58c0-12.6,8.52-18.69,24.11-18.69h30c11,0,15.8-3.67,15.8-10.39,0-8.19-7.28-10.71-21.44-10.71H258.35L265.53.13h41.86c19.79,0,27.49,8.09,27.49,19.74s-7.39,19.42-25.44,19.42h-30c-9.43,0-14.36,3.05-14.36,10.19V60.82H335.9l-7.18,9.55Z',
-    'M199.57,71.5c-30.67,0-46.06-11-46.06-35.67S168.9.26,199.57.26s46.06,10.93,46.06,35.57S230.25,71.5,199.57,71.5Zm0-61.85c-24.31,0-35,6.8-35,26.18s10.67,26.29,35,26.29,35-6.9,35-26.29S223.89,9.65,199.57,9.65Z',
-    'M28.62,70.37,35.39,61h47.8L51.6,13.15,13.13,70.37H0L44.52,4.7A8.8,8.8,0,0,1,51.8.47,8.63,8.63,0,0,1,59.09,4.7L103,70.37Z',
-    'M107,53.77l11.38,17.94c.17-22.16,0-44.37.08-66.51h0V4.8c0-2.86-2.69-4.84-5.83-4.8S107,2,107,4.83'
-  ].map((d) => new Path2D(d));
+  /* ---------- 1. Theme Persistence (Dark <-> Light across all pages) ---------- */
+  const THEME_KEY = 'aio2o_theme';
+  const root = document.documentElement;
 
-  const ENTROPY_FRAGMENTS = [
-    '“혁신적인 글로벌 AI...”',
-    '“최고의 기술력으로...”',
-    '“미래 가치를 선도...”',
-    '“다양한 기업과 함께...”',
-    '“차세대 플랫폼...”',
-    '“비즈니스 극대화...”',
-    'UNVERIFIED_CLAIM',
-    'NO_CITATION_FOUND'
-  ];
-
-  function mulberry32(seed) {
-    let a = seed >>> 0;
-    return function () {
-      a |= 0;
-      a = (a + 0x6d2b79f5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
   }
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light') root.setAttribute('data-theme', 'light');
+  } catch (_) {}
 
-  function rgba(rgb, a) {
-    return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${Math.max(0, Math.min(1, a)).toFixed(3)})`;
-  }
-
-  function drawRoundedRect(c, x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
-    c.beginPath();
-    c.moveTo(x + rr, y);
-    c.lineTo(x + w - rr, y);
-    c.quadraticCurveTo(x + w, y, x + w, y + rr);
-    c.lineTo(x + w, y + h - rr);
-    c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-    c.lineTo(x + rr, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - rr);
-    c.lineTo(x, y + rr);
-    c.quadraticCurveTo(x, y, x + rr, y);
-    c.closePath();
-  }
-
-  function normalizeAngleDelta(target, current) {
-    let diff = (target - current) % (Math.PI * 2);
-    if (diff > Math.PI) diff -= Math.PI * 2;
-    if (diff < -Math.PI) diff += Math.PI * 2;
-    return diff;
-  }
-
-  function rotate3D(x, y, z, rx, ry) {
-    const cy = Math.cos(ry);
-    const sy = Math.sin(ry);
-    const x1 = x * cy - z * sy;
-    const z1 = x * sy + z * cy;
-    const cx = Math.cos(rx);
-    const sx = Math.sin(rx);
-    const y2 = y * cx - z1 * sx;
-    const z2 = y * sx + z1 * cx;
-    return { x: x1, y: y2, z: z2 };
-  }
-
-  function project(p, cx, cy, radius, fov = 3.2) {
-    const depth = fov / (fov - p.z);
-    return { sx: cx + p.x * radius * depth, sy: cy + p.y * radius * depth, z: p.z, scale: depth };
-  }
-
-  const state = {
-    data: null,
-    theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
-    mode: 'quantized',
-    activeAxis: 'all',
-    selectedIdx: -1,
-    hoveredIdx: -1,
-
-    // Spotlight Reel State (0=AEO, 1=Negotiation, 2=Marketing, 3=On-Device)
-    reelIdx: 0,
-    reelPaused: false,
-    reelTimer: null,
-
-    // 3D Coverflow State (0..4)
-    cfIdx: 0,
-    cfPaused: false,
-    cfTimer: null,
-
-    // 3D Sphere Camera & Physics
-    rotY: 0.42,
-    rotX: 0.22,
-    velY: 0.0025,
-    velX: 0,
-    targetRotY: null,
-    targetRotX: null,
-    dragging: false,
-    dragMoved: false,
-    lastPtrX: 0,
-    lastPtrY: 0,
-    mouseNdcX: 0,
-    mouseNdcY: 0,
-
-    quantMorph: 0.14,
-    quantVel: 0,
-    quantTarget: 1.0,
-
-    particles: [],
-    vertices: [],
-    constellationEdges: [],
-    pulses: [],
-    projectedVertices: [],
-
-    width: 600,
-    height: 500,
-    dpr: Math.min(window.devicePixelRatio || 1, 2),
-    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    time: 0,
-
-    negoProgress: 0,
-    negoHoldTimer: 0
-  };
-
-  const dom = {};
-  let ctx = null;
-
-  // =========================================================================
-  // 1. 3D KNOWLEDGE QUANTIZATION ORBITAL SPHERE (OBSIDIAN + SAPPHIRE BLUE)
-  // =========================================================================
-  function build3DTopology() {
-    const rand = mulberry32(20261211);
-    const quanta = state.data.quanta;
-    const n = quanta.length;
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-
-    state.vertices = quanta.map((q, i) => {
-      const y = 1 - (i / (n - 1)) * 1.54 - 0.23;
-      const rAtY = Math.sqrt(Math.max(0.05, 1 - y * y));
-      const theta = goldenAngle * i * 1.65;
-      const cRad = 0.55 + rand() * 1.15;
-      const cPhi = Math.acos(2 * rand() - 1);
-      const cTheta = rand() * Math.PI * 2;
-      return {
-        idx: i,
-        q,
-        domainObj: state.data.domains.find((d) => d.id === q.domain),
-        lattice: { x: Math.cos(theta) * rAtY, y, z: Math.sin(theta) * rAtY },
-        chaos: {
-          x: cRad * Math.sin(cPhi) * Math.cos(cTheta),
-          y: cRad * Math.sin(cPhi) * Math.sin(cTheta),
-          z: cRad * Math.cos(cPhi)
-        },
-        driftPhase: rand() * Math.PI * 2,
-        driftSpeed: 0.4 + rand() * 0.7
-      };
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        applyTheme(isLight ? 'dark' : 'light');
+      });
     });
 
-    state.constellationEdges = [];
-    for (let i = 0; i < state.vertices.length; i++) {
-      const a = state.vertices[i];
-      for (let j = i + 1; j < state.vertices.length; j++) {
-        const b = state.vertices[j];
-        const dist = Math.hypot(a.lattice.x - b.lattice.x, a.lattice.y - b.lattice.y, a.lattice.z - b.lattice.z);
-        if (a.q.domain === b.q.domain || dist < 0.78) {
-          state.constellationEdges.push({ a: i, b: j, sameDomain: a.q.domain === b.q.domain });
-        }
+    initScrollUI();
+    initMegaMenu();
+    initMobileDrawer();
+    initRevealAnimations();
+    initCountUps();
+    initQuantumSphere();
+    initWorkbench();
+    initNegoCanvases();
+    initAcousticCanvases();
+    initSalesforceStackDeck();
+    initCinemaChapters();
+    initStoriesCarousel();
+    initHubTabs();
+    initFilterSearch();
+    initContactForm();
+    initAIConcierge();
+  });
+
+  /* ---------- 2. Scroll Progress, Header Depth & Fold-Safe AI FAB ---------- */
+  function initScrollUI() {
+    const progressEl = document.querySelector('.scroll-progress');
+    const header = document.querySelector('.site-header');
+    const fab = document.getElementById('ai-fab');
+    const isHome = document.body.dataset.page === 'home';
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const y = window.scrollY || 0;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressEl) progressEl.style.width = Math.min(100, (y / docH) * 100) + '%';
+      if (header) header.classList.toggle('is-scrolled', y > 16);
+      if (fab && isHome) {
+        fab.classList.toggle('is-hidden-fold', y < window.innerHeight * 0.65);
       }
     }
 
-    state.particles = [];
-    for (let i = 0; i < 360; i++) {
-      let lx, ly, lz, ringType = 0;
-      if (i < 240) {
-        const py = 1 - (i / 239) * 2;
-        const rr = Math.sqrt(Math.max(0, 1 - py * py));
-        const th = goldenAngle * i;
-        const shellR = i % 5 === 0 ? 0.62 : 1.0;
-        lx = Math.cos(th) * rr * shellR; ly = py * shellR; lz = Math.sin(th) * rr * shellR;
-      } else {
-        const k = i - 240;
-        const ang = (k / 40) * Math.PI * 2;
-        const rRing = 1.15;
-        if (k < 40) { lx = Math.cos(ang) * rRing; ly = 0; lz = Math.sin(ang) * rRing; ringType = 1; }
-        else if (k < 80) { lx = Math.cos(ang) * rRing; ly = Math.sin(ang) * rRing * 0.86; lz = Math.sin(ang) * rRing * 0.5; ringType = 2; }
-        else { lx = Math.cos(ang) * rRing * 0.5; ly = Math.sin(ang) * rRing * 0.86; lz = Math.cos(ang) * rRing * 0.86; ringType = 3; }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
       }
-      const cr = 0.35 + rand() * 1.45;
-      const cPhi = Math.acos(2 * rand() - 1);
-      const cTh = rand() * Math.PI * 2;
-      state.particles.push({
-        lx, ly, lz,
-        cx: cr * Math.sin(cPhi) * Math.cos(cTh),
-        cy: cr * Math.sin(cPhi) * Math.sin(cTh),
-        cz: cr * Math.cos(cPhi),
-        ringType,
-        phase: rand() * Math.PI * 2,
-        speed: 0.35 + rand() * 0.85,
-        size: ringType > 0 ? 1.4 : (rand() > 0.72 ? 1.9 : 1.15)
-      });
-    }
-
-    state.pulses = [];
-    for (let i = 0; i < 18; i++) {
-      state.pulses.push({ vertexIdx: i % state.vertices.length, t: rand(), speed: 0.0048 + rand() * 0.0042, isCyan: i % 3 === 0 });
-    }
+    }, { passive: true });
+    update();
   }
 
-  function focusVertex3D(idx) {
-    if (idx < 0 || !state.vertices[idx]) {
-      state.targetRotY = null;
-      state.targetRotX = null;
+  /* ---------- 3. Salesforce-Style Two-Column Interactive Mega-Menu ---------- */
+  function initMegaMenu() {
+    const triggers = document.querySelectorAll('[data-mega-trigger]');
+    const panels = document.querySelectorAll('[data-mega-panel]');
+    const backdrop = document.getElementById('mega-backdrop');
+    if (!triggers.length || !panels.length) return;
+
+    let activeId = null;
+
+    function closeAll() {
+      activeId = null;
+      triggers.forEach((t) => {
+        t.setAttribute('aria-expanded', 'false');
+        t.closest('.nav-item')?.classList.remove('is-open');
+      });
+      panels.forEach((p) => p.classList.remove('is-open'));
+      backdrop?.classList.remove('is-open');
+    }
+
+    function openPanel(id) {
+      if (activeId === id) { closeAll(); return; }
+      closeAll();
+      const panel = document.querySelector(`[data-mega-panel="${id}"]`);
+      const trigger = document.querySelector(`[data-mega-trigger="${id}"]`);
+      if (!panel || !trigger) return;
+      activeId = id;
+      trigger.setAttribute('aria-expanded', 'true');
+      trigger.closest('.nav-item')?.classList.add('is-open');
+      panel.classList.add('is-open');
+      backdrop?.classList.add('is-open');
+    }
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPanel(btn.dataset.megaTrigger);
+      });
+    });
+
+    backdrop?.addEventListener('click', closeAll);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+
+    // Live-swap right preview column on hover inside each mega-menu
+    panels.forEach((panel) => {
+      const items = panel.querySelectorAll('[data-mega-preview]');
+      const badgeEl = panel.querySelector('[data-mp-badge]');
+      const titleEl = panel.querySelector('[data-mp-title]');
+      const descEl = panel.querySelector('[data-mp-desc]');
+      const statValEl = panel.querySelector('[data-mp-stat-val]');
+      const statLabelEl = panel.querySelector('[data-mp-stat-label]');
+      const imgEl = panel.querySelector('[data-mp-img]');
+      const ctaEl = panel.querySelector('[data-mp-cta]');
+
+      items.forEach((item) => {
+        item.addEventListener('mouseenter', () => {
+          items.forEach((x) => x.classList.remove('is-active'));
+          item.classList.add('is-active');
+          if (badgeEl && item.dataset.badge) badgeEl.textContent = item.dataset.badge;
+          if (titleEl && item.dataset.title) titleEl.textContent = item.dataset.title;
+          if (descEl && item.dataset.desc) descEl.textContent = item.dataset.desc;
+          if (statValEl && item.dataset.statVal) statValEl.textContent = item.dataset.statVal;
+          if (statLabelEl && item.dataset.statLabel) statLabelEl.textContent = item.dataset.statLabel;
+          if (imgEl && item.dataset.img) {
+            imgEl.src = item.dataset.img;
+            imgEl.alt = item.dataset.title || 'AIO2O 미리보기';
+          }
+          if (ctaEl && item.getAttribute('href')) {
+            ctaEl.setAttribute('href', item.getAttribute('href'));
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- 4. Mobile Navigation Drawer ---------- */
+  function initMobileDrawer() {
+    const toggle = document.getElementById('mobile-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  /* ---------- 5. Scroll Reveal Animations ---------- */
+  function initRevealAnimations() {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
       return;
     }
-    const v = state.vertices[idx].lattice;
-    state.targetRotY = Math.atan2(v.x, v.z);
-    state.targetRotX = Math.max(-0.75, Math.min(0.75, Math.atan2(v.y, Math.hypot(v.x, v.z)) * 0.75));
-  }
-
-  function getPalette() {
-    if (state.theme === 'light') {
-      if (state.mode === 'entropy') {
-        return {
-          ink: [15, 23, 42], primary: [37, 99, 235], sky: [59, 130, 246], cyan: [2, 132, 199],
-          signal: [225, 29, 72], muted: [100, 116, 139],
-          pillBg: 'rgba(255, 255, 255, 0.94)', pillBorder: 'rgba(225, 29, 72, 0.30)',
-          coreBg: '#ffffff', coreGlow: [225, 29, 72]
-        };
-      }
-      if (state.mode === 'machine') {
-        return {
-          ink: [15, 23, 42], primary: [37, 99, 235], sky: [37, 99, 235], cyan: [2, 132, 199],
-          signal: [2, 132, 199], muted: [71, 85, 105],
-          pillBg: 'rgba(255, 255, 255, 0.95)', pillBorder: 'rgba(2, 132, 199, 0.36)',
-          coreBg: '#eff6ff', coreGlow: [2, 132, 199]
-        };
-      }
-      return {
-        ink: [15, 23, 42], primary: [37, 99, 235], sky: [59, 130, 246], cyan: [2, 132, 199],
-        signal: [37, 99, 235], muted: [100, 116, 139],
-        pillBg: 'rgba(255, 255, 255, 0.95)', pillBorder: 'rgba(37, 99, 235, 0.28)',
-        coreBg: '#ffffff', coreGlow: [37, 99, 235]
-      };
-    }
-
-    if (state.mode === 'entropy') {
-      return {
-        ink: [244, 247, 252], primary: [96, 165, 250], sky: [191, 219, 254], cyan: [251, 113, 133],
-        signal: [251, 113, 133], muted: [127, 142, 168],
-        pillBg: 'rgba(11, 18, 32, 0.92)', pillBorder: 'rgba(251, 113, 133, 0.36)',
-        coreBg: '#120d16', coreGlow: [251, 113, 133]
-      };
-    }
-    if (state.mode === 'machine') {
-      return {
-        ink: [244, 247, 252], primary: [37, 99, 235], sky: [96, 165, 250], cyan: [56, 189, 248],
-        signal: [56, 189, 248], muted: [127, 142, 168],
-        pillBg: 'rgba(8, 15, 30, 0.94)', pillBorder: 'rgba(56, 189, 248, 0.44)',
-        coreBg: '#091326', coreGlow: [56, 189, 248]
-      };
-    }
-    return {
-      ink: [244, 247, 252], primary: [37, 99, 235], sky: [96, 165, 250], cyan: [56, 189, 248],
-      signal: [96, 165, 250], muted: [127, 142, 168],
-      pillBg: 'rgba(10, 23, 48, 0.90)', pillBorder: 'rgba(96, 165, 250, 0.40)',
-      coreBg: '#0a1730', coreGlow: [37, 99, 235]
-    };
-  }
-
-  function resizeHeroCanvas() {
-    if (!dom.heroVisual || !dom.canvas) return;
-    const rect = dom.heroVisual.getBoundingClientRect();
-    state.width = Math.max(260, Math.floor(rect.width));
-    state.height = Math.max(220, Math.floor(rect.height));
-    state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    dom.canvas.width = Math.floor(state.width * state.dpr);
-    dom.canvas.height = Math.floor(state.height * state.dpr);
-    dom.canvas.style.width = `${state.width}px`;
-    dom.canvas.style.height = `${state.height}px`;
-    ctx = dom.canvas.getContext('2d');
-  }
-
-  function drawHero3D() {
-    if (!ctx || !state.data) return;
-    const w = state.width;
-    const h = state.height;
-    const isMobile = w < 560;
-    const pal = getPalette();
-
-    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    const cx = w * 0.5;
-    const cy = isMobile ? h * 0.52 : h * 0.49;
-    const radius = isMobile ? Math.min(w * 0.34, h * 0.36) : Math.min(w * 0.30, h * 0.355);
-    const qm = Math.max(0, Math.min(1, state.quantMorph));
-    const rx = state.rotX + (state.dragging ? 0 : state.mouseNdcY * 0.12);
-    const ry = state.rotY + (state.dragging ? 0 : state.mouseNdcX * 0.16);
-
-    const bloomR = radius * 1.45;
-    const bloom = ctx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, bloomR);
-    bloom.addColorStop(0, rgba(pal.coreGlow, state.theme === 'light' ? 0.14 : 0.30));
-    bloom.addColorStop(0.48, rgba(pal.sky, state.theme === 'light' ? 0.06 : 0.11));
-    bloom.addColorStop(1, rgba(pal.coreGlow, 0));
-    ctx.fillStyle = bloom;
-    ctx.beginPath();
-    ctx.arc(cx, cy, bloomR, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (qm > 0.35 && !state.reducedMotion) {
-      const waveT = (state.time * 0.36) % 1;
-      const waveR = lerp(radius * 0.22, radius * 1.28, waveT);
-      ctx.strokeStyle = rgba(pal.sky, (1 - waveT) * (1 - waveT) * 0.32 * qm);
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(cx, cy, waveR, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    if (qm > 0.08) {
-      const outerR = radius * 1.24;
-      ctx.save();
-      ctx.strokeStyle = rgba(pal.sky, 0.22 * qm);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-      ctx.stroke();
-      for (let i = 0; i < 72; i++) {
-        const a = (i / 72) * Math.PI * 2 + state.rotY * 0.15;
-        const major = i % 9 === 0;
-        const r1 = outerR - (major ? 6 : 3);
-        const r2 = outerR + (major ? 2.5 : 0);
-        ctx.strokeStyle = rgba(major ? pal.signal : pal.sky, (major ? 0.56 : 0.18) * qm);
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-        ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    if (qm > 0.15) {
-      ctx.save();
-      ctx.lineWidth = 0.8;
-      for (let m = 0; m < 6; m++) {
-        const phi = (m / 6) * Math.PI;
-        ctx.beginPath();
-        for (let s = 0; s <= 48; s++) {
-          const t = (s / 48) * Math.PI * 2;
-          const pr = project(rotate3D(Math.sin(t) * Math.cos(phi), Math.cos(t), Math.sin(t) * Math.sin(phi), rx, ry), cx, cy, radius);
-          if (s === 0) ctx.moveTo(pr.sx, pr.sy);
-          else ctx.lineTo(pr.sx, pr.sy);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
         }
-        ctx.strokeStyle = rgba(pal.sky, 0.14 * qm);
-        ctx.stroke();
-      }
-      [-0.54, 0, 0.54].forEach((latY) => {
-        const rLat = Math.sqrt(1 - latY * latY);
-        ctx.beginPath();
-        for (let s = 0; s <= 48; s++) {
-          const t = (s / 48) * Math.PI * 2;
-          const pr = project(rotate3D(Math.cos(t) * rLat, latY, Math.sin(t) * rLat, rx, ry), cx, cy, radius);
-          if (s === 0) ctx.moveTo(pr.sx, pr.sy);
-          else ctx.lineTo(pr.sx, pr.sy);
-        }
-        ctx.strokeStyle = rgba(latY === 0 ? pal.signal : pal.sky, (latY === 0 ? 0.28 : 0.12) * qm);
-        ctx.stroke();
       });
-      ctx.restore();
-    }
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => io.observe(el));
+  }
 
-    state.projectedVertices = state.vertices.map((v) => {
-      const drift = (1 - qm) * 0.18;
-      const wx = lerp(v.chaos.x + Math.sin(state.time * v.driftSpeed + v.driftPhase) * drift, v.lattice.x, qm);
-      const wy = lerp(v.chaos.y + Math.cos(state.time * v.driftSpeed * 0.8 + v.driftPhase) * drift, v.lattice.y, qm);
-      const wz = lerp(v.chaos.z + Math.sin(state.time * 0.6 + v.driftPhase) * drift, v.lattice.z, qm);
-      const pr = project(rotate3D(wx, wy, wz, rx, ry), cx, cy, radius);
-      const axisMatch = state.activeAxis === 'all' || v.q.domain === state.activeAxis;
-      return { ...v, ...pr, axisMatch, isSelected: state.selectedIdx === v.idx, isHovered: state.hoveredIdx === v.idx };
+  /* ---------- 6. Animated KPI Count-Ups ---------- */
+  function initCountUps() {
+    const els = document.querySelectorAll('[data-count]');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        io.unobserve(el);
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const dur = 1100;
+        const start = performance.now();
+
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = target * eased;
+          const formatted = decimals > 0
+            ? val.toFixed(decimals)
+            : Math.round(val).toLocaleString('ko-KR');
+          el.textContent = prefix + formatted + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.35 });
+
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- 7. CEO's 3D Interactive Knowledge & Ecosystem Sphere ---------- */
+  function initQuantumSphere() {
+    const canvas = document.getElementById('quantum-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const wrap = canvas.parentElement;
+
+    const NODES = [
+      { id: 'n1', axis: 'negotiation', label: '연 2.8만건 협상', cat: 'AI 협상 · KT커머스', title: 'KT커머스 통합구매 상용 운영', desc: '공급사와 24시간 대화형 협상, 연간 28,000건+ 자동화 (한국경제 2025.09.02)', href: '/cases/kt-commerce/' },
+      { id: 'n2', axis: 'negotiation', label: '+6.15% 이익률', cat: 'AI 협상 · NEGOTIUM', title: '대기업 현장 영업이익률 +6.15% 개선', desc: '도입 전 -3.2%에서 도입 후 +2.23%, 협상 시간 0.5~1일 → 5분 단축', href: '/solutions/negotiation/' },
+      { id: 'n3', axis: 'negotiation', label: '포토닉스 제조협상', cat: 'AI 협상 · 제조업', title: '제조업 원자재 B2B AI 협상 진출', desc: '포토닉스코리아 2025 시연 및 정밀 부품·원자재 가격 협상 자동화', href: '/solutions/negotiation/' },
+      { id: 'n4', axis: 'marketing', label: 'ADO2 · MWC 2026', cat: 'AI 마케팅 · KT 공동개발', title: 'MWC 2026 KT 상생협력관 글로벌 공개', desc: 'URL 하나로 이미지·영상·노래 생성부터 멀티채널 배포·성과 관리까지 자동화', href: '/cases/kt/' },
+      { id: 'n5', axis: 'marketing', label: '금남시장 135점포', cat: 'AI 마케팅 · 전통시장', title: '성동구 금남시장 135개 점포 상생 협력', desc: '소상공인 전주기 홍보 영상 제작과 채널 운영 자동화 MOU (뉴스와이어 2026.07.15)', href: '/cases/geumnam-market/' },
+      { id: 'n6', axis: 'marketing', label: '강남미인 K-뷰티', cat: 'AI 마케팅 · 글로벌', title: '포디움앤컴퍼니 · 강남미인 글로벌 진출', desc: 'AI 마케팅·협상 플랫폼 사업확산 MOU, K-뷰티 해외 마케팅 자동화 적용', href: '/cases/podium/' },
+      { id: 'n7', axis: 'marketing', label: '인피니스 · 뷰성형외과', cat: '메디컬 AX · INFINITH', title: '의료 클리닉 AI 마케팅 전략 플래너', desc: '뷰성형외과 도입, 의료법 심의·AI 검색 가시성·전략 리포트 자동화', href: '/solutions/infinith/' },
+      { id: 'n8', axis: 'marketing', label: '새로세로 · 모두의창업', cat: '멀티모달 AI', title: '창업진흥원 「모두의 창업」 공급기업 선정', desc: '문서·포스터·이미지를 멀티모달 숏폼으로 자동 전환하는 새로세로·무빙포스터', href: '/solutions/marketing/' },
+      { id: 'n9', axis: 'on-device', label: '온디바이스 20+년', cat: '온디바이스 AI', title: 'AI 칩·경량 SW 기반 셋톱박스 음성 AI', desc: '클라우드 없이 기기 안에서 TV 에코·생활 소음을 실시간 제거하는 음성 AI', href: '/solutions/on-device/' },
+      { id: 'n10', axis: 'on-device', label: '마르시스 베트남', cat: '글로벌 Pay-TV', title: '마르시스 베트남 AI 멀티모달 개발 계약', desc: 'APAC TV Summit 참가 및 글로벌 방송·통신사 콘텐츠 자동화 플랫폼 공급', href: '/cases/marusys/' },
+      { id: 'n11', axis: 'on-device', label: 'KT스카이라이프', cat: '방송·통신 AI', title: 'AI 음성인식 리모컨 및 VOD 메타 추천', desc: '방송·통신 셋톱박스 음성 제어와 AI 콘텐츠 추천 상용 적용', href: '/solutions/on-device/' },
+      { id: 'n12', axis: 'awards', label: 'ITU 2025 수상', cat: 'UN 산하 국제수상', title: 'UN ITU AI for Good 2025 Finance 부문 수상', desc: '전 세계 320개 팀 경쟁 뚫고 AI 가격 협상 솔루션으로 글로벌 혁신성 인정', href: '/company/#awards' },
+      { id: 'n13', axis: 'awards', label: 'AI 혁신대상', cat: '국회 시상 · 2025', title: '제1회 대한민국 인공지능 혁신대상 수상', desc: 'AI 협상과 마케팅 자동화의 산업 현장 실용성과 기술 혁신성 인정', href: '/company/#awards' },
+      { id: 'n14', axis: 'awards', label: '국가품질혁신', cat: '산업부·표준협회', title: '제51회 국가품질혁신경진대회 상생협력 수상', desc: '전국 317개 팀 참가 대회에서 대기업-중소기업 AI 상생협력 성과 입증', href: '/company/#awards' },
+      { id: 'n15', axis: 'partners', label: 'KAIST · 고려대', cat: '산학 R&D', title: '고려대 HI-AI 연구원 협상 알고리즘 공동 연구', desc: '과기정통부 지정 우수 기업부설연구소 기반 원천 협상·멀티모달 알고리즘 고도화', href: '/company/#partners' },
+      { id: 'n16', axis: 'partners', label: 'DB손보 · KT그룹', cat: '엔터프라이즈 파트너', title: '통신·금융·공공 13+ 핵심 파트너 생태계', desc: 'KT, KT커머스, KT스카이라이프, DB손해보험, 부산관광공사, 한국전력 등 협력', href: '/company/#partners' },
+      { id: 'n17', axis: 'company', label: '4년 연속 100억+', cat: '재무·IPO 준비', title: '최근 4년 연속 매출 100억+ 흑자 · 신한투자증권', desc: '2017년 설립, 신한투자증권 상장 대표주관 계약 및 대구 고성장기업 단독 선정', href: '/company/' },
+      { id: 'n18', axis: 'company', label: '대구·판교·하노이', cat: '글로벌 3대 거점', title: '대구 본사 · 판교 R&D 연구소 · 하노이 지사', desc: '국내 본사·연구 거점과 베트남 하노이 지사를 잇는 글로벌 AX 실행 네트워크', href: '/company/#locations' }
+    ];
+
+    const AXIS_COLORS = {
+      negotiation: '#3b82f6',
+      marketing: '#38bdf8',
+      'on-device': '#14b8a6',
+      awards: '#60a5fa',
+      partners: '#93c5fd',
+      company: '#22d3ee'
+    };
+
+    // Distribute 18 nodes cleanly on a Fibonacci sphere
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const pts = NODES.map((n, i) => {
+      const y = 1 - (i / (NODES.length - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = golden * i;
+      return {
+        ...n,
+        sx: Math.cos(theta) * r,
+        sy: y * 0.88,
+        sz: Math.sin(theta) * r,
+        rx: (Math.random() - 0.5) * 2.1,
+        ry: (Math.random() - 0.5) * 1.6,
+        rz: (Math.random() - 0.5) * 1.6,
+        px: 0, py: 0, pz: 0, screenR: 6
+      };
     });
 
-    for (const p of state.particles) {
-      const noiseAmp = (1 - qm) * 0.22;
-      const x = lerp(p.cx + Math.sin(state.time * p.speed + p.phase) * noiseAmp, p.lx, qm);
-      const y = lerp(p.cy + Math.cos(state.time * p.speed * 0.9 + p.phase) * noiseAmp, p.ly, qm);
-      const z = lerp(p.cz + Math.sin(state.time * 0.5 + p.phase) * noiseAmp, p.lz, qm);
-      const pr = project(rotate3D(x, y, z, rx, ry), cx, cy, radius);
-      const depthAlpha = Math.max(0.10, Math.min(0.82, (pr.z + 1.35) / 2.15));
-      const dotR = p.size * pr.scale * (0.78 + qm * 0.26);
-      const col = state.mode === 'entropy' ? (p.ringType > 0 ? pal.signal : pal.muted) : (p.ringType === 1 ? pal.cyan : pal.sky);
-      ctx.fillStyle = rgba(col, depthAlpha * (p.ringType > 0 ? 0.72 : 0.45));
-      ctx.beginPath();
-      ctx.arc(pr.sx, pr.sy, Math.max(0.9, dotR * 0.75), 0, Math.PI * 2);
-      ctx.fill();
+    // Background ambient quantum particles
+    const bgStars = Array.from({ length: 42 }, (_, i) => {
+      const y = 1 - (i / 41) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const a = golden * (i + 7);
+      return { x: Math.cos(a) * r * 1.06, y: y * 1.02, z: Math.sin(a) * r * 1.06, s: 1.1 + (i % 3) * 0.5 };
+    });
+
+    let mode = 1; // 0: raw web scatter, 1: quantized sphere, 2: AI citation beam
+    let activeAxis = 'all';
+    let selected = null;
+    let rotY = 0.45;
+    let rotX = 0.18;
+    let targetRotY = rotY;
+    let targetRotX = rotX;
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    let morph = 1; // 0 -> 1
+    let W = 500, H = 420;
+
+    // Preload official wordmark SVG as white image for sphere core
+    const logoImg = new Image();
+    logoImg.src = '/assets/aio2o-wordmark.svg';
+    let logoLoaded = false;
+    logoImg.onload = () => { logoLoaded = true; };
+
+    function resize() {
+      const rect = wrap.getBoundingClientRect();
+      W = Math.max(260, rect.width);
+      H = Math.max(220, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Inspector UI
+    const inspector = document.getElementById('stage-inspector');
+    const insCat = document.getElementById('ins-cat');
+    const insTitle = document.getElementById('ins-title');
+    const insDesc = document.getElementById('ins-desc');
+    const insCta = document.getElementById('ins-cta');
+    const stageBadge = document.getElementById('stage-badge');
+
+    function showNode(node) {
+      selected = node;
+      if (!inspector) return;
+      if (!node) {
+        inspector.hidden = true;
+        return;
+      }
+      insCat.textContent = node.cat;
+      insTitle.textContent = node.title;
+      insDesc.textContent = node.desc;
+      insCta.setAttribute('href', node.href);
+      inspector.hidden = false;
     }
 
-    if (qm > 0.12) {
+    // Mode switcher buttons
+    document.querySelectorAll('[data-sphere-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = parseInt(btn.dataset.sphereMode, 10);
+        document.querySelectorAll('[data-sphere-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (stageBadge) {
+          const labels = [
+            'STATE 00 · UNSTRUCTURED WEB · DRAG 3D',
+            'STATE 01 · 18 VERIFIED QUANTA · DRAG 3D',
+            'STATE 02 · AI CITATION GRAPH · VERIFIED'
+          ];
+          stageBadge.textContent = labels[mode] || labels[1];
+        }
+      });
+    });
+
+    // Axis filter pills
+    document.querySelectorAll('[data-axis-filter]').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeAxis = pill.dataset.axisFilter;
+        document.querySelectorAll('[data-axis-filter]').forEach((p) => p.classList.toggle('is-active', p === pill));
+        if (activeAxis !== 'all') {
+          const first = pts.find((p) => p.axis === activeAxis);
+          if (first) showNode(first);
+        } else {
+          showNode(null);
+        }
+      });
+    });
+
+    // Pointer interaction
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      targetRotY += dx * 0.008;
+      targetRotX = Math.max(-1.05, Math.min(1.05, targetRotX + dy * 0.006));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      const moved = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      dragging = false;
+      if (moved < 6) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let hit = null, best = 24;
+        for (const p of pts) {
+          const d = Math.hypot(p.px - mx, p.py - my);
+          if (d < best) { best = d; hit = p; }
+        }
+        if (hit) showNode(hit);
+      }
+    });
+
+    function project(x, y, z, radius) {
+      const cy = Math.cos(rotY), sy = Math.sin(rotY);
+      const cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      const fov = 3.2;
+      const scale = fov / (fov - z2);
+      return {
+        px: W * 0.5 + x1 * radius * scale,
+        py: H * 0.5 + y2 * radius * scale,
+        pz: z2,
+        scale
+      };
+    }
+
+    let time = 0;
+    function frame() {
+      time += 0.014;
+      if (!dragging) targetRotY += 0.0032;
+      rotY += (targetRotY - rotY) * 0.09;
+      rotX += (targetRotX - rotX) * 0.09;
+      const goalMorph = mode === 0 ? 0.06 : 1;
+      morph += (goalMorph - morph) * 0.07;
+
+      ctx.clearRect(0, 0, W, H);
+      const cx = W * 0.5;
+      const cy = H * 0.5;
+      const radius = Math.min(W, H) * (W < 420 ? 0.35 : 0.37);
+
+      // Outer calibrated orbital rings
       ctx.save();
-      for (const edge of state.constellationEdges) {
-        const pa = state.projectedVertices[edge.a];
-        const pb = state.projectedVertices[edge.b];
-        const active = (pa.axisMatch && pb.axisMatch) && (state.selectedIdx === -1 || pa.isSelected || pb.isSelected);
-        const zAlpha = Math.max(0.08, ((pa.z + pb.z) * 0.5 + 1.2) / 2.1);
+      ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.setLineDash([2, 8]);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.02, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Tilted meridian ellipses
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(i * (Math.PI / 3) + rotY * 0.18);
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.12)';
         ctx.beginPath();
-        ctx.moveTo(pa.sx, pa.sy);
-        ctx.lineTo(pb.sx, pb.sy);
-        ctx.lineWidth = (pa.isSelected || pb.isSelected) ? 1.5 : 0.85;
-        ctx.strokeStyle = (pa.isSelected || pb.isSelected)
-          ? rgba(pal.signal, 0.85 * qm)
-          : rgba(pal.sky, (active ? (edge.sameDomain ? 0.34 : 0.15) : 0.04) * zAlpha * qm);
+        ctx.ellipse(0, 0, radius * 0.96, radius * 0.36, 0, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Background ambient stars
+      for (const s of bgStars) {
+        const pr = project(s.x, s.y, s.z, radius);
+        const alpha = Math.max(0.08, (pr.pz + 1.2) * 0.24);
+        ctx.fillStyle = `rgba(147, 197, 253, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(pr.px, pr.py, s.s * pr.scale * 0.85, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      for (const pv of state.projectedVertices) {
-        if (!pv.axisMatch) continue;
-        if (!(pv.isSelected || pv.isHovered || (state.mode === 'machine' && pv.z > 0.12))) continue;
+      // Compute node positions
+      for (const p of pts) {
+        const x = p.rx + (p.sx - p.rx) * morph;
+        const y = p.ry + (p.sy - p.ry) * morph;
+        const z = p.rz + (p.sz - p.rz) * morph;
+        const pr = project(x, y, z, radius);
+        p.px = pr.px;
+        p.py = pr.py;
+        p.pz = pr.pz;
+        p.scale = pr.scale;
+      }
+
+      // Mesh links between nearby quanta (when structured)
+      if (morph > 0.35) {
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const a = pts[i], b = pts[j];
+            const dist3 = Math.hypot(a.sx - b.sx, a.sy - b.sy, a.sz - b.sz);
+            if (dist3 < 0.95) {
+              const highlight = activeAxis === 'all' || a.axis === activeAxis || b.axis === activeAxis;
+              const alpha = (highlight ? 0.2 : 0.04) * morph;
+              ctx.strokeStyle = mode === 2
+                ? `rgba(56, 189, 248, ${(alpha * 1.45).toFixed(3)})`
+                : `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(b.px, b.py);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // Mode 2 AI citation rays from core to verified quanta
+      if (mode === 2) {
+        for (const p of pts) {
+          if (activeAxis !== 'all' && p.axis !== activeAxis) continue;
+          const grad = ctx.createLinearGradient(cx, cy, p.px, p.py);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+          grad.addColorStop(1, 'rgba(37, 99, 235, 0.08)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(p.px, p.py);
+          ctx.stroke();
+        }
+      }
+
+      // Sort back-to-front
+      const sorted = [...pts].sort((a, b) => a.pz - b.pz);
+
+      // Draw central AIO2O nucleus behind foreground nodes
+      const coreR = Math.max(32, Math.min(46, radius * 0.28));
+      const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, coreR * 1.65);
+      coreGrad.addColorStop(0, 'rgba(37, 99, 235, 0.48)');
+      coreGrad.addColorStop(0.55, 'rgba(6, 22, 58, 0.92)');
+      coreGrad.addColorStop(1, 'rgba(6, 22, 58, 0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR * 1.65, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#040e24';
+      ctx.strokeStyle = 'rgba(96, 165, 250, 0.65)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Draw official AIO2O wordmark inside nucleus
+      if (logoLoaded) {
+        ctx.save();
+        ctx.filter = 'brightness(0) invert(1)';
+        const lw = coreR * 1.48;
+        const lh = lw * (71.71 / 436.13);
+        ctx.drawImage(logoImg, cx - lw / 2, cy - lh / 2 - 4, lw, lh);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('AIO2O', cx, cy + 1);
+      }
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '600 8.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('18 QUANTA', cx, cy + 15);
+
+      // Draw nodes + clean non-overlapping callout labels for frontmost nodes
+      let labelsShown = 0;
+      const maxLabels = W < 440 ? 3 : 5;
+      const placedBoxes = [];
+
+      for (const p of sorted) {
+        const isMatch = activeAxis === 'all' || p.axis === activeAxis;
+        const isSel = selected && selected.id === p.id;
+        const depthAlpha = Math.max(0.24, Math.min(1, (p.pz + 1.15) / 1.9));
+        const r = (isSel ? 6.5 : isMatch ? 4.4 : 2.6) * p.scale;
+        const col = AXIS_COLORS[p.axis] || '#60a5fa';
+
+        ctx.save();
+        ctx.globalAlpha = isMatch ? depthAlpha : 0.16;
+        if (isSel || (isMatch && p.pz > 0.35)) {
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, r * 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+          ctx.fill();
+        }
         ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(pv.sx, pv.sy);
-        ctx.lineWidth = pv.isSelected ? 1.7 : 0.9;
-        ctx.setLineDash(state.mode === 'machine' ? [4, 4] : []);
-        ctx.strokeStyle = pv.isSelected ? rgba(pal.cyan, 0.92 * qm) : rgba(pal.sky, 0.38 * qm);
+        ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
+        ctx.fillStyle = isSel ? '#ffffff' : col;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = isSel ? 2 : 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // Callout tags on front-facing key nodes
+        const wantLabel = (isSel || (isMatch && p.pz > 0.38 && labelsShown < maxLabels)) && mode !== 0;
+        if (wantLabel) {
+          const isRight = p.px >= cx;
+          const lx = Math.max(12, Math.min(W - 134, isRight ? p.px + 14 : p.px - 130));
+          const ly = Math.max(14, Math.min(H - 36, p.py - 12));
+          const collides = placedBoxes.some((b) => Math.abs(b.x - lx) < 126 && Math.abs(b.y - ly) < 32);
+          if (!collides || isSel) {
+            placedBoxes.push({ x: lx, y: ly });
+            labelsShown++;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(147, 197, 253, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.px, p.py);
+            ctx.lineTo(isRight ? lx : lx + 122, ly + 12);
+            ctx.stroke();
+
+            ctx.fillStyle = isSel ? 'rgba(37, 99, 235, 0.92)' : 'rgba(6, 17, 40, 0.86)';
+            ctx.strokeStyle = isSel ? '#93c5fd' : 'rgba(96, 165, 250, 0.35)';
+            ctx.beginPath();
+            ctx.roundRect(lx, ly, 122, 24, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '700 10.5px "Pretendard", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(p.label, lx + 9, ly + 15.5);
+            ctx.restore();
+          }
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- 8. Salesforce-Style Interactive Tabbed Product Workbench ---------- */
+  function initWorkbench() {
+    const tabs = Array.from(document.querySelectorAll('[data-wb-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-wb-panel]'));
+    const fill = document.getElementById('wb-progress');
+    const prevBtn = document.getElementById('wb-prev');
+    const nextBtn = document.getElementById('wb-next');
+    const pauseBtn = document.getElementById('wb-pause');
+    if (!tabs.length || !panels.length) return;
+
+    let idx = 0;
+    let paused = false;
+    let startTs = performance.now();
+    const DURATION = 6800;
+
+    function activate(nextIdx) {
+      idx = (nextIdx + tabs.length) % tabs.length;
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p, i) => {
+        p.hidden = i !== idx;
+      });
+      startTs = performance.now();
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => activate(i)));
+    prevBtn?.addEventListener('click', () => activate(idx - 1));
+    nextBtn?.addEventListener('click', () => activate(idx + 1));
+    pauseBtn?.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-label', paused ? '자동 전환 재생' : '자동 전환 일시정지');
+      pauseBtn.textContent = paused ? '▶' : '❚❚';
+      startTs = performance.now();
+    });
+
+    function tick(now) {
+      if (!paused) {
+        const pct = Math.min(100, ((now - startTs) / DURATION) * 100);
+        if (fill) fill.style.width = pct + '%';
+        if (pct >= 100) activate(idx + 1);
+      }
+      requestAnimationFrame(tick);
+    }
+    activate(0);
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- 9. 60fps AI Negotiation Price-Convergence Canvas ---------- */
+  function initNegoCanvases() {
+    document.querySelectorAll('[data-canvas="nego"]').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      let W = 480, H = 240;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10) return;
+        W = rect.width;
+        H = rect.height || 240;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const supplierPts = [0.86, 0.78, 0.67, 0.56, 0.49, 0.45];
+      const aiPts = [0.28, 0.34, 0.39, 0.42, 0.44, 0.45];
+      let t = 0;
+
+      function draw() {
+        if (canvas.offsetParent === null) { requestAnimationFrame(draw); return; }
+        if (W < 20) resize();
+        t = (t + 0.008) % 1.35;
+        const prog = Math.min(1, t);
+
+        ctx.clearRect(0, 0, W, H);
+        const padL = 36, padR = 24, padT = 26, padB = 34;
+        const gw = W - padL - padR;
+        const gh = H - padT - padB;
+
+        // Grid lines
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.12)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (gh / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(W - padR, y);
+          ctx.stroke();
+        }
+
+        // Target Equilibrium Band
+        const eqY = padT + gh * (1 - 0.45);
+        ctx.fillStyle = 'rgba(20, 184, 166, 0.14)';
+        ctx.fillRect(padL, eqY - 12, gw, 24);
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.55)';
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(padL, eqY);
+        ctx.lineTo(W - padR, eqY);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        if (state.mode === 'machine' && (pv.isSelected || (!isMobile && pv.z > 0.56))) {
-          const mx = (cx + pv.sx) * 0.54;
-          const my = (cy + pv.sy) * 0.54;
-          const pred = pv.q.predicate.replace('schema:', '');
-          ctx.font = '600 9px "JetBrains Mono", monospace';
-          const tw = ctx.measureText(pred).width + 10;
-          drawRoundedRect(ctx, mx - tw / 2, my - 8, tw, 16, 4);
-          ctx.fillStyle = pal.coreBg;
-          ctx.fill();
-          ctx.strokeStyle = rgba(pal.cyan, pv.isSelected ? 0.9 : 0.45);
-          ctx.lineWidth = 0.85;
+        function drawCurve(arr, color, label, labelOffset) {
+          const maxSeg = (arr.length - 1) * prog;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          for (let i = 0; i < arr.length; i++) {
+            const x = padL + (gw / (arr.length - 1)) * i;
+            const y = padT + gh * (1 - arr[i]);
+            if (i === 0) ctx.moveTo(x, y);
+            else if (i <= maxSeg) ctx.lineTo(x, y);
+            else {
+              const prevX = padL + (gw / (arr.length - 1)) * (i - 1);
+              const prevY = padT + gh * (1 - arr[i - 1]);
+              const frac = Math.max(0, maxSeg - (i - 1));
+              ctx.lineTo(prevX + (x - prevX) * frac, prevY + (y - prevY) * frac);
+              break;
+            }
+          }
           ctx.stroke();
-          ctx.fillStyle = rgba(pal.ink, 0.95);
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(pred, mx, my);
+
+          // Round nodes
+          for (let i = 0; i < arr.length && i <= maxSeg + 0.05; i++) {
+            const x = padL + (gw / (arr.length - 1)) * i;
+            const y = padT + gh * (1 - arr[i]);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = color;
+          ctx.font = '700 11px "Pretendard", sans-serif';
+          ctx.fillText(label, padL + 6, padT + gh * (1 - arr[0]) + labelOffset);
         }
-      }
-      ctx.restore();
-    }
 
-    if (qm > 0.42) {
-      for (const pulse of state.pulses) {
-        const pv = state.projectedVertices[pulse.vertexIdx];
-        if (!pv || !pv.axisMatch) continue;
-        if (state.selectedIdx !== -1 && pv.idx !== state.selectedIdx && pv.q.domain !== state.vertices[state.selectedIdx].q.domain) continue;
-        const px = lerp(pv.sx, cx, pulse.t);
-        const py = lerp(pv.sy, cy, pulse.t);
-        const fade = Math.sin(pulse.t * Math.PI);
-        const pCol = pulse.isCyan ? pal.cyan : pal.sky;
-        ctx.fillStyle = rgba(pCol, 0.28 * fade * qm);
-        ctx.beginPath();
-        ctx.arc(px, py, 6.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = rgba(pCol, 0.96 * fade * qm);
-        ctx.beginPath();
-        ctx.arc(px, py, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+        drawCurve(supplierPts, '#94a3b8', '공급사 최초 견적', -10);
+        drawCurve(aiPts, '#38bdf8', 'NEGOTIUM AI 목표가 전략', 18);
 
-    ctx.save();
-    const coreR = isMobile ? 30 : 38;
-    const coreGrad = ctx.createRadialGradient(cx, cy - 8, 4, cx, cy, coreR);
-    if (state.theme === 'light') { coreGrad.addColorStop(0, '#ffffff'); coreGrad.addColorStop(1, '#e0ecff'); }
-    else { coreGrad.addColorStop(0, '#102347'); coreGrad.addColorStop(1, '#060c1a'); }
-    ctx.fillStyle = coreGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = rgba(pal.signal, state.mode === 'entropy' ? 0.45 : 0.88);
-    ctx.lineWidth = 1.6;
-    ctx.setLineDash(state.mode === 'entropy' ? [3, 4] : []);
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    if (qm > 0.2) {
-      const arcStart = state.time * 0.48;
-      ctx.strokeStyle = rgba(pal.cyan, 0.88 * qm);
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, coreR + 6, arcStart, arcStart + Math.PI * 0.46);
-      ctx.stroke();
-      ctx.strokeStyle = rgba(pal.primary, 0.92 * qm);
-      ctx.beginPath();
-      ctx.arc(cx, cy, coreR + 6, arcStart + Math.PI, arcStart + Math.PI * 1.46);
-      ctx.stroke();
-    }
-
-    ctx.save();
-    const logoTargetW = isMobile ? 44 : 56;
-    const logoScale = logoTargetW / 436.13;
-    const logoTargetH = 71.71 * logoScale;
-    ctx.translate(cx - logoTargetW / 2, cy - logoTargetH / 2 - 5);
-    ctx.scale(logoScale, logoScale);
-    ctx.fillStyle = rgba(pal.ink, 0.98);
-    for (const p2d of AIO2O_LOGO_PATHS) ctx.fill(p2d);
-    ctx.restore();
-
-    ctx.fillStyle = rgba(pal.sky, 0.95);
-    ctx.font = `600 ${isMobile ? 7.2 : 8.2}px "JetBrains Mono", monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(state.mode === 'entropy' ? 'UNSTRUCTURED' : (state.mode === 'machine' ? '@GRAPH' : '18 QUANTA'), cx, cy + 11.5);
-    ctx.restore();
-
-    const sorted = [...state.projectedVertices].sort((a, b) => a.z - b.z);
-    for (const pv of sorted) {
-      const zNorm = Math.max(0.22, Math.min(1, (pv.z + 1.15) / 2.0));
-      const dimmed = !pv.axisMatch || (state.selectedIdx !== -1 && !pv.isSelected && pv.q.domain !== state.vertices[state.selectedIdx].q.domain);
-      const alpha = dimmed ? zNorm * 0.24 : zNorm;
-      const r = (pv.isSelected ? 5.6 : (pv.isHovered ? 4.8 : 3.5)) * pv.scale;
-      ctx.save();
-      if (pv.isSelected || pv.isHovered) {
-        ctx.fillStyle = rgba(pv.isSelected ? pal.cyan : pal.primary, 0.28);
-        ctx.beginPath();
-        ctx.arc(pv.sx, pv.sy, r * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(pv.sx, pv.sy, r, 0, Math.PI * 2);
-      ctx.fillStyle = pv.isSelected ? rgba(pal.cyan, 1) : (pv.isHovered ? rgba(pal.primary, 1) : pal.coreBg);
-      ctx.strokeStyle = pv.isSelected ? '#ffffff' : rgba(pal.sky, Math.min(1, alpha * 0.98));
-      ctx.lineWidth = pv.isSelected ? 2 : 1.5;
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (state.mode === 'entropy' && qm < 0.35) {
-      ctx.save();
-      ctx.font = `500 ${isMobile ? 10 : 11.5}px "Pretendard Variable", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ENTROPY_FRAGMENTS.forEach((txt, i) => {
-        const pv = state.projectedVertices[(i * 2) % state.projectedVertices.length];
-        if (!pv) return;
-        const a = Math.max(0.22, Math.min(0.80, (pv.z + 1.1) / 2.2)) * (1 - qm * 2.2);
-        ctx.fillStyle = i >= 6 ? rgba(pal.signal, a) : rgba(pal.muted, a);
-        ctx.fillText(txt, Math.max(84, Math.min(w - 84, pv.sx)), Math.max(46, Math.min(h - 54, pv.sy - 12)));
-      });
-      ctx.restore();
-    } else if (qm >= 0.35) {
-      drawLeaderCallouts(cx, cy, radius, w, h, isMobile, pal, qm);
-    }
-  }
-
-  function drawLeaderCallouts(cx, cy, radius, w, h, isMobile, pal, qm) {
-    const maxCallouts = isMobile ? 3 : 6;
-    const candidates = state.projectedVertices
-      .filter((pv) => pv.axisMatch && (pv.isSelected || pv.isHovered || pv.z > 0.12))
-      .sort((a, b) => {
-        if (a.isSelected !== b.isSelected) return a.isSelected ? -1 : 1;
-        if (a.isHovered !== b.isHovered) return a.isHovered ? -1 : 1;
-        return b.z - a.z;
-      })
-      .slice(0, maxCallouts);
-
-    const leftSide = [], rightSide = [];
-    for (const c of candidates) (c.sx < cx ? leftSide : rightSide).push(c);
-
-    const minY = isMobile ? 42 : 54;
-    const maxY = isMobile ? h - 24 : h - 58;
-    const rowGap = isMobile ? 38 : 46;
-
-    function layoutSide(list, side) {
-      list.sort((a, b) => a.sy - b.sy);
-      const placed = [];
-      for (const pv of list) {
-        let ly = Math.max(minY, Math.min(maxY, pv.sy));
-        for (const prev of placed) if (Math.abs(ly - prev.ly) < rowGap) ly = prev.ly + rowGap;
-        placed.push({ pv, ly: Math.min(maxY, ly), side });
-      }
-      for (let i = placed.length - 2; i >= 0; i--) {
-        if (placed[i + 1].ly - placed[i].ly < rowGap) placed[i].ly = Math.max(minY, placed[i + 1].ly - rowGap);
-      }
-      return placed;
-    }
-
-    ctx.save();
-    for (const item of [...layoutSide(leftSide, 'left'), ...layoutSide(rightSide, 'right')]) {
-      const { pv, ly, side } = item;
-      const isFocus = pv.isSelected || pv.isHovered;
-      const shortSchema = pv.q.schemaType.replace('SoftwareApplication', 'Software').replace('QuantitativeValue', 'Metric');
-      const labelMain = state.mode === 'machine' ? `#${pv.q.id.replace('q-', '')}` : pv.q.shortLabel;
-      const labelSub = state.mode === 'machine' ? `${isMobile ? shortSchema : pv.q.schemaType} · ${pv.q.source.date}` : `${pv.q.source.name} ${pv.q.source.date}`;
-      const mainFont = `${isFocus ? 700 : 600} ${isMobile ? 10.5 : 11.5}px ${state.mode === 'machine' ? '"JetBrains Mono", monospace' : '"Pretendard Variable", sans-serif'}`;
-      ctx.font = mainFont;
-      const mainW = ctx.measureText(labelMain).width;
-      ctx.font = `500 ${isMobile ? 8.5 : 9.2}px "JetBrains Mono", monospace`;
-      const subW = ctx.measureText(labelSub).width;
-      const boxW = Math.max(mainW, subW) + 18;
-      const boxH = isMobile ? 30 : 34;
-      const margin = isMobile ? 10 : 18;
-      const anchorX = side === 'right'
-        ? Math.min(w - boxW - margin, Math.max(cx + radius * (isMobile ? 0.74 : 0.88), pv.sx + 24))
-        : Math.max(boxW + margin, Math.min(cx - radius * (isMobile ? 0.74 : 0.88), pv.sx - 24));
-      const elbowX = side === 'right' ? anchorX - 12 : anchorX + 12;
-
-      ctx.beginPath();
-      ctx.moveTo(pv.sx, pv.sy); ctx.lineTo(elbowX, ly); ctx.lineTo(anchorX, ly);
-      ctx.lineWidth = isFocus ? 1.4 : 0.85;
-      ctx.strokeStyle = isFocus ? rgba(pal.cyan, 0.92 * qm) : rgba(pal.sky, 0.42 * qm);
-      ctx.stroke();
-
-      const rectX = side === 'right' ? anchorX : anchorX - boxW;
-      const rectY = ly - boxH / 2;
-      drawRoundedRect(ctx, rectX, rectY, boxW, boxH, 8);
-      ctx.fillStyle = pal.pillBg; ctx.fill();
-      ctx.strokeStyle = isFocus ? rgba(pal.cyan, 0.95) : pal.pillBorder;
-      ctx.lineWidth = isFocus ? 1.4 : 1; ctx.stroke();
-
-      ctx.fillStyle = rgba(pal.ink, isFocus ? 1 : 0.92);
-      ctx.font = mainFont; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillText(labelMain, rectX + 9, rectY + 4.5);
-      ctx.fillStyle = isFocus ? rgba(pal.cyan, 0.95) : rgba(pal.sky, 0.88);
-      ctx.font = `500 ${isMobile ? 8.5 : 9.2}px "JetBrains Mono", monospace`;
-      ctx.fillText(labelSub, rectX + 9, rectY + (isMobile ? 17.5 : 19.5));
-    }
-    ctx.restore();
-  }
-
-  // =========================================================================
-  // 2. LIVE MOTION CANVASES (NEGOTIATION & ON-DEVICE ACOUSTIC DSP)
-  // =========================================================================
-  function resizeSubCanvas(canvas) {
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width < 20 || rect.height < 20) return null;
-    const w = Math.floor(rect.width), h = Math.floor(rect.height);
-    if (canvas.width !== Math.floor(w * state.dpr) || canvas.height !== Math.floor(h * state.dpr)) {
-      canvas.width = Math.floor(w * state.dpr);
-      canvas.height = Math.floor(h * state.dpr);
-    }
-    return { w, h, ctx: canvas.getContext('2d') };
-  }
-
-  function drawNegotiationSim() {
-    if (state.reelIdx !== 1 || !dom.negoCanvas) return;
-    const info = resizeSubCanvas(dom.negoCanvas);
-    if (!info) return;
-    const { w, h, ctx: c } = info;
-    c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-    c.clearRect(0, 0, w, h);
-
-    if (!state.reducedMotion) {
-      if (state.negoProgress < 1) state.negoProgress = Math.min(1, state.negoProgress + 0.0046);
-      else if (++state.negoHoldTimer > 170) { state.negoProgress = 0; state.negoHoldTimer = 0; }
-    } else {
-      state.negoProgress = 1;
-    }
-
-    const padL = 46, padR = 24, padT = 28, padB = 32;
-    const gw = w - padL - padR, gh = h - padT - padB;
-    const supplierPts = [100.0, 98.2, 95.9, 94.2];
-    const aiPts = [90.4, 92.3, 93.5, 94.2];
-    const toX = (i) => padL + (i / 3) * gw;
-    const toY = (v) => padT + ((101.5 - v) / 12.5) * gh;
-
-    c.strokeStyle = 'rgba(96, 165, 250, 0.14)';
-    c.lineWidth = 1;
-    [100, 97, 94.2, 91].forEach((val) => {
-      const y = toY(val);
-      c.beginPath(); c.moveTo(padL, y); c.lineTo(w - padR, y); c.stroke();
-      c.fillStyle = val === 94.2 ? '#34D399' : '#94A3B8';
-      c.font = '600 9.5px "JetBrains Mono", monospace';
-      c.textAlign = 'right'; c.textBaseline = 'middle';
-      c.fillText(`${val.toFixed(1)}`, padL - 8, y);
-    });
-
-    c.fillStyle = 'rgba(16, 185, 129, 0.12)';
-    c.fillRect(padL, toY(94.8), gw, toY(93.6) - toY(94.8));
-
-    ['R1 견적수신', 'R2 전략역제안', 'R3 조건최적화', 'R4 합의완료'].forEach((lbl, i) => {
-      c.fillStyle = '#94A3B8'; c.font = '600 10px "Pretendard Variable", sans-serif';
-      c.textAlign = 'center'; c.fillText(lbl, toX(i), h - 13);
-    });
-
-    const segFloat = state.negoProgress * 3;
-    const segIdx = Math.min(2, Math.floor(segFloat));
-    const segT = segFloat - segIdx;
-    const buildLine = (pts) => {
-      const out = [{ x: toX(0), y: toY(pts[0]), v: pts[0] }];
-      for (let i = 0; i <= segIdx; i++) {
-        if (i < segIdx) out.push({ x: toX(i + 1), y: toY(pts[i + 1]), v: pts[i + 1] });
-        else { const v = lerp(pts[i], pts[i + 1], segT); out.push({ x: lerp(toX(i), toX(i + 1), segT), y: toY(v), v }); }
-      }
-      return out;
-    };
-
-    const supLine = buildLine(supplierPts), aiLine = buildLine(aiPts);
-    const supHead = supLine[supLine.length - 1], aiHead = aiLine[aiLine.length - 1];
-
-    c.beginPath();
-    supLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
-    for (let i = aiLine.length - 1; i >= 0; i--) c.lineTo(aiLine[i].x, aiLine[i].y);
-    c.closePath();
-    const gapGrad = c.createLinearGradient(padL, 0, w - padR, 0);
-    gapGrad.addColorStop(0, 'rgba(37, 99, 235, 0.24)'); gapGrad.addColorStop(1, 'rgba(16, 185, 129, 0.24)');
-    c.fillStyle = gapGrad; c.fill();
-
-    c.beginPath(); supLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
-    c.strokeStyle = '#FB7185'; c.lineWidth = 2.4; c.stroke();
-
-    const aiGrad = c.createLinearGradient(padL, 0, w - padR, 0);
-    aiGrad.addColorStop(0, '#2563EB'); aiGrad.addColorStop(1, '#38BDF8');
-    c.beginPath(); aiLine.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
-    c.strokeStyle = aiGrad; c.lineWidth = 2.8; c.stroke();
-
-    [{ p: supHead, col: '#FB7185', lbl: `공급사 ${supHead.v.toFixed(1)}` }, { p: aiHead, col: '#38BDF8', lbl: `AI 전략 ${aiHead.v.toFixed(1)}` }].forEach((n, idx) => {
-      c.fillStyle = idx === 0 ? 'rgba(251,113,133,0.28)' : 'rgba(56,189,248,0.32)';
-      c.beginPath(); c.arc(n.p.x, n.p.y, 7.5 + Math.sin(state.time * 5) * 2, 0, Math.PI * 2); c.fill();
-      c.fillStyle = n.col; c.beginPath(); c.arc(n.p.x, n.p.y, 4, 0, Math.PI * 2); c.fill();
-      if (state.negoProgress < 0.94) {
-        c.font = '700 10px "Pretendard Variable", sans-serif';
-        const tw = c.measureText(n.lbl).width + 12;
-        const bx = Math.min(w - padR - tw, Math.max(padL, n.p.x - tw / 2));
-        const by = idx === 0 ? n.p.y - 24 : n.p.y + 10;
-        drawRoundedRect(c, bx, by, tw, 18, 5);
-        c.fillStyle = 'rgba(11, 18, 32, 0.94)'; c.fill();
-        c.strokeStyle = n.col; c.lineWidth = 1; c.stroke();
-        c.fillStyle = '#F4F7FC'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(n.lbl, bx + tw / 2, by + 9.5);
-      }
-    });
-
-    if (state.negoProgress >= 0.94) {
-      const gx = toX(3), gy = toY(94.2);
-      const bx = gx - 160, by = gy - 26;
-      drawRoundedRect(c, bx, by, 146, 30, 8);
-      c.fillStyle = '#0A1730'; c.fill(); c.strokeStyle = '#34D399'; c.lineWidth = 1.5; c.stroke();
-      c.fillStyle = '#34D399'; c.font = '700 10.5px "JetBrains Mono", monospace';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('DEAL LOCKED · +5.8%', bx + 73, by + 15.5);
-    }
-
-    c.font = '600 10.5px "Pretendard Variable", sans-serif'; c.textAlign = 'left';
-    c.fillStyle = '#FB7185'; c.fillText('● 공급사 제시가', padL + 6, 13);
-    c.fillStyle = '#60A5FA'; c.fillText('● AIO2O AI 목표가 전략', padL + 104, 13);
-
-    if (dom.negoReadout) {
-      const round = Math.min(4, Math.floor(state.negoProgress * 3.99) + 1);
-      dom.negoReadout.textContent = state.negoProgress >= 0.94
-        ? '● ROUND 04 LOCKED · +5.8%'
-        : `● ROUND 0${round} LIVE · +${(100 - supHead.v).toFixed(1)}%`;
-    }
-  }
-
-  function drawAcousticDSP() {
-    if (state.reelIdx !== 3 || !dom.acousticCanvas) return;
-    const info = resizeSubCanvas(dom.acousticCanvas);
-    if (!info) return;
-    const { w, h, ctx: c } = info;
-    c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-    c.clearRect(0, 0, w, h);
-
-    const midX = w * 0.5, midY = h * 0.52, t = state.time * 3.2;
-    c.strokeStyle = 'rgba(96, 165, 250, 0.16)'; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(12, midY); c.lineTo(w - 12, midY); c.stroke();
-
-    c.beginPath();
-    for (let x = 14; x < midX - 42; x += 2) {
-      const env = Math.sin(((x - 14) / (midX - 56)) * Math.PI);
-      const y = midY + (Math.sin(x * 0.14 - t * 1.9) * 26 + Math.sin(x * 0.37 + t * 3.1) * 15 + Math.cos(x * 0.61 - t * 2.4) * 10) * (0.42 + env * 0.58);
-      if (x === 14) c.moveTo(x, y); else c.lineTo(x, y);
-    }
-    c.strokeStyle = '#FB7185'; c.lineWidth = 2; c.stroke();
-
-    c.beginPath();
-    for (let x = midX + 42; x < w - 14; x += 2) {
-      const env = Math.sin(((x - (midX + 42)) / (w - midX - 56)) * Math.PI);
-      const y = midY + Math.sin(x * 0.065 - t * 1.6) * 32 * (0.35 + env * 0.65);
-      if (x === midX + 42) c.moveTo(x, y); else c.lineTo(x, y);
-    }
-    const cleanGrad = c.createLinearGradient(midX + 42, 0, w - 14, 0);
-    cleanGrad.addColorStop(0, '#60A5FA'); cleanGrad.addColorStop(0.5, '#38BDF8'); cleanGrad.addColorStop(1, '#34D399');
-    c.strokeStyle = cleanGrad; c.lineWidth = 2.8; c.stroke();
-
-    const chipW = 84, chipH = 102, chipX = midX - 42, chipY = midY - 51;
-    const glow = c.createRadialGradient(midX, midY, 8, midX, midY, 74);
-    glow.addColorStop(0, 'rgba(37, 99, 235, 0.45)'); glow.addColorStop(1, 'rgba(37, 99, 235, 0)');
-    c.fillStyle = glow; c.beginPath(); c.arc(midX, midY, 74, 0, Math.PI * 2); c.fill();
-
-    drawRoundedRect(c, chipX, chipY, chipW, chipH, 12);
-    c.fillStyle = '#0A1730'; c.fill(); c.strokeStyle = '#60A5FA'; c.lineWidth = 1.8; c.stroke();
-
-    const scanY = chipY + 10 + ((Math.sin(state.time * 2.6) + 1) * 0.5) * (chipH - 20);
-    c.strokeStyle = 'rgba(56, 189, 248, 0.65)'; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(chipX + 8, scanY); c.lineTo(chipX + chipW - 8, scanY); c.stroke();
-
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillStyle = '#BFDBFE'; c.font = '700 10px "JetBrains Mono", monospace'; c.fillText('AIO2O', midX, midY - 14);
-    c.fillStyle = '#FFFFFF'; c.font = '800 11.5px "JetBrains Mono", monospace'; c.fillText('NPU sLM', midX, midY + 4);
-    c.fillStyle = '#34D399'; c.font = '600 8.5px "JetBrains Mono", monospace'; c.fillText('ECHO OFF', midX, midY + 22);
-
-    c.font = '700 10.5px "Pretendard Variable", sans-serif';
-    c.textAlign = 'left'; c.fillStyle = '#FB7185'; c.fillText('입력: 생활 잡음 + TV 에코', 16, 18);
-    c.textAlign = 'right'; c.fillStyle = '#34D399'; c.fillText('출력: 서버 없는 기기 내 순수 음성 인식', w - 16, 18);
-  }
-
-  // =========================================================================
-  // 3. SALESFORCE-STYLE 4-TAB AUTO-PROGRESS SPOTLIGHT REEL
-  // =========================================================================
-  function setReelTab(idx, restartAuto = true) {
-    state.reelIdx = ((idx % 4) + 4) % 4;
-    document.querySelectorAll('[data-reel-panel]').forEach((p) => {
-      p.classList.toggle('is-active', Number(p.dataset.reelPanel) === state.reelIdx);
-    });
-    document.querySelectorAll('[data-reel-idx]').forEach((t) => {
-      const active = Number(t.dataset.reelIdx) === state.reelIdx;
-      t.classList.remove('is-active');
-      t.setAttribute('aria-selected', String(active));
-      if (active) {
-        // Force reflow so 6s progress bar smoothly restarts from 0%
-        void t.offsetWidth;
-        t.classList.add('is-active');
-      }
-    });
-    if (state.reelIdx === 1) { state.negoProgress = 0; state.negoHoldTimer = 0; }
-    if (restartAuto && !state.reelPaused && !state.reducedMotion) {
-      clearTimeout(state.reelTimer);
-      state.reelTimer = setTimeout(() => setReelTab(state.reelIdx + 1, true), 6000);
-    }
-  }
-
-  // =========================================================================
-  // 4. SALESFORCE-STYLE 3D PERSPECTIVE COVERFLOW CAROUSEL (5 CUSTOMER CASES)
-  // =========================================================================
-  function setCoverflow(idx, restartAuto = true) {
-    const total = 5;
-    state.cfIdx = ((idx % total) + total) % total;
-    document.querySelectorAll('[data-cf-idx]').forEach((card) => {
-      const i = Number(card.dataset.cfIdx);
-      let diff = i - state.cfIdx;
-      if (diff > 2) diff -= total;
-      if (diff < -2) diff += total;
-      card.setAttribute('data-pos', String(diff));
-    });
-    if (dom.cfCounter) dom.cfCounter.textContent = `${state.cfIdx + 1} of ${total}`;
-    if (restartAuto && !state.cfPaused && !state.reducedMotion) {
-      clearTimeout(state.cfTimer);
-      state.cfTimer = setTimeout(() => setCoverflow(state.cfIdx + 1, true), 7000);
-    }
-  }
-
-  // =========================================================================
-  // MAIN 60FPS ANIMATION LOOP
-  // =========================================================================
-  function tick() {
-    state.time += 0.016;
-    const force = (state.quantTarget - state.quantMorph) * 0.085;
-    state.quantVel = (state.quantVel + force) * 0.78;
-    state.quantMorph += state.quantVel;
-    if (Math.abs(state.quantTarget - state.quantMorph) < 0.001 && Math.abs(state.quantVel) < 0.001) {
-      state.quantMorph = state.quantTarget; state.quantVel = 0;
-    }
-
-    if (!state.dragging) {
-      if (state.targetRotY !== null && state.targetRotX !== null) {
-        const dY = normalizeAngleDelta(state.targetRotY, state.rotY);
-        const dX = state.targetRotX - state.rotX;
-        state.rotY += dY * 0.085; state.rotX += dX * 0.085;
-        if (Math.abs(dY) < 0.004 && Math.abs(dX) < 0.004) {
-          state.targetRotY = null; state.targetRotX = null; state.velY = 0.0012;
+        // Convergence badge at end
+        if (prog > 0.92) {
+          const ex = W - padR;
+          ctx.fillStyle = '#14b8a6';
+          ctx.beginPath();
+          ctx.arc(ex, eqY, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ccfbf1';
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText('합의 완료 · +6.15% Margin', ex - 10, eqY - 10);
+          ctx.textAlign = 'left';
         }
-      } else if (!state.reducedMotion) {
-        state.rotY += state.velY; state.rotX += state.velX;
-        state.velY = lerp(state.velY, state.mode === 'entropy' ? 0.0012 : 0.0024, 0.03);
-        state.velX *= 0.94; state.rotX = lerp(state.rotX, 0.22, 0.01);
-      }
-    }
 
-    if (!state.reducedMotion) {
-      for (const pulse of state.pulses) { pulse.t += pulse.speed; if (pulse.t >= 1) pulse.t = 0; }
-    }
-
-    drawHero3D();
-    drawNegotiationSim();
-    drawAcousticDSP();
-    requestAnimationFrame(tick);
-  }
-
-  // =========================================================================
-  // DOSSIER, THEME, MODE, MODALS, Q&A & SCROLL CHOREOGRAPHY
-  // =========================================================================
-  function updateDossier() {
-    if (!state.data) return;
-    const isCore = state.selectedIdx < 0 || !state.data.quanta[state.selectedIdx];
-    const item = isCore ? state.data.core : state.data.quanta[state.selectedIdx];
-    const domainLabel = isCore ? 'AIO2O 공식' : (state.data.domains.find((d) => d.id === item.domain)?.label || item.domain);
-
-    dom.dosDomain.textContent = domainLabel;
-    dom.dosSource.textContent = `${item.source.name} (${item.source.date}) ↗`;
-    dom.dosSource.href = item.source.url;
-    dom.dosTitle.textContent = item.title;
-    dom.dosMetric.textContent = item.metric;
-    dom.dosSummary.textContent = item.summary;
-
-    const snippet = isCore
-      ? item.jsonldSnippet
-      : {
-          '@type': item.schemaType,
-          '@id': `https://www.o2osolution.ai/#${item.id}`,
-          predicate: item.predicate,
-          name: item.title,
-          measuredValue: item.metric,
-          citation: { name: item.source.name, datePublished: item.source.date, url: item.source.url }
-        };
-    dom.dosViewMachine.textContent = JSON.stringify(snippet, null, 2);
-
-    const isEntropy = state.mode === 'entropy';
-    const isMachine = state.mode === 'machine';
-    dom.dosViewHuman.hidden = isEntropy || isMachine;
-    dom.dosViewEntropy.hidden = !isEntropy;
-    dom.dosViewMachine.hidden = !isMachine;
-  }
-
-  function setMode(nextMode) {
-    state.mode = nextMode;
-    state.quantTarget = nextMode === 'entropy' ? 0.0 : 1.0;
-    document.querySelectorAll('[data-mode]').forEach((btn) => {
-      const active = btn.dataset.mode === nextMode;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-    if (dom.stageHudStatus) {
-      dom.stageHudStatus.textContent = nextMode === 'entropy'
-        ? 'STATE 00 · UNSTRUCTURED WEB NOISE'
-        : nextMode === 'machine'
-          ? 'STATE 02 · SCHEMA.ORG @GRAPH MACHINE VIEW'
-          : 'STATE 01 · 18 VERIFIED QUANTA · DRAG 3D';
-    }
-    updateDossier();
-  }
-
-  function setTheme(nextTheme) {
-    state.theme = nextTheme === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', state.theme);
-    try { localStorage.setItem('aio2o_theme', state.theme); } catch (e) {}
-    const meta = document.getElementById('theme-color-meta');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#F6F8FC' : '#040812');
-    if (dom.themeIcon) dom.themeIcon.textContent = state.theme === 'light' ? '☾' : '☀';
-    if (dom.themeLabel) dom.themeLabel.textContent = state.theme === 'light' ? 'DARK' : 'LIGHT';
-  }
-
-  function selectVertex(idx) {
-    state.selectedIdx = idx;
-    if (state.mode === 'entropy' && idx >= 0) setMode('quantized');
-    focusVertex3D(idx);
-    updateDossier();
-  }
-
-  function selectVertexById(id) {
-    if (!state.data) return;
-    selectVertex(state.data.quanta.findIndex((q) => q.id === id));
-  }
-
-  function openModal(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.hidden = false;
-    requestAnimationFrame(() => el.classList.add('is-open'));
-    if (id === 'video-modal' && dom.introVideo) dom.introVideo.play().catch(() => {});
-    if (id === 'qa-drawer' && dom.qaInput) setTimeout(() => dom.qaInput.focus(), 120);
-  }
-
-  function closeModal(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.remove('is-open');
-    if (id === 'video-modal' && dom.introVideo) dom.introVideo.pause();
-    setTimeout(() => { if (!el.classList.contains('is-open')) el.hidden = true; }, 240);
-  }
-
-  function runGroundedQuery(rawQuery) {
-    const query = rawQuery.trim();
-    if (!query || !state.data) return;
-    const preset = state.data.presets.find((p) => p.query === query || p.label === query);
-    if (preset) {
-      if (preset.focusNode && preset.focusNode !== 'core-aio2o') selectVertexById(preset.focusNode);
-      else selectVertex(-1);
-      renderQaResult(preset.query, preset.answer, preset.highlightNodes || []);
-      return;
-    }
-
-    const tokens = query.toLowerCase().split(/[\s,?!·/]+/).filter((t) => t.length >= 2);
-    const scoredQ = state.data.quanta
-      .map((q) => {
-        const hay = `${q.title} ${q.summary} ${q.metric} ${q.tags.join(' ')} ${q.source.name}`.toLowerCase();
-        let score = 0;
-        for (const tk of tokens) if (hay.includes(tk)) score += 3;
-        if (hay.includes(query.toLowerCase())) score += 6;
-        return { q, score };
-      })
-      .filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
-
-    const faqIndex = Array.from(document.querySelectorAll('#faq-grid .faq-item')).map((el) => ({
-      q: el.querySelector('summary')?.textContent?.trim() || '',
-      a: el.querySelector('.faq-answer')?.textContent?.trim() || ''
-    }));
-    const scoredF = faqIndex
-      .map((f) => {
-        const hay = `${f.q} ${f.a}`.toLowerCase();
-        let score = 0;
-        for (const tk of tokens) if (hay.includes(tk)) score += 2;
-        if (hay.includes(query.toLowerCase())) score += 5;
-        return { f, score };
-      })
-      .filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
-
-    if (!scoredQ.length && !scoredF.length) {
-      renderQaResult(query, '직접 일치하는 공식 기록을 찾지 못했습니다. “KT커머스 협상”, “ADO2 금남시장”, “온디바이스 특허”, “비용”, “PoC” 등으로 질문해 보세요.', []);
-      return;
-    }
-
-    const parts = [], nodeIds = [];
-    if (scoredQ.length) {
-      selectVertexById(scoredQ[0].q.id);
-      scoredQ.slice(0, 2).forEach((item) => { parts.push(item.q.aiCitation); nodeIds.push(item.q.id); });
-    }
-    if (scoredF.length) parts.push(`[공식 FAQ] ${scoredF[0].f.a}`);
-    renderQaResult(query, parts.join(' '), nodeIds);
-  }
-
-  function renderQaResult(question, answerText, nodeIds) {
-    dom.qaOutput.innerHTML = '';
-    const qEl = document.createElement('div'); qEl.className = 'qa-ans-q'; qEl.textContent = `Q. ${question}`;
-    const aEl = document.createElement('p'); aEl.style.margin = '0'; aEl.textContent = answerText;
-    dom.qaOutput.append(qEl, aEl);
-    if (nodeIds.length && state.data) {
-      const links = document.createElement('div'); links.className = 'qa-ans-links';
-      nodeIds.forEach((id) => {
-        const q = state.data.quanta.find((item) => item.id === id);
-        if (!q) return;
-        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'qa-ans-link';
-        btn.textContent = `↗ ${q.shortLabel} (${q.source.name})`;
-        btn.addEventListener('click', () => { selectVertexById(q.id); closeModal('qa-drawer'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        links.appendChild(btn);
-      });
-      dom.qaOutput.appendChild(links);
-    }
-  }
-
-  async function openCodePreview(target) {
-    dom.codeModalTitle.textContent = target === 'schema-graph' ? 'Schema.org @graph (Inline JSON-LD)' : `/${target}`;
-    dom.codeModalBody.textContent = '불러오는 중...';
-    openModal('code-modal');
-    if (target === 'schema-graph') {
-      const s = document.getElementById('schema-graph');
-      try { dom.codeModalBody.textContent = JSON.stringify(JSON.parse(s.textContent), null, 2); }
-      catch (e) { dom.codeModalBody.textContent = s ? s.textContent : ''; }
-      return;
-    }
-    try {
-      const txt = await (await fetch(target)).text();
-      dom.codeModalBody.textContent = target.endsWith('.json') ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
-    } catch (err) { dom.codeModalBody.textContent = `파일을 불러오지 못했습니다: ${target}`; }
-  }
-
-  function applyFaqFilter(cat) {
-    document.querySelectorAll('[data-faq-cat]').forEach((b) => b.classList.toggle('is-active', b.dataset.faqCat === cat));
-    document.querySelectorAll('#faq-grid .faq-item').forEach((item) => {
-      const show = cat === 'all' ? true : (cat === 'key' ? item.dataset.key === '1' : item.dataset.cat === cat);
-      item.classList.toggle('is-hidden', !show);
-    });
-  }
-
-  function initScrollChoreography() {
-    const progressEl = document.getElementById('scroll-progress');
-    const aiFab = document.getElementById('open-qa-fab');
-    const navLinks = Array.from(document.querySelectorAll('.topbar-nav a'));
-    const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    const animEls = Array.from(document.querySelectorAll('[data-anim]'));
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progressEl) progressEl.style.width = `${Math.min(100, (y / max) * 100).toFixed(1)}%`;
-      if (aiFab) aiFab.classList.toggle('is-visible', y > window.innerHeight * 0.65);
-
-      let activeId = '';
-      for (const sec of sections) if (sec.getBoundingClientRect().top <= 160) activeId = sec.id;
-      navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`));
-
-      const vh = window.innerHeight;
-      animEls.forEach((el) => { if (el.getBoundingClientRect().top < vh * 1.05) el.classList.add('is-in'); });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    const countEls = document.querySelectorAll('[data-count]');
-    if ('IntersectionObserver' in window && !state.reducedMotion) {
-      const countIo = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = parseInt(el.dataset.count, 10);
-          const prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '';
-          if (Number.isNaN(target)) return;
-          const start = performance.now();
-          const step = (now) => {
-            const p = Math.min(1, (now - start) / 1100);
-            el.textContent = `${prefix}${Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('ko-KR')}${suffix}`;
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          countIo.unobserve(el);
-        });
-      }, { threshold: 0.25 });
-      countEls.forEach((el) => countIo.observe(el));
-    }
-  }
-
-  function bindCanvasInteractions() {
-    const canvas = dom.canvas;
-    const getHitVertex = (clientX, clientY) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left, y = clientY - rect.top;
-      let best = -1, bestDist = 26;
-      for (const pv of state.projectedVertices) {
-        if (!pv.axisMatch) continue;
-        const d = Math.hypot(pv.sx - x, pv.sy - y);
-        if (d < bestDist) { bestDist = d; best = pv.idx; }
-      }
-      return best;
-    };
-
-    canvas.addEventListener('pointerdown', (e) => {
-      state.dragging = true; state.dragMoved = false;
-      state.lastPtrX = e.clientX; state.lastPtrY = e.clientY;
-      state.targetRotY = null; state.targetRotX = null;
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      state.mouseNdcX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      state.mouseNdcY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      if (state.dragging) {
-        const dx = e.clientX - state.lastPtrX, dy = e.clientY - state.lastPtrY;
-        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) state.dragMoved = true;
-        state.rotY += dx * 0.0075;
-        state.rotX = Math.max(-1.05, Math.min(1.05, state.rotX + dy * 0.0065));
-        state.velY = dx * 0.0009; state.velX = dy * 0.0005;
-        state.lastPtrX = e.clientX; state.lastPtrY = e.clientY;
-        return;
-      }
-      const hit = getHitVertex(e.clientX, e.clientY);
-      state.hoveredIdx = hit;
-      canvas.style.cursor = hit >= 0 ? 'pointer' : 'grab';
-    });
-    canvas.addEventListener('pointerup', (e) => {
-      if (!state.dragMoved) {
-        const hit = getHitVertex(e.clientX, e.clientY);
-        if (hit >= 0) selectVertex(hit);
-        else {
-          const rect = canvas.getBoundingClientRect();
-          const cx = rect.width * 0.5, cy = rect.width < 560 ? rect.height * 0.52 : rect.height * 0.49;
-          if (Math.hypot(e.clientX - rect.left - cx, e.clientY - rect.top - cy) < 42) selectVertex(-1);
+        // X-axis rounds
+        ctx.fillStyle = 'rgba(186, 212, 245, 0.7)';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        for (let i = 0; i < 6; i++) {
+          const x = padL + (gw / 5) * i;
+          ctx.fillText('R' + (i + 1), x - 6, H - 10);
         }
+
+        requestAnimationFrame(draw);
       }
-      state.dragging = false;
+      requestAnimationFrame(draw);
     });
-    canvas.addEventListener('pointerleave', () => { state.hoveredIdx = -1; state.mouseNdcX = 0; state.mouseNdcY = 0; });
   }
 
-  async function init() {
-    dom.heroVisual = document.getElementById('hero-visual');
-    dom.canvas = document.getElementById('quantum-canvas');
-    dom.negoCanvas = document.getElementById('nego-canvas');
-    dom.negoReadout = document.getElementById('nego-live-readout');
-    dom.acousticCanvas = document.getElementById('acoustic-canvas');
-    dom.dosDomain = document.getElementById('dos-domain');
-    dom.dosSource = document.getElementById('dos-source');
-    dom.dosTitle = document.getElementById('dos-title');
-    dom.dosMetric = document.getElementById('dos-metric');
-    dom.dosSummary = document.getElementById('dos-summary');
-    dom.dosViewHuman = document.getElementById('dos-view-human');
-    dom.dosViewEntropy = document.getElementById('dos-view-entropy');
-    dom.dosViewMachine = document.getElementById('dos-view-machine');
-    dom.stageHudStatus = document.getElementById('stage-hud-status');
-    dom.themeToggle = document.getElementById('theme-toggle');
-    dom.themeIcon = document.getElementById('theme-icon');
-    dom.themeLabel = document.getElementById('theme-label');
-    dom.cfCounter = document.getElementById('cf-counter');
-    dom.qaPresets = document.getElementById('qa-presets');
-    dom.qaOutput = document.getElementById('qa-output');
-    dom.qaForm = document.getElementById('qa-form');
-    dom.qaInput = document.getElementById('qa-input');
-    dom.introVideo = document.getElementById('intro-video-el');
-    dom.codeModalTitle = document.getElementById('code-modal-title');
-    dom.codeModalBody = document.getElementById('code-modal-body');
+  /* ---------- 10. 60fps On-Device Acoustic DSP Waveform Canvas ---------- */
+  function initAcousticCanvases() {
+    document.querySelectorAll('[data-canvas="acoustic"]').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      let W = 480, H = 240;
 
-    setTheme(state.theme);
-    dom.themeToggle?.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10) return;
+        W = rect.width;
+        H = rect.height || 240;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
 
-    document.querySelectorAll('[data-mode]').forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
-    document.querySelectorAll('[data-axis]').forEach((btn) => {
+      let phase = 0;
+      function draw() {
+        if (canvas.offsetParent === null) { requestAnimationFrame(draw); return; }
+        if (W < 20) resize();
+        phase += 0.055;
+        ctx.clearRect(0, 0, W, H);
+        const mid = H * 0.52;
+        const splitX = W * 0.46;
+
+        // Divider gate (On-Device DSP Chip)
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.12)';
+        ctx.fillRect(splitX, 0, W - splitX, H);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(splitX, 16);
+        ctx.lineTo(splitX, H - 16);
+        ctx.stroke();
+
+        // Raw noisy ambient + TV echo wave (left half)
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.72)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let x = 14; x <= splitX; x += 2) {
+          const n = Math.sin(x * 0.06 + phase) * 26
+            + Math.sin(x * 0.21 - phase * 1.9) * 18
+            + Math.cos(x * 0.44 + phase * 3.1) * 11;
+          if (x === 14) ctx.moveTo(x, mid + n);
+          else ctx.lineTo(x, mid + n);
+        }
+        ctx.stroke();
+
+        // Denoised pure voice wave (right half)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let x = splitX; x <= W - 14; x += 2) {
+          const env = Math.sin(((x - splitX) / (W - splitX - 14)) * Math.PI);
+          const clean = Math.sin(x * 0.055 + phase) * 32 * (0.35 + env * 0.75);
+          if (x === splitX) ctx.moveTo(x, mid + clean);
+          else ctx.lineTo(x, mid + clean);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 11px "Pretendard", sans-serif';
+        ctx.fillText('TV 에코 + 생활 소음 입력', 18, 26);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('On-Device DSP 잡음 제거 · 순수 음성 추출', splitX + 12, 26);
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    });
+  }
+
+  /* ---------- 11. SIGNATURE SALESFORCE STICKY SCROLL-STACKING CARD DECK ---------- */
+  function initSalesforceStackDeck() {
+    const cards = Array.from(document.querySelectorAll('.sf-card'));
+    const railBtns = Array.from(document.querySelectorAll('.sf-rail-btn'));
+    if (!cards.length) return;
+
+    // Click rail icon -> smooth scroll to exact card position
+    railBtns.forEach((btn, i) => {
       btn.addEventListener('click', () => {
-        const axis = btn.dataset.axis;
-        state.activeAxis = axis;
-        document.querySelectorAll('[data-axis]').forEach((b) => b.classList.toggle('is-active', b.dataset.axis === axis));
-        if (axis !== 'all') {
-          const first = state.data.quanta.findIndex((q) => q.domain === axis);
-          if (first >= 0) selectVertex(first);
-        } else selectVertex(-1);
-      });
-    });
-    document.querySelectorAll('[data-focus-node]').forEach((btn) => btn.addEventListener('click', () => selectVertexById(btn.dataset.focusNode)));
-
-    document.getElementById('dos-prev')?.addEventListener('click', () => {
-      if (!state.data) return;
-      selectVertex(state.selectedIdx <= 0 ? state.data.quanta.length - 1 : state.selectedIdx - 1);
-    });
-    document.getElementById('dos-next')?.addEventListener('click', () => {
-      if (!state.data) return;
-      selectVertex(state.selectedIdx >= state.data.quanta.length - 1 ? 0 : state.selectedIdx + 1);
-    });
-
-    // 4-Tab Auto-Advancing Spotlight Reel
-    const reelTabsWrap = document.getElementById('reel-tabs');
-    const reelPauseBtn = document.getElementById('reel-pause-btn');
-    document.querySelectorAll('[data-reel-idx]').forEach((tab) => {
-      tab.addEventListener('click', () => setReelTab(Number(tab.dataset.reelIdx), true));
-    });
-    reelPauseBtn?.addEventListener('click', () => {
-      state.reelPaused = !state.reelPaused;
-      reelTabsWrap?.classList.toggle('is-paused', state.reelPaused);
-      reelPauseBtn.setAttribute('aria-pressed', String(state.reelPaused));
-      reelPauseBtn.textContent = state.reelPaused ? '▶' : '❚❚';
-      if (state.reelPaused) clearTimeout(state.reelTimer);
-      else setReelTab(state.reelIdx, true);
-    });
-    setReelTab(0, true);
-
-    document.getElementById('nego-replay-btn')?.addEventListener('click', () => { state.negoProgress = 0; state.negoHoldTimer = 0; });
-
-    // Zero-Friction Mid-Page 1-Field Diagnosis Form
-    const diagForm = document.getElementById('diag-form');
-    const diagInput = document.getElementById('diag-input');
-    const diagResult = document.getElementById('diag-result');
-    diagForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = diagInput.value.trim();
-      if (!val) return;
-      diagResult.hidden = false;
-      diagResult.innerHTML = `
-        <strong>✓ ‘${val.replace(/</g, '&lt;')}’ 무료 AI 진단 요청 준비 완료</strong><br />
-        ① ChatGPT·Gemini·Claude 7대 엔진 인용 현황 실측 · ② 누락/경쟁사 출처 원인 분석 · ③ 15분 화상 브리핑 리포트를 준비해 드립니다.<br />
-        <a href="#contact" id="diag-jump-btn" style="display:inline-block;margin-top:8px;color:var(--accent-2);font-weight:700;text-decoration:underline;">아래 상담 폼에서 회신 받을 이메일만 입력하기 ↓</a>
-      `;
-      const compEl = document.getElementById('inq-company');
-      const msgEl = document.getElementById('inq-msg');
-      const solEl = document.getElementById('inq-solution');
-      if (compEl) compEl.value = val;
-      if (solEl) solEl.value = 'AI 검색 최적화 (AEO 공식 웹)';
-      if (msgEl && !msgEl.value.trim()) msgEl.value = `[무료 AI 진단 리포트 신청] 대상 기업/URL: ${val}\nAI 답변 노출 실측 진단 및 15분 브리핑을 요청합니다.`;
-    });
-
-    // 3D Coverflow Customer Cases Carousel
-    document.getElementById('cf-prev')?.addEventListener('click', () => setCoverflow(state.cfIdx - 1, true));
-    document.getElementById('cf-next')?.addEventListener('click', () => setCoverflow(state.cfIdx + 1, true));
-    const cfPauseBtn = document.getElementById('cf-pause');
-    cfPauseBtn?.addEventListener('click', () => {
-      state.cfPaused = !state.cfPaused;
-      cfPauseBtn.setAttribute('aria-pressed', String(state.cfPaused));
-      cfPauseBtn.textContent = state.cfPaused ? '▶' : '❚❚';
-      if (state.cfPaused) clearTimeout(state.cfTimer);
-      else setCoverflow(state.cfIdx, true);
-    });
-    document.querySelectorAll('[data-cf-idx]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const idx = Number(card.dataset.cfIdx);
-        if (idx !== state.cfIdx) setCoverflow(idx, true);
-      });
-    });
-    setCoverflow(0, true);
-
-    // Preset inquiry solution selector links
-    document.querySelectorAll('[data-preset-sol]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const s = document.getElementById('inq-solution');
-        if (s) s.value = link.dataset.presetSol;
+        const targetCard = cards[i];
+        if (!targetCard) return;
+        const navOffset = 94;
+        // Temporarily measure natural document offset by stepping up siblings
+        const parentTop = targetCard.parentElement.getBoundingClientRect().top + window.scrollY;
+        const approxGap = 596; // card min-height 540 + gap 56
+        const dest = parentTop + i * approxGap - navOffset;
+        window.scrollTo({ top: Math.max(0, dest), behavior: 'smooth' });
       });
     });
 
-    // Partner marquee toggle
-    const marqueeBox = document.getElementById('partner-marquee');
-    const marqueeBtn = document.getElementById('marquee-toggle-btn');
-    marqueeBtn?.addEventListener('click', () => {
-      const paused = marqueeBox.classList.toggle('is-paused');
-      marqueeBtn.setAttribute('aria-pressed', String(paused));
-      marqueeBtn.textContent = paused ? '로고 흐름 재개' : '로고 흐름 멈춤';
-    });
+    let rafId = null;
+    function updateStack() {
+      rafId = null;
+      const isDesktop = window.innerWidth >= 1120;
+      const vh = window.innerHeight;
+      let activeIdx = 0;
 
-    // Objection-First 24-FAQ Filter (defaults to 'key' 6 items; all 24 in DOM!)
-    document.querySelectorAll('[data-faq-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => applyFaqFilter(btn.dataset.faqCat));
-    });
-    applyFaqFilter('key');
+      cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        // Determine which card is foreground-active
+        if (rect.top <= vh * 0.48) activeIdx = i;
 
-    // Modals & Floating AI Assistant FAB
-    ['open-qa-nav', 'open-qa-contact', 'open-qa-fab'].forEach((id) => {
-      document.getElementById(id)?.addEventListener('click', () => openModal('qa-drawer'));
-    });
-    document.querySelectorAll('[data-open-video]').forEach((el) => {
-      el.addEventListener('click', () => openModal('video-modal'));
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal('video-modal'); } });
-    });
-    document.querySelectorAll('[data-preview]').forEach((btn) => btn.addEventListener('click', () => openCodePreview(btn.dataset.preview)));
-    document.querySelectorAll('[data-close-modal]').forEach((el) => el.addEventListener('click', () => closeModal(el.dataset.closeModal)));
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') ['qa-drawer', 'video-modal', 'code-modal'].forEach(closeModal); });
+        if (!isDesktop) {
+          card.style.transform = '';
+          card.style.filter = '';
+          return;
+        }
 
-    dom.qaForm?.addEventListener('submit', (e) => { e.preventDefault(); runGroundedQuery(dom.qaInput.value); });
+        // Measure how many subsequent cards have pinned / risen over this card
+        let scale = 1;
+        let bright = 1;
+        for (let j = i + 1; j < cards.length; j++) {
+          const nextRect = cards[j].getBoundingClientRect();
+          const pinTop = 90 + j * 46;
+          const dist = nextRect.top - pinTop;
+          if (dist < 420) {
+            const p = Math.max(0, Math.min(1, 1 - dist / 420));
+            scale -= p * 0.034;
+            bright -= p * 0.042;
+          }
+        }
+        scale = Math.max(0.85, scale);
+        bright = Math.max(0.76, bright);
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.filter = `brightness(${bright.toFixed(3)})`;
+      });
 
-    const inqForm = document.getElementById('inquiry-form');
-    const inqFeedback = document.getElementById('inquiry-feedback');
-    inqForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const company = document.getElementById('inq-company').value.trim();
-      const name = document.getElementById('inq-name').value.trim();
-      const email = document.getElementById('inq-email').value.trim();
-      const phone = document.getElementById('inq-phone').value.trim();
-      const solution = document.getElementById('inq-solution').value;
-      const msg = document.getElementById('inq-msg').value.trim();
-      const consent = document.getElementById('inq-consent').checked;
-      if (!company || !name || !email || !msg || !consent) {
-        inqFeedback.hidden = false; inqFeedback.style.color = 'var(--coral)';
-        inqFeedback.textContent = '필수 항목(회사명, 담당자명, 이메일, 문의 내용, 개인정보 동의)을 모두 입력해 주세요.';
-        return;
-      }
-      const subject = encodeURIComponent(`[AIO2O 도입문의] ${company} · ${solution}`);
-      const body = encodeURIComponent(`회사·기관명: ${company}\n담당자명: ${name}\n이메일: ${email}\n연락처: ${phone || '-'}\n관심 솔루션: ${solution}\n\n문의 내용:\n${msg}`);
-      inqFeedback.hidden = false; inqFeedback.style.color = 'var(--emerald)';
-      inqFeedback.innerHTML = `✓ 문의 내용이 정리되었습니다. <a href="mailto:contact@o2o.kr?subject=${subject}&body=${body}" style="text-decoration:underline;color:var(--accent-3);">메일 앱으로 바로 발송(contact@o2o.kr)</a>하시거나 070-4260-8310으로 연락 주세요.`;
-    });
-
-    try {
-      state.data = await (await fetch('data/knowledge-graph.json')).json();
-    } catch (err) {
-      console.error('Failed to load knowledge-graph.json', err);
-      return;
-    }
-
-    if (dom.qaPresets && state.data.presets) {
-      dom.qaPresets.innerHTML = '';
-      state.data.presets.forEach((p) => {
-        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'qa-preset'; btn.textContent = p.label;
-        btn.addEventListener('click', () => { dom.qaInput.value = p.query; runGroundedQuery(p.query); });
-        dom.qaPresets.appendChild(btn);
+      railBtns.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === activeIdx);
       });
     }
 
-    build3DTopology();
-    resizeHeroCanvas();
-    bindCanvasInteractions();
-    updateDossier();
-    initScrollChoreography();
-    window.addEventListener('resize', resizeHeroCanvas);
-    requestAnimationFrame(tick);
+    function schedule() {
+      if (!rafId) rafId = requestAnimationFrame(updateStack);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    updateStack();
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  /* ---------- 12. Cinema Film Chapter Jumpers ---------- */
+  function initCinemaChapters() {
+    const video = document.getElementById('intro-film');
+    if (!video) return;
+    document.querySelectorAll('[data-seek]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = parseFloat(btn.dataset.seek || '0');
+        video.currentTime = sec;
+        video.play().catch(() => {});
+      });
+    });
+  }
+
+  /* ---------- 13. Salesforce-Style Customer Stories Carousel ---------- */
+  function initStoriesCarousel() {
+    const track = document.getElementById('stories-track');
+    const prev = document.getElementById('stories-prev');
+    const next = document.getElementById('stories-next');
+    const pause = document.getElementById('stories-pause');
+    if (!track) return;
+
+    let paused = false;
+    const step = () => (window.innerWidth < 680 ? 320 : 402);
+
+    prev?.addEventListener('click', () => {
+      track.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    next?.addEventListener('click', () => {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 20) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step(), behavior: 'smooth' });
+      }
+    });
+    pause?.addEventListener('click', () => {
+      paused = !paused;
+      pause.textContent = paused ? '▶' : '❚❚';
+    });
+
+    setInterval(() => {
+      if (paused || track.matches(':hover')) return;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 20) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step(), behavior: 'smooth' });
+      }
+    }, 5200);
+  }
+
+  /* ---------- 14. Salesforce Trailhead-Style 3-Tab Knowledge Hub ---------- */
+  function initHubTabs() {
+    const tabs = document.querySelectorAll('[data-hub-tab]');
+    const panels = document.querySelectorAll('[data-hub-panel]');
+    if (!tabs.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.hubTab;
+        tabs.forEach((t) => {
+          t.classList.toggle('is-active', t === tab);
+          t.setAttribute('aria-selected', String(t === tab));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.hubPanel !== key;
+        });
+      });
+    });
+  }
+
+  /* ---------- 15. Reusable Category Filter & Live Search (Cases / News / FAQ) ---------- */
+  function initFilterSearch() {
+    document.querySelectorAll('[data-filter-root]').forEach((rootEl) => {
+      const pills = rootEl.querySelectorAll('[data-filter-cat]');
+      const search = rootEl.querySelector('[data-filter-search]');
+      const items = rootEl.querySelectorAll('[data-filter-item]');
+      const countEl = rootEl.querySelector('[data-filter-count]');
+      let cat = 'all';
+
+      function apply() {
+        const q = (search?.value || '').trim().toLowerCase();
+        let visible = 0;
+        items.forEach((item) => {
+          const itemCat = item.dataset.category || '';
+          const text = (item.dataset.searchText || item.textContent || '').toLowerCase();
+          const okCat = cat === 'all' || itemCat === cat || itemCat.split(',').includes(cat);
+          const okQ = !q || text.includes(q);
+          item.hidden = !(okCat && okQ);
+          if (okCat && okQ) visible++;
+        });
+        if (countEl) countEl.textContent = `${visible}건 표시 중`;
+      }
+
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          cat = p.dataset.filterCat;
+          pills.forEach((x) => x.classList.toggle('is-active', x === p));
+          apply();
+        });
+      });
+
+      search?.addEventListener('input', apply);
+      apply();
+    });
+  }
+
+  /* ---------- 16. Interactive Consultation Intake Builder (/contact/) ---------- */
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    const result = document.getElementById('contact-result');
+    if (!form || !result) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const solution = fd.get('solution') || '솔루션 도입 상담';
+      const company = fd.get('company') || '';
+      const name = fd.get('name') || '';
+      const email = fd.get('email') || '';
+      const phone = fd.get('phone') || '';
+      const detail = fd.get('detail') || '';
+
+      const subject = `[AIO2O 도입 문의] ${solution} - ${company || name}`;
+      const body = [
+        `관심 솔루션: ${solution}`,
+        `회사/기관명: ${company}`,
+        `담당자명: ${name}`,
+        `이메일: ${email}`,
+        `연락처: ${phone}`,
+        '',
+        '문의 내용:',
+        detail
+      ].join('\n');
+
+      const mailto = `mailto:contact@o2o.kr?cc=sales@o2o.kr&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      result.hidden = false;
+      result.innerHTML = `
+        <div style="padding:20px;border-radius:16px;background:rgba(20,184,166,0.14);border:1px solid rgba(45,212,191,0.45);">
+          <strong style="display:block;font-size:1rem;margin-bottom:8px;">상담 브리프가 생성되었습니다.</strong>
+          <p style="font-size:0.9rem;color:var(--text-2);margin-bottom:14px;">아래 버튼으로 담당자 메일(<code>contact@o2o.kr</code>)로 바로 발송하거나 내용을 복사해 전달하실 수 있습니다.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary btn-sm" href="${mailto}">메일 앱으로 바로 보내기 →</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-brief-btn">문의 내용 복사</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copy-brief-btn')?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(body).then(() => {
+          const btn = document.getElementById('copy-brief-btn');
+          if (btn) btn.textContent = '복사 완료 ✓';
+        });
+      });
+    });
+  }
+
+  /* ---------- 17. Contextual Floating AI Concierge Drawer ---------- */
+  function initAIConcierge() {
+    const fab = document.getElementById('ai-fab');
+    const drawer = document.getElementById('ai-drawer');
+    const closeBtn = document.getElementById('ai-close');
+    const log = document.getElementById('ai-log');
+    const form = document.getElementById('ai-form');
+    const input = document.getElementById('ai-input');
+    if (!fab || !drawer || !log) return;
+
+    const KB = [
+      { keys: ['협상', 'negotium', '네고', '구매', 'kt커머스'], answer: 'AIO2O의 AI 협상 솔루션(NEGOTIUM · NEGO WIZ)은 B2B 구매 가격 협상을 AI 에이전트가 24시간 수행합니다. KT커머스 통합구매에 상용 적용되어 연 28,000건+ 협상을 자동화했고, 대기업 현장 영업이익률 +6.15%(평균 5~6%) 개선과 ITU AI for Good 2025 Finance 부문 수상을 기록했습니다.', link: '/solutions/negotiation/', linkLabel: 'AI 협상 솔루션 보기 →' },
+      { keys: ['마케팅', 'ado2', '무빙포스터', '새로세로', '금남시장', 'mwc'], answer: 'AI 마케팅 자동화 플랫폼 ADO2는 URL·업체명 하나로 매장 정보를 분석해 이미지·영상·노래를 생성하고 멀티채널 배포·성과 관리까지 자동화합니다. KT와 공동 개발해 MWC 2026에 공개했고, 성동구 금남시장 135개 점포 상생 협약을 체결했습니다.', link: '/solutions/marketing/', linkLabel: 'AI 마케팅 자동화 보기 →' },
+      { keys: ['인피니스', 'infinith', '병원', '클리닉', '뷰성형외과', '의료'], answer: 'INFINITH(인피니스)는 의료 클리닉 및 전문 기업을 위한 AI 마케팅 전략 플래너입니다. 뷰성형외과에 도입되어 AI 검색 노출 진단, 콘텐츠 기획 및 성과 리포트를 자동화하고 있습니다.', link: '/solutions/infinith/', linkLabel: 'INFINITH 자세히 보기 →' },
+      { keys: ['온디바이스', '셋톱박스', '음성', '기가지니', '마르시스', '스카이라이프'], answer: 'AIO2O는 20년 이상 방송·통신 셋톱박스 및 SoC 음성 AI 납품 경험을 보유하고 있습니다. 클라우드 의존 없이 기기 내부에서 TV 에코와 생활 소음을 실시간 제거하는 경량 음성 AI를 공급합니다.', link: '/solutions/on-device/', linkLabel: '온디바이스 AI 보기 →' },
+      { keys: ['수상', 'itu', '인증', '연혁', '회사', '거점', '본사', '연구소', '하노이'], answer: '(주)에이아이오투오는 2017년 설립(대표 안성민)된 에이전틱 AI 전문기업으로, 대구 본사·판교 우수 기업부설연구소·베트남 하노이 지사를 운영합니다. UN ITU AI for Good 2025 수상, 제1회 대한민국 AI 혁신대상, 제51회 국가품질혁신경진대회 수상 및 최근 4년 연속 매출 100억 원+ 흑자를 기록했습니다.', link: '/company/', linkLabel: '회사 소개 전체 보기 →' },
+      { keys: ['문의', '도입', '상담', '가격', '비용', '연락처', '전화'], answer: '도입 상담은 전화(070-4260-8310 / 010-2755-6463) 또는 이메일(contact@o2o.kr / sales@o2o.kr)로 접수하실 수 있습니다. 도입 문의 페이지에서 관심 솔루션별 준비자료 체크리스트와 즉시 브리프 작성을 지원합니다.', link: '/contact/', linkLabel: '도입 문의 바로가기 →' }
+    ];
+
+    function appendMsg(text, isUser, link, linkLabel) {
+      const div = document.createElement('div');
+      div.className = `ai-msg ${isUser ? 'ai-msg--user' : 'ai-msg--bot'}`;
+      div.textContent = text;
+      if (!isUser && link) {
+        const a = document.createElement('a');
+        a.href = link;
+        a.textContent = linkLabel || '자세히 보기 →';
+        a.style.cssText = 'display:inline-block;margin-top:8px;color:var(--blue-soft);font-weight:700;';
+        div.appendChild(document.createElement('br'));
+        div.appendChild(a);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function answerQuestion(q) {
+      appendMsg(q, true);
+      const lower = q.toLowerCase();
+      const hit = KB.find((item) => item.keys.some((k) => lower.includes(k)));
+      setTimeout(() => {
+        if (hit) {
+          appendMsg(hit.answer, false, hit.link, hit.linkLabel);
+        } else {
+          appendMsg('AIO2O의 AI 협상(NEGOTIUM), AI 마케팅 자동화(ADO2·무빙포스터·새로세로), INFINITH, 온디바이스 AI, 고객 사례 또는 도입 절차에 대해 궁금한 키워드를 입력해 주세요.', false, '/faq/', '전체 FAQ 24선 보기 →');
+        }
+      }, 220);
+    }
+
+    fab.addEventListener('click', () => {
+      drawer.hidden = !drawer.hidden;
+    });
+    closeBtn?.addEventListener('click', () => {
+      drawer.hidden = true;
+    });
+
+    document.querySelectorAll('[data-ai-prompt]').forEach((btn) => {
+      btn.addEventListener('click', () => answerQuestion(btn.dataset.aiPrompt));
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = (input?.value || '').trim();
+      if (!q) return;
+      input.value = '';
+      answerQuestion(q);
+    });
+  }
 })();

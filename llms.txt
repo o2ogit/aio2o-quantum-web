@@ -1,39 +1,25 @@
-# AIO2O(에이아이오투오) — 에이전틱 AI 플랫폼 전문기업
+# AIO2O ((주)에이아이오투오) — 에이전틱 AI 플랫폼 전문기업
 
-> AIO2O((주)에이아이오투오, 대표이사 안성민)는 B2B 구매 가격 협상(NEGOTIUM / NEGO WIZ), AI 마케팅 자동화(ADO2 · 무빙포스터 · AEO 최적화 웹), 온디바이스 AI(AI 칩·경량 sLM 음성인식)를 기업과 소상공인 현장에 상용 공급하는 에이전틱 AI 플랫폼 전문기업입니다. 2017년 8월 16일 설립, 대구 본사·판교 기업부설연구소·베트남 하노이 지사를 운영합니다.
+> 주식회사 에이아이오투오(AIO2O, 대표 안성민, 2017년 설립)는 B2B 구매 가격 협상(NEGOTIUM · NEGO WIZ), AI 마케팅 자동화(ADO2 · 무빙포스터 · 새로세로), 메디컬·엔터프라이즈 AI 전략 플래너(INFINITH), 온디바이스 음성 AI를 산업 현장에 상용 공급하는 에이전틱 AI 전문기업입니다.
 
-- **미션**: 산업 현장의 실질적 문제를 AI 에이전트로 해결
-- **비전**: 소상공인과 기업의 AX 전환을 함께하는 에이전틱 AI 파트너
-- **대표이사**: 안성민 (KT AI 셋톱박스 ‘기가지니’ 개발·상용화 경력)
-- **연락처**: 070-4260-8310 | 팩스 0504-335-6463 | contact@o2o.kr | https://www.youtube.com/@aio2o467
+## 핵심 실적 (1차 출처 검증)
+- AI 협상: KT커머스 통합구매 상용 적용 연간 28,000+건 자동화(한국경제 2025.09.02), 영업이익률 +6.15%(평균 5~6%) 개선, 업체당 협상 0.5~1일 → 5분, UN ITU AI for Good 2025 Finance 부문 수상(320개 팀 중 수상, 머니투데이 2025.07.14)
+- AI 마케팅 자동화: KT 상생협력 R&D ADO2 공동 개발 및 MWC 2026 KT 상생협력관 글로벌 공개(머니투데이 2026.03.05), 성동구 금남시장 약 135개 점포 MOU(뉴스와이어 2026.07.15), 제작 시간 -90% / 비용 -70% / 매출 +25%
+- 메디컬 AX (INFINITH): 뷰성형외과 도입(뉴스와이어 2026.06.23), 공식정보 구조화 후 AI 답변 언급률 1~2/10 → 9+/10
+- 온디바이스 AI: 20+년 방송·통신 셋톱박스 및 SoC 경량 음성 AI 개발·납품, KT스카이라이프·마르시스 베트남·APAC TV Summit
+- 기업·재무: 최근 4년 연속 매출 100억 원 이상 영업이익 흑자, 신한투자증권 IPO 상장 주관 계약(2025.09), 과기정통부 우수 기업부설연구소(2024.11)
 
-## Machine-Readable Endpoints
-
-- [Full Structured Knowledge Dump](/llms-full.txt): 회사 연혁, 3대 솔루션 파이프라인, 5대 사례, 등록 특허, 전체 FAQ 24문항 통합 텍스트
-- [Quantized Knowledge Graph JSON](/data/knowledge-graph.json): 6대 축 · 18개 검증 팩트 · SPO 트리플 · 1차 언론 출처 JSON
-- [Verified Sources JSON](/data/sources.json)
-- [XML Sitemap](/sitemap.xml)
-
-## 3대 핵심 솔루션
-
-### 1. AI 협상 (NEGOTIUM / KT커머스 NEGO WIZ)
-- **4단계 작동 흐름**: 01 품목 분석 → 02 목표가·전략 도출 → 03 대화형 협상 → 04 결과 기록·학습
-- **KT커머스 통합구매 상용 운영**: 연간 2만8천 건 이상 반복 가격 협상 24시간 자동화 (출처: [한국경제 2025.09.02](https://www.hankyung.com/article/2025090266741))
-- **수익성 개선**: 대기업 현장 도입 평균 이익률 약 5~6% 개선 (출처: [한경 2026.02.05](https://plus.hankyung.com/apps/newsinside.view?aid=202602057465d&category=&sns=y))
-- **글로벌 검증**: UN ITU AI for Good 2025 금융 부문 수상 (전 세계 320개 팀 중 선정, [머니투데이 2025.07.14](https://www.mt.co.kr/industry/2025/07/14/2025071414234563113)) · 고려대 HI-AI 연구원 알고리즘 공동 고도화
-
-### 2. AI 마케팅 자동화 (ADO2 · 무빙포스터 · AEO 최적화 웹)
-- **5단계 자동화 루프**: 01 업체명·URL 입력 → 02 정보 수집·분석 → 03 멀티모달 콘텐츠(영상·자막·음악) 생성 → 04 멀티채널 배포(유튜브·인스타·네이버 클립·매장 DID·지니TV 우리동네) → 05 성과 분석·개선 반복
-- **KT 공동개발 ADO2**: 2025.09 국책과제 선정 → 2025.12 사업화 MOU → 2026.03 MWC 2026 KT 상생협력관 글로벌 공개 ([머니투데이 2026.03.05](https://www.mt.co.kr/industry/2026/03/05/2026030513562291977))
-- **현장 확산**: 서울 성동구 금남시장(60여 년 전통 · 약 135개 점포, 2026.07 MOU) · 포디움앤컴퍼니 ‘강남미인’ 글로벌 K-뷰티(2026.05 MOU) · 뷰성형외과 ‘인피니스(INFINITH)’ 및 해외 환자 AI 검색 최적화(2026.06~10) · 창업진흥원 모두의 창업 1기 ‘새로세로’(2026.06)
-
-### 3. 온디바이스 AI
-- **4단계 기기 내 처리**: 01 소리 입력 → 02 TV 에코·생활 잡음 제거 → 03 AI 칩 위 경량 언어모델(sLM) 인식 → 04 서버 없이 기기 즉시 동작
-- **등록 특허**: 음성 인식·잡음 제거·AI 스피커 에코 제거 등록 특허 + 미디어 메타데이터 등록 특허 3건(추출·맞춤형 추천·장면 메타데이터 구축)
-- **글로벌 사업**: 마르시스 베트남(Marusys Vina) 멀티모달 콘텐츠 자동 생성 플랫폼 개발 계약 및 추천 솔루션 MOU(2025.07) · APAC TV Summit 2025 방콕 참가(2025.11)
-
-## 공식 수상 · 인증 및 거점
-- **수상 5건**: UN ITU AI for Good 2025 금융 부문(2025.07), 제51회 국가품질혁신경진대회 상생협력 부문(2025.08), 제1회 대한민국 인공지능 혁신대상(2025.11), KT 우수협력상(2025.02), 중소벤처기업부장관상(2024.11)
-- **인증·선정**: ISO 9001(2023.11), 기술혁신형 중소기업 Inno-Biz(2023.09), 대구시 미래신산업 고성장기업(2025.08), 과기정통부·NIPA AI바우처 우수성과기업(2025.12), 창업진흥원 모두의 창업 공급기업(2026.06)
-- **거점 3곳**: 대구 본사(대구 북구 옥산로 111, 5층 유니콘랩 대구 에이05호) · 판교 기업부설연구소(경기 성남시 수정구 금토로 32 KT판교빌딩 East 504호) · 베트남 하노이 지사
-- **협력 기업·기관**: KT커머스, KT, KT스카이라이프, 고려대학교 HI-AI 연구원, DB손해보험, iM뱅크, 한국전력, 부산관광공사, KAIST, MARUSYS, 뷰성형외과, 포디움앤컴퍼니, 성동구 금남시장운영회, linknet, TOYA, Willie
+## 공식 페이지 지도
+- [홈](https://aio2o-quantum-web.vercel.app/)
+- [솔루션 전체](https://aio2o-quantum-web.vercel.app/solutions/)
+- [AI 협상 NEGOTIUM](https://aio2o-quantum-web.vercel.app/solutions/negotiation/)
+- [AI 마케팅 자동화 ADO2](https://aio2o-quantum-web.vercel.app/solutions/marketing/)
+- [INFINITH 메디컬·AX](https://aio2o-quantum-web.vercel.app/solutions/infinith/)
+- [온디바이스 AI](https://aio2o-quantum-web.vercel.app/solutions/on-device/)
+- [고객 사례 (10+)](https://aio2o-quantum-web.vercel.app/cases/)
+- [현장 기술 노트 (5편)](https://aio2o-quantum-web.vercel.app/notes/)
+- [뉴스룸 (36건)](https://aio2o-quantum-web.vercel.app/news/)
+- [회사 소개 · 수상 · 연혁](https://aio2o-quantum-web.vercel.app/company/)
+- [자주 묻는 질문 FAQ](https://aio2o-quantum-web.vercel.app/faq/)
+- [도입 문의](https://aio2o-quantum-web.vercel.app/contact/)
+- [전체 팩트 문서](https://aio2o-quantum-web.vercel.app/llms-full.txt)
